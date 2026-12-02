@@ -3,26 +3,66 @@ import ProgressBar from "../components/ProgressBar";
 import StatTile from "../components/StatTile";
 import Button from "../components/Button";
 
+import { useProgress } from "../hooks/useProgress";
+import type { CravingLevel, DailyCheckIn, MoodLevel } from "../types/tracker";
 import {
 	calculateJourneyProgress,
 	getCurrentWeekCalendar,
 } from "../utils/progress";
 
-// Temporary mock data until state & localStorage context is connected in next step
-const MOCK_ACTIVE_GOAL = {
-	startDate: new Date(
-		Date.now() - 18 * 24 * 60 * 60 * 1000 - 13 * 60 * 60 * 1000,
-	).toISOString(),
-	goalDays: 180,
-	totalXP: 140,
-	mostCommonMood: "Good",
-	mostCommonCravings: "A little",
+const MOOD_LABELS: Record<MoodLevel, string> = {
+	great: "Great",
+	good: "Good",
+	okay: "Okay",
+	tough: "Tough",
 };
 
-function Progress() {
-	const hasActiveGoal = Boolean(MOCK_ACTIVE_GOAL);
+const CRAVING_LABELS: Record<CravingLevel, string> = {
+	none: "None",
+	mild: "Mild",
+	moderate: "Moderate",
+	strong: "Strong",
+};
 
-	if (!hasActiveGoal) {
+function getMostFrequentValue<T extends string>(items: T[]): T | null {
+	if (items.length === 0) return null;
+
+	const counts = new Map<T, number>();
+	let bestItem: T = items[0];
+	let bestCount = 0;
+
+	for (const item of items) {
+		const nextCount = (counts.get(item) ?? 0) + 1;
+		counts.set(item, nextCount);
+		if (nextCount > bestCount) {
+			bestCount = nextCount;
+			bestItem = item;
+		}
+	}
+
+	return bestItem;
+}
+
+function getWeeklyInsights(checkIns: DailyCheckIn[], weekDateKeys: Set<string>) {
+	const thisWeeksCheckIns = checkIns.filter((item) =>
+		weekDateKeys.has(item.date),
+	);
+	const source = thisWeeksCheckIns.length > 0 ? thisWeeksCheckIns : checkIns;
+
+	const topMood = getMostFrequentValue(source.map((c) => c.mood));
+	const topCraving = getMostFrequentValue(source.map((c) => c.craving));
+
+	return {
+		mostCommonMood: topMood ? MOOD_LABELS[topMood] : "—",
+		mostCommonCravings: topCraving ? CRAVING_LABELS[topCraving] : "—",
+	};
+}
+
+function Progress() {
+	const { progress } = useProgress();
+	const activeGoal = progress.activeGoal;
+
+	if (!activeGoal) {
 		return (
 			<PageLayout
 				title="Your Progress"
@@ -45,12 +85,18 @@ function Progress() {
 	}
 
 	const journey = calculateJourneyProgress(
-		MOCK_ACTIVE_GOAL.startDate,
-		MOCK_ACTIVE_GOAL.goalDays,
+		activeGoal.startDate,
+		activeGoal.targetDays,
 	);
 
-	const weekDays = getCurrentWeekCalendar(MOCK_ACTIVE_GOAL.startDate);
+	const weekDays = getCurrentWeekCalendar(activeGoal.startDate);
 	const completedThisWeek = weekDays.filter((day) => day.isCompleted).length;
+
+	const weekDateKeys = new Set(weekDays.map((day) => day.dateKey));
+	const { mostCommonMood, mostCommonCravings } = getWeeklyInsights(
+		progress.checkIns,
+		weekDateKeys,
+	);
 
 	const remainingDays = Math.max(0, journey.goalDays - journey.completedDays);
 	const progressMessage = journey.isGoalCompleted
@@ -156,13 +202,13 @@ function Progress() {
 					<StatTile
 						icon="solar:smile-circle-bold"
 						iconColor="text-[#245C48]"
-						value={MOCK_ACTIVE_GOAL.mostCommonMood}
+						value={mostCommonMood}
 						label="Most common mood"
 					/>
 					<StatTile
 						icon="solar:bolt-bold"
 						iconColor="text-[#D49A32]"
-						value={MOCK_ACTIVE_GOAL.mostCommonCravings}
+						value={mostCommonCravings}
 						label="Cravings"
 					/>
 				</div>
@@ -172,7 +218,7 @@ function Progress() {
 			<LayoutSection label="Total XP" badgeVariant="gold" variant="dark">
 				<div>
 					<p className="text-4xl font-bold text-white">
-						{MOCK_ACTIVE_GOAL.totalXP} XP
+						{progress.totalXp} XP
 					</p>
 					<p className="mt-2 text-sm text-white/75">
 						Earn 10 XP for every daily check-in.

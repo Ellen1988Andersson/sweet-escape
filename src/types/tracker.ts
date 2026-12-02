@@ -9,15 +9,15 @@ export type CravingLevel = "none" | "mild" | "moderate" | "strong";
 export interface SugarFreeGoal {
   id: string;
   targetDays: GoalDuration;
-  startDate: string; // YYYY-MM-DD (local date)
-  endDate: string;   // YYYY-MM-DD
+  startDate: string; // Full ISO timestamp for accurate 24h cycle tracking
+  endDate: string;   // Full ISO timestamp (target end or actual end)
   status: GoalStatus;
   completedAt?: string;
 }
 
 export interface DailyCheckIn {
   id: string;
-  date: string; // YYYY-MM-DD (one check-in per day)
+  date: string; // YYYY-MM-DD (local calendar day, max one check-in per day)
   goalId: string;
   stayedSugarFree: boolean;
   mood: MoodLevel;
@@ -36,6 +36,7 @@ export interface StreakRecord {
 }
 
 export interface UserProgress {
+  profileName: string;
   activeGoal: SugarFreeGoal | null;
   pastGoals: SugarFreeGoal[];
   checkIns: DailyCheckIn[];

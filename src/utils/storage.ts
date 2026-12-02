@@ -4,10 +4,12 @@ import type {
   DailyCheckIn,
   StorageResult,
 } from "../types/tracker";
+import { calculateJourneyProgress } from "./progress";
 
 const STORAGE_KEY = "sweet_escape_progress_v1";
 
 export const DEFAULT_PROGRESS: UserProgress = {
+  profileName: "",
   activeGoal: null,
   pastGoals: [],
   checkIns: [],
@@ -40,8 +42,11 @@ export function loadProgress(): StorageResult<UserProgress> {
     const normalized: UserProgress = {
       ...DEFAULT_PROGRESS,
       ...parsed,
+      profileName: typeof parsed.profileName === "string" ? parsed.profileName : "",
       pastGoals: Array.isArray(parsed.pastGoals) ? parsed.pastGoals : [],
       checkIns: Array.isArray(parsed.checkIns) ? parsed.checkIns : [],
+      totalXp: typeof parsed.totalXp === "number" ? parsed.totalXp : 0,
+      bestStreak: typeof parsed.bestStreak === "number" ? parsed.bestStreak : 0,
     };
 
     return { success: true, data: normalized };
@@ -73,17 +78,92 @@ export function saveProgress(progress: UserProgress): StorageResult<UserProgress
   }
 }
 
-// Starts a new sugar-free goal and archives any active goal
-export function startNewGoal(newGoal: SugarFreeGoal): StorageResult<UserProgress> {
+// Starts a new sugar-free goal, optionally saves profileName, and archives any active goal
+export function startNewGoal(
+  newGoal: SugarFreeGoal,
+  profileName?: string,
+): StorageResult<UserProgress> {
   const { data: current } = loadProgress();
+
   const updatedPastGoals = current.activeGoal
-    ? [...current.pastGoals, { ...current.activeGoal, status: "ended" as const }]
+    ? [
+        {
+          ...current.activeGoal,
+          endDate: new Date().toISOString(),
+          status: "ended" as const,
+        },
+        ...current.pastGoals,
+      ]
     : current.pastGoals;
+
+  const trimmedName = profileName?.trim();
 
   const updated: UserProgress = {
     ...current,
+    profileName:
+      trimmedName !== undefined && trimmedName !== ""
+        ? trimmedName
+        : current.profileName,
     activeGoal: newGoal,
     pastGoals: updatedPastGoals,
+  };
+
+  return saveProgress(updated);
+}
+
+// Marks the active goal as completed and updates bestStreak
+export function completeActiveGoal(): StorageResult<UserProgress> {
+  const { data: current } = loadProgress();
+  if (!current.activeGoal) {
+    return { success: true, data: current };
+  }
+
+  const nowIso = new Date().toISOString();
+  const completedGoal: SugarFreeGoal = {
+    ...current.activeGoal,
+    endDate: nowIso,
+    completedAt: nowIso,
+    status: "completed",
+  };
+
+  const newBestStreak = Math.max(
+    current.bestStreak,
+    current.activeGoal.targetDays,
+  );
+
+  const updated: UserProgress = {
+    ...current,
+    activeGoal: null,
+    pastGoals: [completedGoal, ...current.pastGoals],
+    bestStreak: newBestStreak,
+  };
+
+  return saveProgress(updated);
+}
+
+// Ends/breaks the active goal and updates bestStreak if a new record was reached
+export function endActiveGoal(): StorageResult<UserProgress> {
+  const { data: current } = loadProgress();
+  if (!current.activeGoal) {
+    return { success: true, data: current };
+  }
+
+  const { completedDays } = calculateJourneyProgress(
+    current.activeGoal.startDate,
+    current.activeGoal.targetDays,
+  );
+
+  const endedGoal: SugarFreeGoal = {
+    ...current.activeGoal,
+    endDate: new Date().toISOString(),
+    status: "ended",
+  };
+
+  const updated: UserProgress = {
+    ...current,
+    activeGoal: null,
+    pastGoals: [endedGoal, ...current.pastGoals],
+    bestStreak: Math.max(current.bestStreak, completedDays),
   };
 
   return saveProgress(updated);
@@ -93,7 +173,7 @@ export function startNewGoal(newGoal: SugarFreeGoal): StorageResult<UserProgress
 export function saveCheckIn(checkIn: DailyCheckIn): StorageResult<UserProgress> {
   const { data: current } = loadProgress();
   const existingIndex = current.checkIns.findIndex(
-    (item) => item.date === checkIn.date && item.goalId === checkIn.goalId
+    (item) => item.date === checkIn.date && item.goalId === checkIn.goalId,
   );
 
   let updatedCheckIns: DailyCheckIn[];
@@ -104,7 +184,7 @@ export function saveCheckIn(checkIn: DailyCheckIn): StorageResult<UserProgress> 
     updatedCheckIns = [...current.checkIns];
     updatedCheckIns[existingIndex] = checkIn;
   } else {
-    updatedCheckIns = [...current.checkIns, checkIn];
+    updatedCheckIns = [checkIn, ...current.checkIns];
   }
 
   const updated: UserProgress = {
@@ -114,6 +194,15 @@ export function saveCheckIn(checkIn: DailyCheckIn): StorageResult<UserProgress> 
   };
 
   return saveProgress(updated);
+}
+
+// Updates the saved profile name
+export function updateSavedProfileName(name: string): StorageResult<UserProgress> {
+  const { data: current } = loadProgress();
+  return saveProgress({
+    ...current,
+    profileName: name.trim(),
+  });
 }
 
 // Resets all stored user progress
