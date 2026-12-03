@@ -1,5 +1,6 @@
 import PageLayout, { LayoutSection } from "../components/PageLayout";
 import ProgressBar from "../components/ProgressBar";
+import SpeechBubble from "../components/SpeechBubble";
 import StatTile from "../components/StatTile";
 import Button from "../components/Button";
 
@@ -75,10 +76,21 @@ function Progress() {
 				subtitle="Start a new Sweet Escape to begin tracking your progress."
 			>
 				<LayoutSection label="No active goal" badgeVariant="amber" variant="sand">
-					<p className="text-sm leading-6 text-[#566B60]">
-						You haven&apos;t started a sugar-free goal yet. Choose your target
-						period to start tracking your daily cycles and overall progress.
-					</p>
+					<div className="flex items-center gap-3">
+						<img
+							src="/images/happy_waving.png"
+							alt="Sugar waving hello"
+							className="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28"
+						/>
+
+						<SpeechBubble variant="white" tail="left">
+							<p className="font-extrabold">Ready for a fresh start?</p>
+							<p className="mt-1 font-medium text-[#566B60]">
+								Pick a goal length and we&apos;ll track every day and check-in
+								together.
+							</p>
+						</SpeechBubble>
+					</div>
 
 					<div className="mt-6 flex justify-end">
 						<Button to="/start" variant="primary">
@@ -118,19 +130,36 @@ function Progress() {
 		>
 			{/* 1. Current goal & dual progress bars */}
 			<LayoutSection label="Current goal" badgeVariant="amber" variant="sand">
-				<div>
-					<div className="flex items-baseline gap-2">
-						<span className="text-5xl font-black tracking-tight text-[#24483D]">
-							{journey.completedDays}
-						</span>
-						<span className="text-lg font-bold text-[#6A746E]">
-							/ {journey.goalDays} days
-						</span>
+				<div className="flex flex-wrap items-end justify-between gap-3">
+					<div className="shrink-0 pb-4">
+						<div className="flex items-baseline gap-2">
+							<span className="text-5xl font-black tracking-tight text-[#24483D]">
+								{journey.completedDays}
+							</span>
+							<span className="text-lg font-bold text-[#6A746E]">
+								/ {journey.goalDays} days
+							</span>
+						</div>
 					</div>
-					<p className="mt-2 text-sm text-[#566B60]">{progressMessage}</p>
+
+					<div className="ml-auto flex items-center gap-2">
+						<SpeechBubble
+							variant="white"
+							tail="right"
+							className="mb-3 px-3.5 py-2.5"
+						>
+							<p>{progressMessage}</p>
+						</SpeechBubble>
+
+						<img
+							src="/images/peekaboo.png"
+							alt="Sugar peeking over the divider"
+							className="h-20 w-24 shrink-0 object-contain object-bottom sm:h-24 sm:w-28"
+						/>
+					</div>
 				</div>
 
-				<div className="mt-6 space-y-5 border-t-2 border-[#24483D]/10 pt-5">
+				<div className="space-y-5 border-t-2 border-[#24483D]/10 pt-5">
 					<ProgressBar
 						label="Goal progress"
 						sublabel={`${journey.completedDays} / ${journey.goalDays} days`}
