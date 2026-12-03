@@ -16,22 +16,25 @@ const StatTile: React.FC<StatTileProps> = ({
 	variant = "cream",
 }) => {
 	const variantStyles: Record<NonNullable<StatTileProps["variant"]>, string> = {
-		white: "bg-white border border-[#EAEDE5] text-[#24483D]",
-		cream: "bg-[#F7F5EF] border border-[#CFE0D6] text-[#24483D]",
-		teal: "bg-[#DCEBE1] text-[#24483D]",
+		white:
+			"bg-linear-to-b from-white to-[#F2F3EE] border-2 border-b-4 border-[#CFD4C9] text-[#24483D] shadow-[inset_0_2px_0_rgba(255,255,255,0.9)]",
+		cream:
+			"bg-linear-to-b from-[#FCFBF7] to-[#EFECE2] border-2 border-b-4 border-[#B6CBBF] text-[#24483D] shadow-[inset_0_2px_0_rgba(255,255,255,0.95)]",
+		teal:
+			"bg-linear-to-b from-[#E7F3EB] to-[#CDE3D5] border-2 border-b-4 border-[#96BCA6] text-[#24483D] shadow-[inset_0_2px_0_rgba(255,255,255,0.75)]",
 	};
 
 	return (
 		<div
-			className={`flex flex-col items-center rounded-2xl px-3 py-5 text-center ${variantStyles[variant]}`}
+			className={`flex flex-col items-center rounded-2xl px-3 py-4 text-center ${variantStyles[variant]}`}
 		>
 			<div className={`flex h-11 w-11 items-center justify-center ${iconColor}`}>
-				<Icon icon={icon} width={26} height={26} aria-hidden="true" />
+				<Icon icon={icon} width={28} height={28} aria-hidden="true" />
 			</div>
 
-			<p className="mt-3 text-base font-bold text-[#24483D]">{value}</p>
+			<p className="mt-2 text-lg font-black text-[#24483D]">{value}</p>
 
-			<p className="mt-1 text-xs font-medium text-[#6A746E]">{label}</p>
+			<p className="mt-0.5 text-xs font-bold text-[#5A6660]">{label}</p>
 		</div>
 	);
 };

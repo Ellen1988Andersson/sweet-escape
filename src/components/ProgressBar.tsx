@@ -22,33 +22,33 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
 
 	const trackStyles =
 		variant === "dark"
-			? "bg-white/20"
-			: "bg-[#24483D]/15";
+			? "bg-[#132922]/80 border-2 border-[#10221C] shadow-[inset_0_2px_4px_rgba(0,0,0,0.45)]"
+			: "bg-[#D5CEBE] border-2 border-[#B3A892] shadow-[inset_0_2px_4px_rgba(36,72,61,0.18)]";
 
 	const fillStyles =
-		variant === "dark" ? "bg-[#3FA37C]" : "bg-[#24483D]";
+		"bg-linear-to-b from-[#6EF21D] via-[#34C712] to-[#1FA306] shadow-[inset_0_2px_0_rgba(255,255,255,0.65)]";
 
 	const labelStyles =
 		variant === "dark" ? "text-white" : "text-[#24483D]";
 
 	const sublabelStyles =
-		variant === "dark" ? "text-white/75" : "text-[#24483D]/75";
+		variant === "dark" ? "text-white/80" : "text-[#5A6660]";
 
-	const heightStyles = size === "sm" ? "h-2.5" : "h-3.5";
+	const heightStyles = size === "sm" ? "h-3.5" : "h-4.5";
 
 	return (
 		<div className={`w-full ${className}`}>
 			<div className="mb-2 flex items-baseline justify-between gap-2">
-				<span className={`text-sm font-semibold ${labelStyles}`}>
+				<span className={`text-sm font-extrabold ${labelStyles}`}>
 					{label}
 				</span>
 
 				<div
-					className={`flex items-center gap-2 text-xs font-medium ${sublabelStyles}`}
+					className={`flex items-center gap-2 text-xs font-bold ${sublabelStyles}`}
 				>
 					{sublabel && <span>{sublabel}</span>}
 					{showPercentage && (
-						<span className={`font-bold ${labelStyles}`}>
+						<span className={`font-black ${labelStyles}`}>
 							{clampedPercentage}%
 						</span>
 					)}
@@ -61,12 +61,14 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
 				aria-valuenow={clampedPercentage}
 				aria-valuemin={0}
 				aria-valuemax={100}
-				className={`w-full overflow-hidden rounded-full ${heightStyles} ${trackStyles}`}
+				className={`w-full overflow-hidden rounded-full p-0.5 ${heightStyles} ${trackStyles}`}
 			>
-				<div
-					className={`h-full rounded-full transition-all duration-500 ease-out ${fillStyles}`}
-					style={{ width: `${clampedPercentage}%` }}
-				/>
+				{clampedPercentage > 0 && (
+					<div
+						className={`h-full rounded-full transition-all duration-500 ease-out ${fillStyles}`}
+						style={{ width: `${clampedPercentage}%` }}
+					/>
+				)}
 			</div>
 		</div>
 	);
