@@ -1,7 +1,8 @@
+import { Icon } from "@iconify/react";
+
 import PageLayout, { LayoutSection } from "../components/PageLayout";
 import ProgressBar from "../components/ProgressBar";
 import SpeechBubble from "../components/SpeechBubble";
-import StatTile from "../components/StatTile";
 import Button from "../components/Button";
 
 import { useProgress } from "../hooks/useProgress";
@@ -11,19 +12,82 @@ import {
 	getCurrentWeekCalendar,
 } from "../utils/progress";
 
-const MOOD_LABELS: Record<MoodLevel, string> = {
+const MOOD_LABELS: Partial<Record<MoodLevel, string>> & Record<string, string> = {
 	great: "Great",
 	good: "Good",
 	okay: "Okay",
+	struggling: "Struggling",
 	tough: "Tough",
 };
 
-const CRAVING_LABELS: Record<CravingLevel, string> = {
+const MOOD_IMAGES: Record<string, string> = {
+	great: "/images/excited.png",
+	good: "/images/happy_waving.png",
+	okay: "/images/peekaboo.png",
+	struggling: "/images/sad.png",
+	tough: "/images/sad.png",
+};
+
+const CRAVING_LABELS: Partial<Record<CravingLevel, string>> & Record<string, string> = {
 	none: "None",
+	"a-little": "A little",
+	"a-lot": "A lot",
 	mild: "Mild",
 	moderate: "Moderate",
 	strong: "Strong",
 };
+
+const CRAVING_IMAGES: Record<string, string> = {
+	none: "/images/love.png",
+	"a-little": "/images/peekaboo.png",
+	mild: "/images/peekaboo.png",
+	"a-lot": "/images/craving.png",
+	moderate: "/images/craving.png",
+	strong: "/images/craving.png",
+};
+
+interface InsightCardProps {
+	imageSrc?: string;
+	imageAlt?: string;
+	fallbackIcon: string;
+	fallbackIconColor: string;
+	value: string;
+	label: string;
+}
+
+function InsightCard({
+	imageSrc,
+	imageAlt,
+	fallbackIcon,
+	fallbackIconColor,
+	value,
+	label,
+}: InsightCardProps) {
+	return (
+		<div className="flex flex-col items-center rounded-2xl border-2 border-b-4 border-[#CFD4C9] bg-linear-to-b from-white to-[#F2F3EE] px-3 py-4 text-center text-[#24483D] shadow-[inset_0_2px_0_rgba(255,255,255,0.9)]">
+			<div className="flex h-14 w-14 items-center justify-center">
+				{imageSrc ? (
+					<img
+						src={imageSrc}
+						alt={imageAlt ?? label}
+						className="h-14 w-14 object-contain"
+					/>
+				) : (
+					<Icon
+						icon={fallbackIcon}
+						width={30}
+						height={30}
+						className={fallbackIconColor}
+						aria-hidden="true"
+					/>
+				)}
+			</div>
+
+			<p className="mt-2 text-lg font-black text-[#24483D]">{value}</p>
+			<p className="mt-0.5 text-xs font-bold text-[#5A6660]">{label}</p>
+		</div>
+	);
+}
 
 function getMostFrequentValue<T extends string>(items: T[]): T | null {
 	if (items.length === 0) return null;
@@ -54,8 +118,12 @@ function getWeeklyInsights(checkIns: DailyCheckIn[], weekDateKeys: Set<string>) 
 	const topCraving = getMostFrequentValue(source.map((c) => c.craving));
 
 	return {
-		mostCommonMood: topMood ? MOOD_LABELS[topMood] : "—",
-		mostCommonCravings: topCraving ? CRAVING_LABELS[topCraving] : "—",
+		mostCommonMood: topMood ? (MOOD_LABELS[topMood] ?? topMood) : "—",
+		mostCommonMoodImage: topMood ? MOOD_IMAGES[topMood] : undefined,
+		mostCommonCravings: topCraving
+			? (CRAVING_LABELS[topCraving] ?? topCraving)
+			: "—",
+		mostCommonCravingImage: topCraving ? CRAVING_IMAGES[topCraving] : undefined,
 	};
 }
 
@@ -111,10 +179,12 @@ function Progress() {
 	const completedThisWeek = weekDays.filter((day) => day.isCompleted).length;
 
 	const weekDateKeys = new Set(weekDays.map((day) => day.dateKey));
-	const { mostCommonMood, mostCommonCravings } = getWeeklyInsights(
-		progress.checkIns,
-		weekDateKeys,
-	);
+	const {
+		mostCommonMood,
+		mostCommonMoodImage,
+		mostCommonCravings,
+		mostCommonCravingImage,
+	} = getWeeklyInsights(progress.checkIns, weekDateKeys);
 
 	const remainingDays = Math.max(0, journey.goalDays - journey.completedDays);
 	const progressMessage = journey.isGoalCompleted
@@ -126,7 +196,6 @@ function Progress() {
 	return (
 		<PageLayout
 			title={pageTitle}
-			subtitle="See how far you've come."
 		>
 			{/* 1. Current goal & dual progress bars */}
 			<LayoutSection label="Current goal" badgeVariant="amber" variant="sand">
@@ -237,17 +306,21 @@ function Progress() {
 				</h2>
 
 				<div className="mt-4 grid grid-cols-2 gap-3">
-					<StatTile
-						icon="solar:smile-circle-bold"
-						iconColor="text-[#245C48]"
+					<InsightCard
+						imageSrc={mostCommonMoodImage}
+						imageAlt={`Sugar looking ${mostCommonMood.toLowerCase()}`}
+						fallbackIcon="solar:smile-circle-bold"
+						fallbackIconColor="text-[#245C48]"
 						value={mostCommonMood}
 						label="Most common mood"
 					/>
-					<StatTile
-						icon="solar:bolt-bold"
-						iconColor="text-[#D49A32]"
+					<InsightCard
+						imageSrc={mostCommonCravingImage}
+						imageAlt={`Sugar for ${mostCommonCravings.toLowerCase()} cravings`}
+						fallbackIcon="solar:bolt-bold"
+						fallbackIconColor="text-[#D49A32]"
 						value={mostCommonCravings}
-						label="Cravings"
+						label="Most common craving"
 					/>
 				</div>
 			</LayoutSection>

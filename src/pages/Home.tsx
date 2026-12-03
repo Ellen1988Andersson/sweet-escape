@@ -17,7 +17,7 @@ const Home: React.FC = () => {
 	const trimmedName = (progress.profileName ?? "").trim();
 
 	const subtitle = trimmedName
-		? `Welcome back, ${trimmedName}! Track your sugar-free journey, one day at a time.`
+		? `Welcome back, ${trimmedName}!`
 		: "Track your sugar-free journey, one day at a time.";
 
 	const streakLabel =

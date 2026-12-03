@@ -2,9 +2,9 @@ export type GoalDuration = 7 | 30 | 90 | number;
 
 export type GoalStatus = "active" | "completed" | "ended";
 
-export type MoodLevel = "great" | "good" | "okay" | "tough";
+export type MoodLevel = "great" | "good" | "okay" | "struggling";
 
-export type CravingLevel = "none" | "mild" | "moderate" | "strong";
+export type CravingLevel = "none" | "a-little" | "a-lot";
 
 export interface SugarFreeGoal {
   id: string;
