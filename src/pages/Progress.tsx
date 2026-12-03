@@ -62,10 +62,16 @@ function Progress() {
 	const { progress } = useProgress();
 	const activeGoal = progress.activeGoal;
 
+	const pageTitle = (
+		<>
+			My <span className="text-[#B85414]">Progress</span>
+		</>
+	);
+
 	if (!activeGoal) {
 		return (
 			<PageLayout
-				title="Your Progress"
+				title={pageTitle}
 				subtitle="Start a new Sweet Escape to begin tracking your progress."
 			>
 				<LayoutSection label="No active goal" badgeVariant="amber" variant="sand">
@@ -76,7 +82,7 @@ function Progress() {
 
 					<div className="mt-6 flex justify-end">
 						<Button to="/start" variant="primary">
-							Start your journey
+							START YOUR JOURNEY
 						</Button>
 					</div>
 				</LayoutSection>
@@ -107,24 +113,24 @@ function Progress() {
 
 	return (
 		<PageLayout
-			title="Your Progress"
+			title={pageTitle}
 			subtitle="See how far you've come."
 		>
 			{/* 1. Current goal & dual progress bars */}
 			<LayoutSection label="Current goal" badgeVariant="amber" variant="sand">
 				<div>
 					<div className="flex items-baseline gap-2">
-						<span className="text-5xl font-bold tracking-tight text-[#24483D]">
+						<span className="text-5xl font-black tracking-tight text-[#24483D]">
 							{journey.completedDays}
 						</span>
-						<span className="text-lg font-medium text-[#6A746E]">
+						<span className="text-lg font-bold text-[#6A746E]">
 							/ {journey.goalDays} days
 						</span>
 					</div>
 					<p className="mt-2 text-sm text-[#566B60]">{progressMessage}</p>
 				</div>
 
-				<div className="mt-6 space-y-5 border-t border-[#24483D]/10 pt-5">
+				<div className="mt-6 space-y-5 border-t-2 border-[#24483D]/10 pt-5">
 					<ProgressBar
 						label="Goal progress"
 						sublabel={`${journey.completedDays} / ${journey.goalDays} days`}
@@ -147,24 +153,27 @@ function Progress() {
 
 			{/* 2. This week (completed at 00:00 local midnight) */}
 			<LayoutSection label="This week" badgeVariant="dark" variant="teal">
-				<h2 className="text-lg font-bold text-[#24483D]">Completed days</h2>
+				<h2 className="text-lg font-black text-[#24483D]">Completed days</h2>
 				<p className="mt-1 text-sm text-[#24483D]/80">
 					Each day is checked off once you make it past midnight (00:00).
 				</p>
 
-				<div className="mt-5 grid grid-cols-7 gap-2 rounded-2xl border border-[#CFE0D6] bg-[#F7F5EF] p-4">
+				<div className="mt-5 grid grid-cols-7 gap-2 rounded-2xl border-2 border-b-4 border-[#B6CBBF] bg-linear-to-b from-[#FCFBF7] to-[#EFECE2] p-4 shadow-[inset_0_2px_0_rgba(255,255,255,0.95)]">
 					{weekDays.map((day) => {
-						let circleStyle = "bg-[#EAE4D7] text-[#6A746E]";
+						let circleStyle =
+							"border-2 border-[#D2C9B6] bg-[#EAE4D7] text-[#6A746E]";
 
 						if (day.isCompleted) {
-							circleStyle = "bg-[#24483D] text-white";
+							circleStyle =
+								"border-2 border-b-[3px] border-[#115E02] bg-linear-to-b from-[#6EF21D] to-[#34C712] text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.6)] [text-shadow:0_1.5px_0_#115E02]";
 						} else if (day.isToday) {
-							circleStyle = "bg-[#F4A261] text-[#24483D]";
+							circleStyle =
+								"border-2 border-b-[3px] border-[#9E4E0D] bg-linear-to-b from-[#FFC482] to-[#F99B45] text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.6)] [text-shadow:0_1.5px_0_#9E4E0D]";
 						}
 
 						return (
 							<div key={day.dateKey} className="flex flex-col items-center gap-2">
-								<span className="text-xs font-medium text-[#6A746E]">
+								<span className="text-xs font-bold text-[#6A746E]">
 									{day.label}
 								</span>
 								<div
@@ -175,7 +184,7 @@ function Progress() {
 												? "In progress today"
 												: "Upcoming"
 									}`}
-									className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold transition-colors ${circleStyle}`}
+									className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-black transition-colors ${circleStyle}`}
 								>
 									{day.isCompleted ? "✓" : "•"}
 								</div>
@@ -185,7 +194,7 @@ function Progress() {
 				</div>
 
 				<p className="mt-4 text-sm text-[#24483D]/80">
-					<span className="font-semibold text-[#24483D]">
+					<span className="font-bold text-[#24483D]">
 						{completedThisWeek}
 					</span>{" "}
 					{completedThisWeek === 1 ? "day" : "days"} completed this week
@@ -194,7 +203,7 @@ function Progress() {
 
 			{/* 3. Weekly insights */}
 			<LayoutSection label="Weekly insights" badgeVariant="amber" variant="sand">
-				<h2 className="text-lg font-bold text-[#24483D]">
+				<h2 className="text-lg font-black text-[#24483D]">
 					How you&apos;ve been feeling
 				</h2>
 
@@ -217,7 +226,7 @@ function Progress() {
 			{/* 4. Total XP */}
 			<LayoutSection label="Total XP" badgeVariant="gold" variant="dark">
 				<div>
-					<p className="text-4xl font-bold text-white">
+					<p className="text-4xl font-black text-white">
 						{progress.totalXp} XP
 					</p>
 					<p className="mt-2 text-sm text-white/75">

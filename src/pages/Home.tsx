@@ -13,7 +13,7 @@ const Home: React.FC = () => {
 	} = useProgress();
 
 	const hasActiveGoal = progress.activeGoal !== null;
-	const trimmedName = progress.profileName.trim();
+	const trimmedName = (progress.profileName ?? "").trim();
 
 	const subtitle = trimmedName
 		? `Welcome back, ${trimmedName}! Track your sugar-free journey, one day at a time.`
@@ -23,7 +23,14 @@ const Home: React.FC = () => {
 		currentStreakDays === 1 ? "1 day" : `${currentStreakDays} days`;
 
 	return (
-		<PageLayout title="Sweet Escape" subtitle={subtitle}>
+		<PageLayout
+			title={
+				<>
+					Sweet <span className="text-[#B85414]">Escape</span>
+				</>
+			}
+			subtitle={subtitle}
+		>
 			{/* Section 1: Current streak */}
 			<LayoutSection label="Current streak" badgeVariant="amber" variant="sand">
 				<div className="flex items-center justify-between gap-4">
@@ -64,14 +71,8 @@ const Home: React.FC = () => {
 						</p>
 
 						<div className="mt-5 flex justify-end">
-							<Button to="/start" variant="secondary">
-								Start
-								<Icon
-									icon="solar:arrow-right-linear"
-									width={18}
-									height={18}
-									aria-hidden="true"
-								/>
+							<Button to="/start" variant="primary">
+								START
 							</Button>
 						</div>
 					</>
@@ -86,14 +87,8 @@ const Home: React.FC = () => {
 						</p>
 
 						<div className="mt-5 flex justify-end">
-							<Button to="/check-in" variant="secondary">
-								Check in
-								<Icon
-									icon="solar:arrow-right-linear"
-									width={18}
-									height={18}
-									aria-hidden="true"
-								/>
+							<Button to="/check-in" variant="primary">
+								CHECK IN
 							</Button>
 						</div>
 					</>
@@ -108,14 +103,8 @@ const Home: React.FC = () => {
 						</p>
 
 						<div className="mt-5 flex justify-end">
-							<Button to="/progress" variant="secondary">
-								View progress
-								<Icon
-									icon="solar:arrow-right-linear"
-									width={18}
-									height={18}
-									aria-hidden="true"
-								/>
+							<Button to="/progress" variant="primary">
+								VIEW PROGRESS
 							</Button>
 						</div>
 					</>
