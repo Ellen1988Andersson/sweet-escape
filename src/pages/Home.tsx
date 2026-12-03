@@ -2,6 +2,7 @@ import { Icon } from "@iconify/react";
 
 import Button from "../components/Button";
 import PageLayout, { LayoutSection } from "../components/PageLayout";
+import SpeechBubble from "../components/SpeechBubble";
 import StatTile from "../components/StatTile";
 import { useProgress } from "../hooks/useProgress";
 
@@ -146,6 +147,33 @@ const Home: React.FC = () => {
 						label="Total XP"
 						variant="cream"
 					/>
+				</div>
+			</LayoutSection>
+
+			{/* Section 4: Sugar Coach */}
+			<LayoutSection
+				label="Your little coach"
+				badgeVariant="teal"
+				variant="sand"
+			>
+				<div className="flex items-center gap-3">
+					<img
+						src="/images/sugar-coach.webp"
+						alt="Sugar, your Sugar Escape cat coach"
+						className="h-28 w-28 shrink-0 object-contain sm:h-32 sm:w-32"
+					/>
+
+					<SpeechBubble variant="amber" tail="left">
+						<p className="font-extrabold">
+							Hey, I&apos;m Sugar!
+						</p>
+						<p className="mt-1 font-medium">
+							Having a craving? Don&apos;t eat it, share it with me!
+						</p>
+						<p className="mt-2 font-extrabold">
+							Let&apos;s beat those cravings!
+						</p>
+					</SpeechBubble>
 				</div>
 			</LayoutSection>
 		</PageLayout>
