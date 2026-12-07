@@ -3,6 +3,8 @@ import { Icon } from "@iconify/react";
 interface StatTileProps {
 	icon: string;
 	iconColor?: string;
+	iconShadow?: string;
+	overlayIcon?: string;
 	value: string | number;
 	label: string;
 	variant?: "white" | "cream" | "teal";
@@ -11,6 +13,8 @@ interface StatTileProps {
 const StatTile: React.FC<StatTileProps> = ({
 	icon,
 	iconColor = "text-[#24483D]",
+	iconShadow = "",
+	overlayIcon,
 	value,
 	label,
 	variant = "cream",
@@ -28,8 +32,19 @@ const StatTile: React.FC<StatTileProps> = ({
 		<div
 			className={`flex flex-col items-center rounded-2xl px-3 py-4 text-center ${variantStyles[variant]}`}
 		>
-			<div className={`flex h-11 w-11 items-center justify-center ${iconColor}`}>
-				<Icon icon={icon} width={28} height={28} aria-hidden="true" />
+			<div
+				className={`relative flex h-11 w-11 items-center justify-center ${iconColor} ${iconShadow}`}
+			>
+				<Icon icon={icon} width={34} height={34} aria-hidden="true" />
+				{overlayIcon && (
+					<Icon
+						icon={overlayIcon}
+						width={22}
+						height={22}
+						className="absolute text-white"
+						aria-hidden="true"
+					/>
+				)}
 			</div>
 
 			<p className="mt-2 text-lg font-black text-[#24483D]">{value}</p>

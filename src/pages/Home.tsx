@@ -51,9 +51,9 @@ const Home: React.FC = () => {
 
 					<Icon
 						icon="solar:fire-bold"
-						width={36}
-						height={36}
-						className="shrink-0 text-[#F4A261]"
+						width={38}
+						height={38}
+						className="shrink-0 text-[#F4A261] drop-shadow-[0_2px_0_#9E4E0D]"
 						aria-hidden="true"
 					/>
 				</div>
@@ -64,7 +64,7 @@ const Home: React.FC = () => {
 				{!hasActiveGoal ? (
 					<>
 						<h2 className="text-lg font-bold text-white">
-							Ready to begin your journey?
+							Ready to begin?
 						</h2>
 						<p className="mt-1.5 text-sm leading-6 text-white/80">
 							Set your sugar-free goal period to start tracking your progress
@@ -99,13 +99,13 @@ const Home: React.FC = () => {
 							Today&apos;s check-in is complete!
 						</h2>
 						<p className="mt-1.5 text-sm leading-6 text-white/80">
-							Great work showing up today. Check your progress or come back
-							tomorrow for your next check-in.
+							Great work showing up today. Need to adjust something? You can
+							update today&apos;s check-in anytime before midnight.
 						</p>
 
 						<div className="mt-5 flex justify-end">
-							<Button to="/progress" variant="primary">
-								VIEW PROGRESS
+							<Button to="/check-in?edit=true" variant="primary">
+								UPDATE CHECK-IN
 							</Button>
 						</div>
 					</>
@@ -127,7 +127,15 @@ const Home: React.FC = () => {
 								: "solar:clock-circle-bold"
 						}
 						iconColor={
-							hasCheckedInToday ? "text-[#245C48]" : "text-[#F4A261]"
+							hasCheckedInToday ? "text-[#34C712]" : "text-[#F4A261]"
+						}
+						iconShadow={
+							hasCheckedInToday
+								? "drop-shadow-[0_2px_0_#115E02]"
+								: "drop-shadow-[0_2px_0_#9E4E0D]"
+						}
+						overlayIcon={
+							hasCheckedInToday ? "material-symbols:check-rounded" : undefined
 						}
 						value={hasCheckedInToday ? "Done" : "Pending"}
 						label="Check-in"
@@ -136,6 +144,7 @@ const Home: React.FC = () => {
 					<StatTile
 						icon="solar:fire-bold"
 						iconColor="text-[#F4A261]"
+						iconShadow="drop-shadow-[0_2px_0_#9E4E0D]"
 						value={currentStreakDays}
 						label="Streak days"
 						variant="cream"
@@ -143,6 +152,7 @@ const Home: React.FC = () => {
 					<StatTile
 						icon="solar:stars-bold"
 						iconColor="text-[#D49A32]"
+						iconShadow="drop-shadow-[0_2px_0_#9E4E0D]"
 						value={progress.totalXp}
 						label="Total XP"
 						variant="cream"

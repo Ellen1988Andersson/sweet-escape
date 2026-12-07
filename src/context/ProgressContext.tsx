@@ -43,7 +43,11 @@ export interface ProgressContextValue {
   hasCheckedInToday: boolean;
   currentStreakDays: number;
   effectiveBestStreak: number;
-  startGoal: (targetDays: GoalDuration, profileName?: string) => boolean;
+  startGoal: (
+    targetDays: GoalDuration,
+    profileName?: string,
+    startTomorrow?: boolean,
+  ) => boolean;
   submitCheckIn: (input: CheckInInput) => boolean;
   breakActiveGoal: () => boolean;
   updateProfileName: (name: string) => boolean;
@@ -111,12 +115,24 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const effectiveBestStreak = Math.max(progress.bestStreak, currentStreakDays);
 
   const startGoal = useCallback(
-    (targetDays: GoalDuration, profileName?: string): boolean => {
+    (targetDays: GoalDuration,
+      profileName?: string,
+      startTomorrow: boolean = false,
+    ): boolean => {
       if (!Number.isFinite(targetDays) || targetDays <= 0) {
         return false;
       }
 
-      const startDate = new Date();
+      const current = new Date();
+      const startDate = new Date(
+        current.getFullYear(),
+        current.getMonth(),
+        current.getDate() + (startTomorrow ? 1 : 0),
+        0,
+        0,
+        0,
+        0,
+      );
       const endDate = new Date(startDate.getTime() + targetDays * MS_PER_DAY);
 
       const newGoal: SugarFreeGoal = {

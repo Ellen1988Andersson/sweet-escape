@@ -6,6 +6,7 @@ import { Icon } from "@iconify/react";
 import PageLayout from "../components/PageLayout";
 import Card from "../components/Card";
 import Button from "../components/Button";
+import SpeechBubble from "../components/SpeechBubble";
 import { useProgress } from "../hooks/useProgress";
 
 const GOAL_OPTIONS = [7, 30, 60, 90, 180, 365];
@@ -17,11 +18,12 @@ function Start() {
 
   const activeGoal = progress.activeGoal;
 
-  const [step, setStep] = useState<1 | 2>(1);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
   const [goalDays, setGoalDays] = useState<number | null>(null);
   const [profileName, setProfileName] = useState<string>(
     progress.profileName ?? "",
   );
+  const [hadSugarToday, setHadSugarToday] = useState<boolean>(false);
   const [nameTouched, setNameTouched] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -30,7 +32,7 @@ function Start() {
 
   const trimmedName = profileName.trim();
   const isNameInvalid = nameTouched && trimmedName.length === 0;
-  const canStart = goalDays !== null && trimmedName.length > 0;
+  const canContinueStep2 = goalDays !== null && trimmedName.length > 0;
 
   useEffect(() => {
     if (hasChangedStep.current) {
@@ -38,14 +40,26 @@ function Start() {
     }
   }, [step]);
 
-  function changeStep(nextStep: 1 | 2) {
+  function changeStep(nextStep: 1 | 2 | 3) {
     hasChangedStep.current = true;
     setErrorMessage(null);
     setStep(nextStep);
   }
 
+  function handleContinueFromStep2() {
+    setNameTouched(true);
+
+    if (!canContinueStep2) {
+      return;
+    }
+
+    changeStep(3);
+  }
+
   function handleBack() {
-    if (step === 2) {
+    if (step === 3) {
+      changeStep(2);
+    } else if (step === 2) {
       changeStep(1);
     } else {
       navigate("/");
@@ -59,7 +73,7 @@ function Start() {
       return;
     }
 
-    const saved = startGoal(goalDays, trimmedName);
+    const saved = startGoal(goalDays, trimmedName, hadSugarToday);
 
     if (!saved) {
       setErrorMessage(
@@ -111,16 +125,22 @@ function Start() {
       <>
         Start your <span className="text-[#B85414]">Sweet Escape</span>
       </>
-    ) : (
+    ) : step === 2 ? (
       <>
         What&apos;s your <span className="text-[#B85414]">GOAL?</span>
+      </>
+    ) : (
+      <>
+        When do we <span className="text-[#B85414]">START?</span>
       </>
     );
 
   const pageSubtitle =
     step === 1
       ? "Build healthier habits, stay motivated, and track your progress — one sugar-free day at a time."
-      : "Enter your name and choose a goal length that feels right for you.";
+      : step === 2
+        ? "Enter your name and choose a goal length that feels right for you."
+        : "Let us know if you've already had sugar today so your start time is accurate.";
 
   return (
     <PageLayout title={pageTitle} subtitle={pageSubtitle}>
@@ -135,7 +155,7 @@ function Start() {
           size="icon"
           variant="secondary"
           onClick={handleBack}
-          ariaLabel={step === 2 ? "Previous step" : "Back to home"}
+          ariaLabel={step > 1 ? "Previous step" : "Back to home"}
         >
           <Icon
             icon="solar:alt-arrow-left-bold"
@@ -147,17 +167,17 @@ function Start() {
         </Button>
 
         <span className="text-xs font-semibold tracking-wide text-[#4F5D57] uppercase">
-          Step {step} of 2
+          Step {step} of 3
         </span>
       </div>
 
       {/* Step progress bar */}
       <div
         role="group"
-        aria-label={`Step ${step} of 2`}
+        aria-label={`Step ${step} of 3`}
         className="flex gap-2"
       >
-        {[1, 2].map((item) => (
+        {[1, 2, 3].map((item) => (
           <div
             key={item}
             aria-hidden="true"
@@ -191,7 +211,7 @@ function Start() {
                   Track your streak
                 </h2>
                 <p className="mt-0.5 text-sm leading-5 text-[#4F5D57]">
-                  Every completed 24 hours counts as one sugar-free day.
+                  Every completed day past midnight counts toward your streak.
                 </p>
               </div>
             </Card>
@@ -215,12 +235,15 @@ function Start() {
               </div>
             </Card>
 
-            <Card variant="sand" className="flex items-center gap-4 px-5 py-4">
+            <Card
+              variant="sand"
+              className="flex items-center gap-4 border-[#E2B76B] bg-linear-to-b from-[#FFFDF7] to-[#F7E8C8] px-5 py-4"
+            >
               <Icon
                 icon="solar:stars-bold"
                 width={26}
                 height={26}
-                className="shrink-0 text-[#B56950]"
+                className="shrink-0 text-[#D49A32]"
                 aria-hidden="true"
               />
 
@@ -276,10 +299,10 @@ function Start() {
               onBlur={() => setNameTouched(true)}
               placeholder="What's your name?"
               maxLength={40}
-              className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#24483D] placeholder:text-[#7A857F] focus:outline-2 focus:outline-offset-1 ${
+              className={`w-full rounded-xl border-2 bg-white px-3.5 py-2.5 text-sm font-semibold text-[#24483D] shadow-[inset_0_2px_0_rgba(36,72,61,0.05)] placeholder:font-normal placeholder:text-[#7A857F] focus:outline-none ${
                 isNameInvalid
-                  ? "border-[#8B2626] focus:border-[#8B2626] focus:outline-[#8B2626]"
-                  : "border-[#CFC7B6] focus:border-[#24483D] focus:outline-[#24483D]"
+                  ? "border-[#8B2626] focus:border-[#8B2626]"
+                  : "border-[#CFC7B6] focus:border-[#24483D]"
               }`}
             />
 
@@ -312,10 +335,10 @@ function Start() {
                   type="button"
                   onClick={() => setGoalDays(days)}
                   aria-pressed={selected}
-                  className={`flex min-h-15 items-center justify-between gap-2 rounded-2xl border-2 px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24483D] ${
+                  className={`flex min-h-15 items-center justify-between gap-2 rounded-2xl border-2 border-b-4 px-4 py-3 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24483D] ${
                     selected
-                      ? "border-[#24483D] bg-[#DCEBE1]"
-                      : "border-transparent bg-white hover:border-[#CFC7B6]"
+                      ? "border-[#24483D] bg-linear-to-b from-[#E7F3EB] to-[#CDE3D5] shadow-[inset_0_2px_0_rgba(255,255,255,0.8)]"
+                      : "border-[#CFC7B6] bg-linear-to-b from-white to-[#F5F2EA] shadow-[inset_0_2px_0_rgba(255,255,255,0.9)] hover:border-[#96BCA6]"
                   }`}
                 >
                   <span className="flex items-baseline gap-1.5">
@@ -341,6 +364,111 @@ function Start() {
             })}
           </motion.div>
 
+          <div className="flex justify-end pt-1">
+            <Button
+              type="button"
+              variant="primary"
+              disabled={!canContinueStep2}
+              onClick={handleContinueFromStep2}
+            >
+              CONTINUE
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* STEP 3: Sugar today & start time */}
+      {step === 3 && (
+        <div className="space-y-6">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+            className="space-y-5"
+          >
+            <Card variant="teal" className="space-y-3 p-4">
+              <span className="block text-sm font-bold text-[#24483D]">
+                Have you had any sugar or snacks today?
+              </span>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => setHadSugarToday(false)}
+                  aria-pressed={!hadSugarToday}
+                  className={`flex items-center justify-between gap-2 rounded-2xl border-2 border-b-4 px-4 py-3.5 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24483D] ${
+                    !hadSugarToday
+                      ? "border-[#24483D] bg-linear-to-b from-white to-[#E7F3EB] shadow-[inset_0_2px_0_rgba(255,255,255,0.9)]"
+                      : "border-[#96BCA6]/70 bg-white/80 hover:border-[#24483D] hover:bg-white"
+                  }`}
+                >
+                  <span className="text-sm font-bold text-[#24483D]">
+                    No, start today
+                  </span>
+
+                  {!hadSugarToday && (
+                    <Icon
+                      icon="solar:check-circle-bold"
+                      width={20}
+                      height={20}
+                      className="shrink-0 text-[#24483D]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setHadSugarToday(true)}
+                  aria-pressed={hadSugarToday}
+                  className={`flex items-center justify-between gap-2 rounded-2xl border-2 border-b-4 px-4 py-3.5 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24483D] ${
+                    hadSugarToday
+                      ? "border-[#9E4E0D] bg-linear-to-b from-[#FFFDF7] to-[#F7E8C8] shadow-[inset_0_2px_0_rgba(255,255,255,0.9)]"
+                      : "border-[#96BCA6]/70 bg-white/80 hover:border-[#24483D] hover:bg-white"
+                  }`}
+                >
+                  <span className="text-sm font-bold text-[#24483D]">
+                    Yes, start tomorrow
+                  </span>
+
+                  {hadSugarToday && (
+                    <Icon
+                      icon="solar:check-circle-bold"
+                      width={20}
+                      height={20}
+                      className="shrink-0 text-[#9E4E0D]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              </div>
+            </Card>
+
+            {/* Sugar confirming when the streak or goal starts */}
+            <div className="flex items-center gap-3">
+              <img
+                src={
+                  hadSugarToday
+                    ? "/images/peekaboo.png"
+                    : "/images/confident.png"
+                }
+                alt={
+                  hadSugarToday
+                    ? "Sugar peeking in before your goal starts tomorrow"
+                    : "Sugar looking confident about starting your streak today"
+                }
+                className="h-24 w-24 shrink-0 object-contain"
+              />
+              <SpeechBubble variant="amber" tail="left">
+                <p className="text-xs leading-5 font-bold">
+                  {hadSugarToday
+                    ? "Your goal starts at 00:00 tomorrow! Fresh start ahead."
+                    : "Your streak counts from 00:00 today! Let's do this."}
+                </p>
+              </SpeechBubble>
+            </div>
+          </motion.div>
+
           {errorMessage && (
             <p
               role="alert"
@@ -350,19 +478,14 @@ function Start() {
             </p>
           )}
 
-          <p className="text-xs leading-5 text-[#4F5D57]">
-            Your 24-hour streak timer starts right when you begin. You can start
-            a new goal once this journey finishes or is ended.
-          </p>
-
           <div className="flex justify-end pt-1">
             <Button
               type="button"
               variant="primary"
-              disabled={!canStart}
+              disabled={!canContinueStep2}
               onClick={handleStart}
             >
-              CONTINUE
+              START GOAL
             </Button>
           </div>
         </div>
