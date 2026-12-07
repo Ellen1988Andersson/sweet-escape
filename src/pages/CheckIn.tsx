@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Icon } from "@iconify/react";
 import { motion } from "motion/react";
 
@@ -134,6 +135,9 @@ const CRAVING_OPTIONS: Array<{
 ];
 
 function CheckIn() {
+	const [searchParams] = useSearchParams();
+	const editParam = searchParams.get("edit") === "true";
+
 	const {
 		progress,
 		hasCheckedInToday,
@@ -150,9 +154,20 @@ function CheckIn() {
 	);
 	const [craving, setCraving] = useState<CravingLevel | null>(null);
 
+	const [isEditingToday, setIsEditingToday] = useState(false);
 	const [completed, setCompleted] = useState(false);
 	const [showBreakConfirmation, setShowBreakConfirmation] = useState(false);
 	const [brokenStreakDays, setBrokenStreakDays] = useState(0);
+
+	useEffect(() => {
+		if (editParam && todaysCheckIn && !completed && !isEditingToday) {
+			setMood(todaysCheckIn.mood);
+			setTrackChoice(todaysCheckIn.stayedSugarFree ? "on-track" : "a-little");
+			setCraving(todaysCheckIn.craving);
+			setStep(1);
+			setIsEditingToday(true);
+		}
+	}, [editParam, todaysCheckIn, completed, isEditingToday]);
 
 	const selectedTrackOption =
 		TRACK_OPTIONS.find((opt) => opt.value === trackChoice) ?? null;
@@ -165,6 +180,17 @@ function CheckIn() {
 		(step === 1 && mood !== null) ||
 		(step === 2 && trackChoice !== null) ||
 		(step === 3 && craving !== null);
+
+	function handleStartUpdateCheckIn() {
+		if (!todaysCheckIn) return;
+
+		setMood(todaysCheckIn.mood);
+		setTrackChoice(todaysCheckIn.stayedSugarFree ? "on-track" : "a-little");
+		setCraving(todaysCheckIn.craving);
+		setStep(1);
+		setCompleted(false);
+		setIsEditingToday(true);
+	}
 
 	function finalizeCheckIn() {
 		if (!mood || !selectedTrackOption || !craving) return;
@@ -182,6 +208,7 @@ function CheckIn() {
 			setBrokenStreakDays(priorStreak);
 		}
 		setShowBreakConfirmation(false);
+		setIsEditingToday(false);
 		setCompleted(true);
 	}
 
@@ -208,7 +235,7 @@ function CheckIn() {
 	}
 
 	// Already checked in today
-	if (!completed && hasCheckedInToday && todaysCheckIn) {
+	if (!completed && !isEditingToday && hasCheckedInToday && todaysCheckIn) {
 		return (
 			<PageLayout
 				title={
@@ -233,12 +260,20 @@ function CheckIn() {
 							<p className="font-extrabold">You&apos;re all checked in today!</p>
 							<p className="mt-1 font-medium text-[#566B60]">
 								Come back tomorrow for your next check-in and +
-								{todaysCheckIn.xpEarned} XP.
+								{todaysCheckIn.xpEarned} XP, or update today&apos;s log if
+								anything changed.
 							</p>
 						</SpeechBubble>
 					</div>
 
-					<div className="mt-6 flex justify-end">
+					<div className="mt-6 flex flex-wrap items-center justify-end gap-2.5">
+						<Button
+							type="button"
+							variant="secondary"
+							onClick={handleStartUpdateCheckIn}
+						>
+							UPDATE CHECK-IN
+						</Button>
 						<Button to="/" variant="primary">
 							BACK TO HOME
 						</Button>
@@ -283,11 +318,11 @@ function CheckIn() {
 									{wasBroken ? "Previous streak" : "Current streak"}
 								</p>
 								<p className="mt-1.5 text-3xl font-black leading-none">
-									{displayedStreak}
+									{displayedStreak} {displayedStreak === 1 ? "day" : "days"}
 								</p>
 								<p className="mt-1.5 text-xs font-semibold text-white/80">
-									{displayedStreak === 1 ? "day" : "days"} · Best:{" "}
-									{effectiveBestStreak}d
+									Best streak: {effectiveBestStreak}{" "}
+									{effectiveBestStreak === 1 ? "day" : "days"}
 								</p>
 							</div>
 
@@ -506,7 +541,7 @@ function CheckIn() {
 							disabled={!canContinue}
 							onClick={handleNextOrSubmit}
 						>
-							COMPLETE CHECK-IN
+							{isEditingToday ? "SAVE CHANGES" : "COMPLETE CHECK-IN"}
 						</Button>
 					</div>
 				</LayoutSection>
