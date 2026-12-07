@@ -27,23 +27,23 @@ const Home: React.FC = () => {
 		<PageLayout
 			title={
 				<>
-					Sweet <span className="text-[#B85414]">Escape</span>
+					Sweet <span className="text-[#DF813D]">Escape</span>
 				</>
 			}
 			subtitle={subtitle}
 		>
 			{/* Section 1: Current streak */}
-			<LayoutSection label="Current streak" badgeVariant="amber" variant="sand">
+			<LayoutSection label="Current streak" badgeVariant="teal" variant="dark">
 				<div className="flex items-center justify-between gap-4">
 					<div>
-						<p className="text-sm font-medium text-[#6A746E]">
+						<p className="text-sm font-medium text-white/80">
 							{hasActiveGoal ? "Active streak" : "No active streak"}
 						</p>
-						<p className="mt-1 text-3xl font-bold text-[#24483D]">
+						<p className="mt-1 text-3xl font-bold text-white">
 							{streakLabel}
 						</p>
 						{hasActiveGoal && progress.activeGoal && (
-							<p className="mt-1 text-xs font-medium text-[#6A746E]">
+							<p className="mt-1 text-xs font-medium text-white/80">
 								Goal: {progress.activeGoal.targetDays} sugar-free days
 							</p>
 						)}
@@ -60,7 +60,7 @@ const Home: React.FC = () => {
 			</LayoutSection>
 
 			{/* Section 2: Daily check-in / Start CTA */}
-			<LayoutSection label="Daily check-in" badgeVariant="gold" variant="dark">
+			<LayoutSection label="Daily check-in" badgeVariant="teal" variant="dark">
 				{!hasActiveGoal ? (
 					<>
 						<h2 className="text-lg font-bold text-white">
@@ -113,9 +113,9 @@ const Home: React.FC = () => {
 			</LayoutSection>
 
 			{/* Section 3: Today's progress */}
-			<LayoutSection label="Today's progress" badgeVariant="dark" variant="teal">
-				<h2 className="text-lg font-bold text-[#24483D]">Keep going!</h2>
-				<p className="mt-1 text-sm text-[#24483D]/80">
+			<LayoutSection label="Today's progress" badgeVariant="teal" variant="dark">
+				<h2 className="text-lg font-bold text-white">Keep going!</h2>
+				<p className="mt-1 text-sm text-white/80">
 					Every small step makes a difference.
 				</p>
 
@@ -164,7 +164,7 @@ const Home: React.FC = () => {
 			<LayoutSection
 				label="Your little coach"
 				badgeVariant="teal"
-				variant="sand"
+				variant="dark"
 			>
 				<div className="flex items-center gap-3">
 					<img
@@ -173,11 +173,11 @@ const Home: React.FC = () => {
 						className="h-28 w-28 shrink-0 object-contain sm:h-32 sm:w-32"
 					/>
 
-					<SpeechBubble variant="amber" tail="left">
+					<SpeechBubble variant="amber" tail="left" className="max-w-md flex-1">
 						<p className="font-extrabold">
 							Hey, I&apos;m Sugar!
 						</p>
-						<p className="mt-1 font-medium">
+						<p className="mt-1">
 							Having a craving? Don&apos;t eat it, share it with me!
 						</p>
 						<p className="mt-2 font-extrabold">

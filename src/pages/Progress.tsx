@@ -146,17 +146,14 @@ function Progress() {
 
 	const pageTitle = (
 		<>
-			My <span className="text-[#B85414]">Progress</span>
+			My <span className="text-[#DF813D]">Progress</span>
 		</>
 	);
 
 	if (!activeGoal) {
 		return (
-			<PageLayout
-				title={pageTitle}
-				subtitle="Start a new Sweet Escape to begin tracking your progress."
-			>
-				<LayoutSection label="No active goal" badgeVariant="amber" variant="sand">
+			<PageLayout title={pageTitle}>
+				<LayoutSection label="No active goal" badgeVariant="dark" variant="teal">
 					<div className="flex items-center gap-3">
 						<img
 							src="/images/happy_waving.png"
@@ -164,9 +161,9 @@ function Progress() {
 							className="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28"
 						/>
 
-						<SpeechBubble variant="white" tail="left">
+						<SpeechBubble variant="dark" tail="left">
 							<p className="font-extrabold">Ready for a fresh start?</p>
-							<p className="mt-1 font-medium text-[#566B60]">
+							<p className="mt-1">
 								Pick a goal length and we&apos;ll track every day and check-in
 								together.
 							</p>
@@ -175,7 +172,7 @@ function Progress() {
 
 					<div className="mt-6 flex justify-end">
 						<Button to="/start" variant="primary">
-							START YOUR JOURNEY
+							Let's go!
 						</Button>
 					</div>
 				</LayoutSection>
@@ -221,34 +218,23 @@ function Progress() {
 	return (
 		<PageLayout title={pageTitle}>
 			{/* 1. Current goal & dual progress bars */}
-			<LayoutSection label="Current goal" badgeVariant="amber" variant="sand">
-				<div className="flex flex-wrap items-end justify-between gap-3">
-					<div className="shrink-0 pb-4">
-						<div className="flex items-baseline gap-2">
-							<span className="text-5xl font-black tracking-tight text-[#24483D]">
-								{journey.completedDays}
-							</span>
-							<span className="text-lg font-bold text-[#6A746E]">
-								/ {journey.goalDays} days
-							</span>
-						</div>
-					</div>
+			<LayoutSection label="Current goal" badgeVariant="dark" variant="teal">
+				<h2 className="text-lg font-black text-[#24483D]">
+					{journey.completedDays} / {journey.goalDays} days
+				</h2>
 
-					<div className="ml-auto flex items-center gap-2">
-						<SpeechBubble
-							variant="white"
-							tail="right"
-							className="mb-3 px-3.5 py-2.5"
-						>
+				<div className="mt-2 flex items-end justify-end gap-2">
+					<div className="mb-3">
+						<SpeechBubble variant="dark" tail="right">
 							<p>{progressMessage}</p>
 						</SpeechBubble>
-
-						<img
-							src="/images/peekaboo.png"
-							alt="Sugar peeking over the divider"
-							className="h-20 w-24 shrink-0 object-contain object-bottom sm:h-24 sm:w-28"
-						/>
 					</div>
+
+					<img
+						src="/images/peekaboo.png"
+						alt="Sugar peeking over the divider"
+						className="h-20 w-24 shrink-0 object-contain object-bottom sm:h-24 sm:w-28"
+					/>
 				</div>
 
 				<div className="space-y-5 border-t-2 border-[#24483D]/10 pt-5">
@@ -289,7 +275,7 @@ function Progress() {
 			</LayoutSection>
 
 			{/* 3. Weekly insights */}
-			<LayoutSection label="Weekly insights" badgeVariant="amber" variant="sand">
+			<LayoutSection label="Weekly insights" badgeVariant="dark" variant="teal">
 				<h2 className="text-lg font-black text-[#24483D]">
 					How you&apos;ve been feeling
 				</h2>
@@ -317,12 +303,12 @@ function Progress() {
 			</LayoutSection>
 
 			{/* 4. Total XP */}
-			<LayoutSection label="Total XP" badgeVariant="gold" variant="dark">
+			<LayoutSection label="Total XP" badgeVariant="dark" variant="teal">
 				<div>
-					<p className="text-4xl font-black text-white">
+					<p className="text-4xl font-black text-[#24483D]">
 						{progress.totalXp} XP
 					</p>
-					<p className="mt-2 text-sm text-white/75">
+					<p className="mt-2 text-sm text-[#4F5D57]">
 						Earn 10 XP for every daily check-in.
 					</p>
 				</div>

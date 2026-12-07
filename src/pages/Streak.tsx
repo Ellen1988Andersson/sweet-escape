@@ -5,14 +5,14 @@ function Streak() {
     <PageLayout
       title={
         <>
-          My <span className="text-[#B85414]">Streak</span>
+          My <span className="text-[#DF813D]">Streak</span>
         </>
       }
       subtitle="Keep your streak alive and see your history."
     >
-      <LayoutSection label="Current streak" badgeVariant="gold" variant="dark" />
-      <LayoutSection label="Best streak" badgeVariant="amber" variant="sand" />
-      <LayoutSection label="Previous streaks" badgeVariant="dark" variant="teal" />
+      <LayoutSection label="Current streak" badgeVariant="butter" variant="terracotta" />
+      <LayoutSection label="Best streak" badgeVariant="butter" variant="terracotta" />
+      <LayoutSection label="Previous streaks" badgeVariant="butter" variant="terracotta" />
     </PageLayout>
   );
 }

@@ -459,8 +459,8 @@ function Start() {
                 }
                 className="h-24 w-24 shrink-0 object-contain"
               />
-              <SpeechBubble variant="amber" tail="left">
-                <p className="text-xs leading-5 font-bold">
+              <SpeechBubble variant="amber" tail="left" className="max-w-md flex-1">
+                <p className="font-extrabold">
                   {hadSugarToday
                     ? "Your goal starts at 00:00 tomorrow! Fresh start ahead."
                     : "Your streak counts from 00:00 today! Let's do this."}

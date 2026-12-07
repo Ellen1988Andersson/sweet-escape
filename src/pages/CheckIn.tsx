@@ -256,9 +256,9 @@ function CheckIn() {
 							alt="Sugar waving happily"
 							className="h-24 w-24 shrink-0 object-contain"
 						/>
-						<SpeechBubble variant="white" tail="left">
+						<SpeechBubble variant="amber" tail="left" className="max-w-md flex-1">
 							<p className="font-extrabold">You&apos;re all checked in today!</p>
-							<p className="mt-1 font-medium text-[#566B60]">
+							<p className="mt-1">
 								Come back tomorrow for your next check-in and +
 								{todaysCheckIn.xpEarned} XP, or update today&apos;s log if
 								anything changed.
@@ -341,16 +341,16 @@ function CheckIn() {
 
 						<div className="mt-6 flex flex-col items-center text-center">
 							<SpeechBubble
-								variant={wasBroken ? "white" : "teal"}
+								variant="amber"
 								tail="bottom"
 								className="w-full max-w-md text-center"
 							>
-								<p className="text-base font-black">
+								<p className="font-extrabold">
 									{wasBroken
 										? "Your streak has ended."
 										: "Woohoo! Nice work showing up for yourself today."}
 								</p>
-								<p className="mt-1 text-sm font-medium leading-relaxed">
+								<p className="mt-1">
 									{wasBroken
 										? "You had a difficult day, but your progress hasn't disappeared."
 										: "You're doing great. Keep it up! One day at a time."}

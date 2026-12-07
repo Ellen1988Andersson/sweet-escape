@@ -1,3 +1,4 @@
+
 import type { BadgeVariant, SurfaceVariant } from "./PageLayout";
 
 interface CardProps {
@@ -10,7 +11,7 @@ interface CardProps {
 
 const Card: React.FC<CardProps> = ({
 	badge,
-	badgeVariant = "white",
+	badgeVariant = "butter",
 	children,
 	className = "",
 	variant = "white",
@@ -18,29 +19,41 @@ const Card: React.FC<CardProps> = ({
 	const variantStyles: Record<SurfaceVariant, string> = {
 		white:
 			"bg-linear-to-b from-white to-[#F7F6F0] text-[#24483D] border-2 border-b-[5px] border-[#D3CFC2] shadow-[inset_0_2px_0_rgba(255,255,255,0.9),0_6px_14px_rgba(36,72,61,0.08)]",
+
 		dark:
 			"bg-linear-to-b from-[#2E5B4D] to-[#1E3D34] text-white border-2 border-b-[5px] border-[#132922] shadow-[inset_0_2px_0_rgba(255,255,255,0.22),0_6px_14px_rgba(19,41,34,0.22)]",
+
 		teal:
 			"bg-linear-to-b from-[#E7F3EB] to-[#CDE3D5] text-[#24483D] border-2 border-b-[5px] border-[#96BCA6] shadow-[inset_0_2px_0_rgba(255,255,255,0.75),0_6px_14px_rgba(36,72,61,0.1)]",
+
 		sand:
-			"bg-linear-to-b from-[#F4EFE4] to-[#E2D9C6] text-[#24483D] border-2 border-b-[5px] border-[#BFB299] shadow-[inset_0_2px_0_rgba(255,255,255,0.8),0_6px_14px_rgba(110,96,72,0.12)]",
+			"bg-linear-to-b from-[#F0EDE2] to-[#E3DFCF] text-[#3F5147] border-2 border-b-[5px] border-[#C7C4B2] shadow-[inset_0_2px_0_rgba(255,255,255,0.8),0_6px_14px_rgba(36,72,61,0.08)]",
+
+		terracotta:
+			"bg-linear-to-b from-[#F9D1A8] to-[#F4B77F] text-[#704522] border-2 border-b-[5px] border-[#D99A60] shadow-[inset_0_2px_0_rgba(255,255,255,0.8),0_6px_14px_rgba(112,69,34,0.1)]",
+
+		butter:
+			"bg-linear-to-b from-[#FBF5E3] to-[#F2E6C5] text-[#514B35] border-2 border-b-[5px] border-[#DCCFA9] shadow-[inset_0_2px_0_rgba(255,255,255,0.85),0_6px_14px_rgba(81,75,53,0.08)]",
 	};
 
 	const badgeStyles: Record<BadgeVariant, string> = {
-		white:
-			"bg-linear-to-b from-white to-[#EEF1EE] text-[#24483D] border-2 border-b-[3px] border-[#C5CEC8] shadow-[inset_0_2px_0_rgba(255,255,255,0.9)] [text-shadow:0_1px_0_rgba(255,255,255,0.8)]",
+		butter:
+			"bg-linear-to-b from-[#FBF5E3] to-[#F2E6C5] text-[#514B35] border-2 border-b-[3px] border-[#DCCFA9] shadow-[inset_0_2px_0_rgba(255,255,255,0.85)] [text-shadow:0_1px_0_rgba(255,255,255,0.6)]",
+
 		teal:
-			"bg-linear-to-b from-[#EBF5EE] to-[#C6E0CF] text-[#24483D] border-2 border-b-[3px] border-[#8FB8A0] shadow-[inset_0_2px_0_rgba(255,255,255,0.7)] [text-shadow:0_1px_0_rgba(255,255,255,0.7)]",
+			"bg-linear-to-b from-[#EBF5EE] to-[#C6E0CF] text-[#1E3D34] border-2 border-b-[3px] border-[#8FB8A0] shadow-[inset_0_2px_0_rgba(255,255,255,0.7)] [text-shadow:0_1px_0_rgba(255,255,255,0.7)]",
+
 		amber:
-			"bg-linear-to-b from-[#FFC482] via-[#F99B45] to-[#E37B22] text-white border-2 border-b-[3px] border-[#9E4E0D] shadow-[inset_0_2px_0_rgba(255,255,255,0.65)] [text-shadow:0_1.5px_0_#9E4E0D,-1px_-1px_0_#9E4E0D,1px_-1px_0_#9E4E0D,-1px_1px_0_#9E4E0D,1px_1px_0_#9E4E0D]",
-		gold:
-			"bg-linear-to-b from-[#FFE680] via-[#F7BE45] to-[#DF961E] text-white border-2 border-b-[3px] border-[#945B08] shadow-[inset_0_2px_0_rgba(255,255,255,0.7)] [text-shadow:0_1.5px_0_#945B08,-1px_-1px_0_#945B08,1px_-1px_0_#945B08,-1px_1px_0_#945B08,1px_1px_0_#945B08]",
+			"bg-linear-to-b from-[#FFC482] via-[#F99B45] to-[#E37B22] text-white border-2 border-b-[3px] border-[#9E4E0D] shadow-[inset_0_2px_0_rgba(255,255,255,0.65)] [text-shadow:0_1px_1px_rgba(158,78,13,0.5)]",
+
 		dark:
 			"bg-linear-to-b from-[#4B8F77] to-[#2B5949] text-white border-2 border-b-[3px] border-[#18362B] shadow-[inset_0_2px_0_rgba(255,255,255,0.35)] [text-shadow:0_1.5px_0_#18362B,-1px_-1px_0_#18362B,1px_-1px_0_#18362B,-1px_1px_0_#18362B,1px_1px_0_#18362B]",
+
 		sand:
-			"bg-linear-to-b from-[#F7F3EA] to-[#DDD3BE] text-[#24483D] border-2 border-b-[3px] border-[#B5A78C] shadow-[inset_0_2px_0_rgba(255,255,255,0.75)] [text-shadow:0_1px_0_rgba(255,255,255,0.7)]",
+			"bg-linear-to-b from-[#F0EDE2] to-[#E3DFCF] text-[#465348] border-2 border-b-[3px] border-[#C7C4B2] shadow-[inset_0_2px_0_rgba(255,255,255,0.75)] [text-shadow:0_1px_0_rgba(255,255,255,0.5)]",
+
 		terracotta:
-			"bg-linear-to-b from-[#D98468] to-[#A6553C] text-white border-2 border-b-[3px] border-[#6E3220] shadow-[inset_0_2px_0_rgba(255,255,255,0.4)] [text-shadow:0_1.5px_0_#6E3220,-1px_-1px_0_#6E3220,1px_-1px_0_#6E3220,-1px_1px_0_#6E3220,1px_1px_0_#6E3220]",
+			"bg-linear-to-b from-[#F4A261] to-[#DF813D] text-white border-2 border-b-[3px] border-[#B9682F] shadow-[inset_0_2px_0_rgba(255,255,255,0.4)] [text-shadow:0_1px_1px_rgba(112,69,34,0.45)]",
 	};
 
 	return (

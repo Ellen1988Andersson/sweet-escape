@@ -5,14 +5,14 @@ function Profile() {
     <PageLayout
       title={
         <>
-          My <span className="text-[#B85414]">Profile</span>
+          My <span className="text-[#DF813D]">Profile</span>
         </>
       }
       subtitle="Your personal sugar-free journey."
     >
-      <LayoutSection label="Profile & Total XP" badgeVariant="gold" variant="dark" />
-      <LayoutSection label="Statistics" badgeVariant="amber" variant="sand" />
-      <LayoutSection label="Current goal" badgeVariant="dark" variant="teal" />
+      <LayoutSection label="Profile & Total XP" badgeVariant="terracotta" variant="butter" />
+      <LayoutSection label="Statistics" badgeVariant="terracotta" variant="butter" />
+      <LayoutSection label="Current goal" badgeVariant="terracotta" variant="butter" />
     </PageLayout>
   );
 }
