@@ -4,6 +4,7 @@ import PageLayout, { LayoutSection } from "../components/PageLayout";
 import ProgressBar from "../components/ProgressBar";
 import SpeechBubble from "../components/SpeechBubble";
 import Button from "../components/Button";
+import GoalCalendar from "../components/GoalCalendar";
 
 import { useProgress } from "../hooks/useProgress";
 import type { CravingLevel, DailyCheckIn, MoodLevel } from "../types/tracker";
@@ -50,18 +51,20 @@ interface InsightCardProps {
 	imageSrc?: string;
 	imageAlt?: string;
 	fallbackIcon: string;
-	fallbackIconColor: string;
+	fallbackIconClass: string;
 	value: string;
 	label: string;
+	hasData: boolean;
 }
 
 function InsightCard({
 	imageSrc,
 	imageAlt,
 	fallbackIcon,
-	fallbackIconColor,
+	fallbackIconClass,
 	value,
 	label,
+	hasData,
 }: InsightCardProps) {
 	return (
 		<div className="flex flex-col items-center rounded-2xl border-2 border-b-4 border-[#CFD4C9] bg-linear-to-b from-white to-[#F2F3EE] px-3 py-4 text-center text-[#24483D] shadow-[inset_0_2px_0_rgba(255,255,255,0.9)]">
@@ -75,16 +78,24 @@ function InsightCard({
 				) : (
 					<Icon
 						icon={fallbackIcon}
-						width={30}
-						height={30}
-						className={fallbackIconColor}
+						width={34}
+						height={34}
+						className={fallbackIconClass}
 						aria-hidden="true"
 					/>
 				)}
 			</div>
 
-			<p className="mt-2 text-lg font-black text-[#24483D]">{value}</p>
-			<p className="mt-0.5 text-xs font-bold text-[#5A6660]">{label}</p>
+			{hasData ? (
+				<>
+					<p className="mt-2 text-lg font-black text-[#24483D]">{value}</p>
+					<p className="mt-0.5 text-xs font-bold text-[#5A6660]">{label}</p>
+				</>
+			) : (
+				<p className="mt-2 text-xs font-bold text-[#6A746E]">
+					No logged yet
+				</p>
+			)}
 		</div>
 	);
 }
@@ -118,12 +129,14 @@ function getWeeklyInsights(checkIns: DailyCheckIn[], weekDateKeys: Set<string>) 
 	const topCraving = getMostFrequentValue(source.map((c) => c.craving));
 
 	return {
-		mostCommonMood: topMood ? (MOOD_LABELS[topMood] ?? topMood) : "—",
+		mostCommonMood: topMood ? (MOOD_LABELS[topMood] ?? topMood) : "",
 		mostCommonMoodImage: topMood ? MOOD_IMAGES[topMood] : undefined,
+		hasMoodData: Boolean(topMood),
 		mostCommonCravings: topCraving
 			? (CRAVING_LABELS[topCraving] ?? topCraving)
-			: "—",
+			: "",
 		mostCommonCravingImage: topCraving ? CRAVING_IMAGES[topCraving] : undefined,
+		hasCravingData: Boolean(topCraving),
 	};
 }
 
@@ -176,27 +189,37 @@ function Progress() {
 	);
 
 	const weekDays = getCurrentWeekCalendar(activeGoal.startDate);
-	const completedThisWeek = weekDays.filter((day) => day.isCompleted).length;
+
+	const checkInDateKeys = new Set<string>(
+		progress.checkIns
+			.filter(
+				(checkIn) =>
+					checkIn.goalId === activeGoal.id && checkIn.stayedSugarFree,
+			)
+			.map((checkIn) => checkIn.date),
+	);
 
 	const weekDateKeys = new Set(weekDays.map((day) => day.dateKey));
 	const {
 		mostCommonMood,
 		mostCommonMoodImage,
+		hasMoodData,
 		mostCommonCravings,
 		mostCommonCravingImage,
+		hasCravingData,
 	} = getWeeklyInsights(progress.checkIns, weekDateKeys);
 
 	const remainingDays = Math.max(0, journey.goalDays - journey.completedDays);
-	const progressMessage = journey.isGoalCompleted
-		? "You reached your Sweet Escape goal!"
-		: remainingDays === 1
-			? "Just 1 day to go. Keep going!"
-			: `${remainingDays} days to go. Keep going!`;
+	const progressMessage = !journey.hasStarted
+		? `Starts at midnight (${journey.startsInHours}h ${journey.startsInMinutes}m left)!`
+		: journey.isGoalCompleted
+			? "You reached your Sweet Escape goal!"
+			: remainingDays === 1
+				? "Just 1 day to go. Keep going!"
+				: `${remainingDays} days to go. Keep going!`;
 
 	return (
-		<PageLayout
-			title={pageTitle}
-		>
+		<PageLayout title={pageTitle}>
 			{/* 1. Current goal & dual progress bars */}
 			<LayoutSection label="Current goal" badgeVariant="amber" variant="sand">
 				<div className="flex flex-wrap items-end justify-between gap-3">
@@ -237,11 +260,15 @@ function Progress() {
 					/>
 
 					<ProgressBar
-						label="Current 24h cycle"
+						label={
+							!journey.hasStarted ? "New period starts" : "Current 24h cycle"
+						}
 						sublabel={
-							journey.isGoalCompleted
-								? "Completed"
-								: `${journey.hoursLeft}h ${journey.minutesLeft}m left`
+							!journey.hasStarted
+								? `Starts in ${journey.startsInHours}h ${journey.startsInMinutes}m (00:00)`
+								: journey.isGoalCompleted
+									? "Completed"
+									: `${journey.hoursLeft}h ${journey.minutesLeft}m left`
 						}
 						percentage={journey.dailyPercentage}
 						variant="light"
@@ -249,54 +276,16 @@ function Progress() {
 				</div>
 			</LayoutSection>
 
-			{/* 2. This week (completed at 00:00 local midnight) */}
-			<LayoutSection label="This week" badgeVariant="dark" variant="teal">
+			{/* 2. Calendar & completed days */}
+			<LayoutSection label="Calendar" badgeVariant="dark" variant="teal">
 				<h2 className="text-lg font-black text-[#24483D]">Completed days</h2>
-				<p className="mt-1 text-sm text-[#24483D]/80">
-					Each day is checked off once you make it past midnight (00:00).
-				</p>
 
-				<div className="mt-5 grid grid-cols-7 gap-2 rounded-2xl border-2 border-b-4 border-[#B6CBBF] bg-linear-to-b from-[#FCFBF7] to-[#EFECE2] p-4 shadow-[inset_0_2px_0_rgba(255,255,255,0.95)]">
-					{weekDays.map((day) => {
-						let circleStyle =
-							"border-2 border-[#D2C9B6] bg-[#EAE4D7] text-[#6A746E]";
-
-						if (day.isCompleted) {
-							circleStyle =
-								"border-2 border-b-[3px] border-[#115E02] bg-linear-to-b from-[#6EF21D] to-[#34C712] text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.6)] [text-shadow:0_1.5px_0_#115E02]";
-						} else if (day.isToday) {
-							circleStyle =
-								"border-2 border-b-[3px] border-[#9E4E0D] bg-linear-to-b from-[#FFC482] to-[#F99B45] text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.6)] [text-shadow:0_1.5px_0_#9E4E0D]";
-						}
-
-						return (
-							<div key={day.dateKey} className="flex flex-col items-center gap-2">
-								<span className="text-xs font-bold text-[#6A746E]">
-									{day.label}
-								</span>
-								<div
-									aria-label={`${day.label}: ${
-										day.isCompleted
-											? "Completed"
-											: day.isToday
-												? "In progress today"
-												: "Upcoming"
-									}`}
-									className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-black transition-colors ${circleStyle}`}
-								>
-									{day.isCompleted ? "✓" : "•"}
-								</div>
-							</div>
-						);
-					})}
-				</div>
-
-				<p className="mt-4 text-sm text-[#24483D]/80">
-					<span className="font-bold text-[#24483D]">
-						{completedThisWeek}
-					</span>{" "}
-					{completedThisWeek === 1 ? "day" : "days"} completed this week
-				</p>
+				<GoalCalendar
+					startDate={activeGoal.startDate}
+					targetDays={activeGoal.targetDays}
+					completedDays={journey.completedDays}
+					checkInDateKeys={checkInDateKeys}
+				/>
 			</LayoutSection>
 
 			{/* 3. Weekly insights */}
@@ -310,17 +299,19 @@ function Progress() {
 						imageSrc={mostCommonMoodImage}
 						imageAlt={`Sugar looking ${mostCommonMood.toLowerCase()}`}
 						fallbackIcon="solar:smile-circle-bold"
-						fallbackIconColor="text-[#245C48]"
+						fallbackIconClass="text-[#34C712] drop-shadow-[0_2px_0_#115E02]"
 						value={mostCommonMood}
 						label="Most common mood"
+						hasData={hasMoodData}
 					/>
 					<InsightCard
 						imageSrc={mostCommonCravingImage}
 						imageAlt={`Sugar for ${mostCommonCravings.toLowerCase()} cravings`}
 						fallbackIcon="solar:bolt-bold"
-						fallbackIconColor="text-[#D49A32]"
+						fallbackIconClass="text-[#D49A32] drop-shadow-[0_2px_0_#9E4E0D]"
 						value={mostCommonCravings}
 						label="Most common craving"
+						hasData={hasCravingData}
 					/>
 				</div>
 			</LayoutSection>

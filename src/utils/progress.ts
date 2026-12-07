@@ -9,6 +9,9 @@ export interface JourneyProgress {
 	hoursLeft: number;
 	minutesLeft: number;
 	isGoalCompleted: boolean;
+	hasStarted: boolean;
+	startsInHours: number;
+	startsInMinutes: number;
 }
 
 export interface WeekDayStatus {
@@ -18,18 +21,41 @@ export interface WeekDayStatus {
 	isToday: boolean;
 }
 
-/**
- * Calculates both 24-hour cycle progress and overall goal progress
- * based on exact 24h intervals from `startDate`.
- */
+function getStartOfLocalDayMs(dateInput: string | number): number {
+	if (typeof dateInput === "string") {
+		const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateInput.trim());
+		if (dateOnlyMatch) {
+			const year = Number(dateOnlyMatch[1]);
+			const month = Number(dateOnlyMatch[2]);
+			const day = Number(dateOnlyMatch[3]);
+			return new Date(year, month - 1, day, 0, 0, 0, 0).getTime();
+		}
+	}
+
+	const parsed = new Date(dateInput);
+	if (Number.isNaN(parsed.getTime())) {
+		return Number.NaN;
+	}
+
+	return new Date(
+		parsed.getFullYear(),
+		parsed.getMonth(),
+		parsed.getDate(),
+		0,
+		0,
+		0,
+		0,
+	).getTime();
+}
+
 export function calculateJourneyProgress(
 	startDate: string | number,
 	goalDays: number,
 	now: number = Date.now(),
 ): JourneyProgress {
-	const startMs = new Date(startDate).getTime();
+	const periodStartMidnightMs = getStartOfLocalDayMs(startDate);
 
-	if (Number.isNaN(startMs) || goalDays <= 0 || now <= startMs) {
+	if (Number.isNaN(periodStartMidnightMs) || goalDays <= 0) {
 		return {
 			completedDays: 0,
 			goalDays: Math.max(0, goalDays),
@@ -38,14 +64,52 @@ export function calculateJourneyProgress(
 			hoursLeft: 24,
 			minutesLeft: 0,
 			isGoalCompleted: false,
+			hasStarted: true,
+			startsInHours: 0,
+			startsInMinutes: 0,
 		};
 	}
 
-	const elapsedMs = now - startMs;
-	const rawCompletedDays = Math.floor(elapsedMs / MS_PER_DAY);
+	if (now < periodStartMidnightMs) {
+		const remainingUntilStartMs = Math.max(0, periodStartMidnightMs - now);
+		const totalMinutesUntilStart = Math.ceil(
+			remainingUntilStartMs / MS_PER_MINUTE,
+		);
+		const startsInHours = Math.floor(totalMinutesUntilStart / 60);
+		const startsInMinutes = totalMinutesUntilStart % 60;
 
-	// Goal reached: clamp both progress bars cleanly at 100%
-	if (rawCompletedDays >= goalDays) {
+		return {
+			completedDays: 0,
+			goalDays,
+			goalPercentage: 0,
+			dailyPercentage: 0,
+			hoursLeft: 24,
+			minutesLeft: 0,
+			isGoalCompleted: false,
+			hasStarted: false,
+			startsInHours,
+			startsInMinutes,
+		};
+	}
+
+	const nowDate = new Date(now);
+	const startOfCurrentDayMs = new Date(
+		nowDate.getFullYear(),
+		nowDate.getMonth(),
+		nowDate.getDate(),
+		0,
+		0,
+		0,
+		0,
+	).getTime();
+	const nextMidnightMs = startOfCurrentDayMs + MS_PER_DAY;
+
+	const elapsedCalendarDays = Math.max(
+		0,
+		Math.floor((startOfCurrentDayMs - periodStartMidnightMs) / MS_PER_DAY),
+	);
+
+	if (elapsedCalendarDays >= goalDays) {
 		return {
 			completedDays: goalDays,
 			goalDays,
@@ -54,22 +118,25 @@ export function calculateJourneyProgress(
 			hoursLeft: 0,
 			minutesLeft: 0,
 			isGoalCompleted: true,
+			hasStarted: true,
+			startsInHours: 0,
+			startsInMinutes: 0,
 		};
 	}
 
-	const completedDays = rawCompletedDays;
+	const completedDays = elapsedCalendarDays;
 	const goalPercentage = Math.min(
 		100,
 		Math.round((completedDays / goalDays) * 100),
 	);
 
-	// Progress within the current 24-hour cycle
-	const elapsedInCurrentCycle = elapsedMs % MS_PER_DAY;
-	const dailyPercentage = Math.floor(
-		(elapsedInCurrentCycle / MS_PER_DAY) * 100,
+	const elapsedInCurrentDay = Math.max(0, now - startOfCurrentDayMs);
+	const dailyPercentage = Math.min(
+		100,
+		Math.max(0, Math.floor((elapsedInCurrentDay / MS_PER_DAY) * 100)),
 	);
 
-	const remainingMs = MS_PER_DAY - elapsedInCurrentCycle;
+	const remainingMs = Math.max(0, nextMidnightMs - now);
 	const totalRemainingMinutes = Math.ceil(remainingMs / MS_PER_MINUTE);
 	const hoursLeft = Math.floor(totalRemainingMinutes / 60);
 	const minutesLeft = totalRemainingMinutes % 60;
@@ -82,14 +149,12 @@ export function calculateJourneyProgress(
 		hoursLeft,
 		minutesLeft,
 		isGoalCompleted: false,
+		hasStarted: true,
+		startsInHours: 0,
+		startsInMinutes: 0,
 	};
 }
 
-/**
- * Returns Mon–Sun status for the current week.
- * A calendar day is only marked as completed (`✓`) once local midnight (00:00)
- * of the following day has passed while the streak was active.
- */
 export function getCurrentWeekCalendar(
 	startDate: string | number | null,
 	endDate: string | number | null = null,
@@ -102,12 +167,11 @@ export function getCurrentWeekCalendar(
 		today.getDate(),
 	);
 
-	// Monday = 0 ... Sunday = 6
 	const currentDayIndex = today.getDay() === 0 ? 6 : today.getDay() - 1;
 	const startOfWeek = new Date(startOfToday);
 	startOfWeek.setDate(startOfToday.getDate() - currentDayIndex);
 
-	const startMs = startDate ? new Date(startDate).getTime() : null;
+	const periodStartMs = startDate ? getStartOfLocalDayMs(startDate) : null;
 	const endMs = endDate ? new Date(endDate).getTime() : now;
 
 	const weekLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -123,8 +187,9 @@ export function getCurrentWeekCalendar(
 		const hasMidnightPassed = now >= nextDayMidnight.getTime();
 
 		const wasActiveDuringDay =
-			startMs !== null &&
-			startMs < nextDayMidnight.getTime() &&
+			periodStartMs !== null &&
+			!Number.isNaN(periodStartMs) &&
+			periodStartMs <= dayStart.getTime() &&
 			endMs >= nextDayMidnight.getTime();
 
 		const isCompleted = hasMidnightPassed && wasActiveDuringDay;
