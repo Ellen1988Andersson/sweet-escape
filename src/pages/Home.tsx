@@ -25,15 +25,15 @@ const Home: React.FC = () => {
 
 	return (
 		<PageLayout
-			title={
-				<>
-					Sweet <span className="text-[#DF813D]">Escape</span>
-				</>
-			}
+			title={<span className="text-[#064E3B]">Sweet Escape</span>}
 			subtitle={subtitle}
 		>
 			{/* Section 1: Current streak */}
-			<LayoutSection label="Current streak" badgeVariant="teal" variant="dark">
+			<LayoutSection
+				label="Current streak"
+				badgeVariant="champagne"
+				variant="emeraldInk"
+			>
 				<div className="flex items-center justify-between gap-4">
 					<div>
 						<p className="text-sm font-medium text-white/80">
@@ -43,7 +43,7 @@ const Home: React.FC = () => {
 							{streakLabel}
 						</p>
 						{hasActiveGoal && progress.activeGoal && (
-							<p className="mt-1 text-xs font-medium text-white/80">
+							<p className="mt-1 text-xs font-medium text-[#F8E7C9]">
 								Goal: {progress.activeGoal.targetDays} sugar-free days
 							</p>
 						)}
@@ -53,14 +53,18 @@ const Home: React.FC = () => {
 						icon="solar:fire-bold"
 						width={38}
 						height={38}
-						className="shrink-0 text-[#F4A261] drop-shadow-[0_2px_0_#9E4E0D]"
+						className="shrink-0 text-[#F8E7C9] drop-shadow-[0_2px_0_#032E23]"
 						aria-hidden="true"
 					/>
 				</div>
 			</LayoutSection>
 
 			{/* Section 2: Daily check-in / Start CTA */}
-			<LayoutSection label="Daily check-in" badgeVariant="teal" variant="dark">
+			<LayoutSection
+				label="Daily check-in"
+				badgeVariant="champagne"
+				variant="emeraldInk"
+			>
 				{!hasActiveGoal ? (
 					<>
 						<h2 className="text-lg font-bold text-white">
@@ -113,7 +117,11 @@ const Home: React.FC = () => {
 			</LayoutSection>
 
 			{/* Section 3: Today's progress */}
-			<LayoutSection label="Today's progress" badgeVariant="teal" variant="dark">
+			<LayoutSection
+				label="Today's progress"
+				badgeVariant="champagne"
+				variant="emeraldInk"
+			>
 				<h2 className="text-lg font-bold text-white">Keep going!</h2>
 				<p className="mt-1 text-sm text-white/80">
 					Every small step makes a difference.
@@ -127,13 +135,9 @@ const Home: React.FC = () => {
 								: "solar:clock-circle-bold"
 						}
 						iconColor={
-							hasCheckedInToday ? "text-[#34C712]" : "text-[#F4A261]"
+							hasCheckedInToday ? "text-[#064E3B]" : "text-[#032E23]"
 						}
-						iconShadow={
-							hasCheckedInToday
-								? "drop-shadow-[0_2px_0_#115E02]"
-								: "drop-shadow-[0_2px_0_#9E4E0D]"
-						}
+						iconShadow="drop-shadow-[0_2px_0_rgba(255,255,255,0.6)]"
 						overlayIcon={
 							hasCheckedInToday ? "material-symbols:check-rounded" : undefined
 						}
@@ -143,16 +147,16 @@ const Home: React.FC = () => {
 					/>
 					<StatTile
 						icon="solar:fire-bold"
-						iconColor="text-[#F4A261]"
-						iconShadow="drop-shadow-[0_2px_0_#9E4E0D]"
+						iconColor="text-[#064E3B]"
+						iconShadow="drop-shadow-[0_2px_0_rgba(255,255,255,0.6)]"
 						value={currentStreakDays}
 						label="Streak days"
 						variant="cream"
 					/>
 					<StatTile
 						icon="solar:stars-bold"
-						iconColor="text-[#D49A32]"
-						iconShadow="drop-shadow-[0_2px_0_#9E4E0D]"
+						iconColor="text-[#064E3B]"
+						iconShadow="drop-shadow-[0_2px_0_rgba(255,255,255,0.6)]"
 						value={progress.totalXp}
 						label="Total XP"
 						variant="cream"
@@ -163,8 +167,8 @@ const Home: React.FC = () => {
 			{/* Section 4: Sugar Coach */}
 			<LayoutSection
 				label="Your little coach"
-				badgeVariant="teal"
-				variant="dark"
+				badgeVariant="champagne"
+				variant="emeraldInk"
 			>
 				<div className="flex items-center gap-3">
 					<img
@@ -173,7 +177,11 @@ const Home: React.FC = () => {
 						className="h-28 w-28 shrink-0 object-contain sm:h-32 sm:w-32"
 					/>
 
-					<SpeechBubble variant="amber" tail="left" className="max-w-md flex-1">
+					<SpeechBubble
+						variant="champagne"
+						tail="left"
+						className="max-w-md flex-1"
+					>
 						<p className="font-extrabold">
 							Hey, I&apos;m Sugar!
 						</p>

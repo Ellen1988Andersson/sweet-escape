@@ -25,7 +25,7 @@ function BackArrowIcon() {
 			icon="solar:alt-arrow-left-bold"
 			width={24}
 			height={24}
-			className="text-white filter-[drop-shadow(0_2px_0_#9E4E0D)_drop-shadow(-1px_-1px_0_#9E4E0D)_drop-shadow(1px_-1px_0_#9E4E0D)_drop-shadow(-1px_1px_0_#9E4E0D)_drop-shadow(1px_1px_0_#9E4E0D)]"
+			className="text-white"
 			aria-hidden="true"
 		/>
 	);
@@ -45,8 +45,8 @@ function ChoiceCard({
 			aria-pressed={selected}
 			className={`flex flex-col items-center justify-between gap-2.5 rounded-3xl border-2 border-b-[5px] p-3.5 text-center transition-all active:translate-y-0.5 active:border-b-2 ${
 				selected
-					? "border-[#115E02] bg-linear-to-b from-[#E8FBE0] to-[#CBEFBF] text-[#1E3D34] shadow-[inset_0_2px_0_rgba(255,255,255,0.85),0_6px_14px_rgba(17,94,2,0.18)]"
-					: "border-[#C7B99E] bg-linear-to-b from-[#FCFBF7] to-[#EFE9DC] text-[#24483D] shadow-[inset_0_2px_0_rgba(255,255,255,0.9),0_4px_10px_rgba(36,72,61,0.08)] hover:border-[#96BCA6] hover:bg-linear-to-b hover:from-[#E7F3EB] hover:to-[#CDE3D5]"
+					? "border-[#032E23] bg-[#F8E7C9] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.85),0_6px_14px_rgba(6,78,59,0.2)]"
+					: "border-[#032E23] bg-white text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.9),0_4px_10px_rgba(6,78,59,0.12)] hover:bg-[#F8E7C9]/60"
 			}`}
 		>
 			<img
@@ -234,21 +234,20 @@ function CheckIn() {
 		}
 	}
 
-	// Already checked in today
 	if (!completed && !isEditingToday && hasCheckedInToday && todaysCheckIn) {
 		return (
 			<PageLayout
 				title={
 					<>
-						Daily <span className="text-[#B85414]">Check-In</span>
+						Daily <span className="text-[#064E3B]">Check-In</span>
 					</>
 				}
 				subtitle="One check-in per day keeps your log clean."
 			>
 				<LayoutSection
 					label="Already checked in"
-					badgeVariant="teal"
-					variant="sand"
+					badgeVariant="champagne"
+					variant="emeraldInk"
 				>
 					<div className="flex items-center gap-3">
 						<img
@@ -256,7 +255,11 @@ function CheckIn() {
 							alt="Sugar waving happily"
 							className="h-24 w-24 shrink-0 object-contain"
 						/>
-						<SpeechBubble variant="amber" tail="left" className="max-w-md flex-1">
+						<SpeechBubble
+							variant="champagne"
+							tail="left"
+							className="max-w-md flex-1"
+						>
 							<p className="font-extrabold">You&apos;re all checked in today!</p>
 							<p className="mt-1">
 								Come back tomorrow for your next check-in and +
@@ -283,7 +286,6 @@ function CheckIn() {
 		);
 	}
 
-	// Result view after completing today's check-in
 	if (completed && selectedTrackOption) {
 		const wasBroken =
 			!selectedTrackOption.stayedSugarFree && brokenStreakDays > 0;
@@ -298,7 +300,7 @@ function CheckIn() {
 				<PageLayout
 					title={
 						<>
-							Check-In <span className="text-[#B85414]">Complete!</span>
+							Check-In <span className="text-[#064E3B]">Complete!</span>
 						</>
 					}
 					subtitle={
@@ -309,31 +311,31 @@ function CheckIn() {
 				>
 					<LayoutSection
 						label="Today's check-in"
-						badgeVariant={wasBroken ? "terracotta" : "amber"}
-						variant="sand"
+						badgeVariant="champagne"
+						variant="emeraldInk"
 					>
 						<div className="grid grid-cols-2 gap-3">
-							<div className="rounded-2xl border-2 border-b-4 border-[#132922] bg-linear-to-b from-[#2E5B4D] to-[#1E3D34] p-4 text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.18)]">
-								<p className="text-[11px] font-black uppercase tracking-wider text-white/75">
+							<div className="rounded-2xl border-2 border-b-4 border-[#032E23] bg-[#F8E7C9] p-4 text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.85)]">
+								<p className="text-[11px] font-black uppercase tracking-wider text-[#064E3B]/75">
 									{wasBroken ? "Previous streak" : "Current streak"}
 								</p>
 								<p className="mt-1.5 text-3xl font-black leading-none">
 									{displayedStreak} {displayedStreak === 1 ? "day" : "days"}
 								</p>
-								<p className="mt-1.5 text-xs font-semibold text-white/80">
+								<p className="mt-1.5 text-xs font-semibold text-[#064E3B]/80">
 									Best streak: {effectiveBestStreak}{" "}
 									{effectiveBestStreak === 1 ? "day" : "days"}
 								</p>
 							</div>
 
-							<div className="rounded-2xl border-2 border-b-4 border-[#132922] bg-linear-to-b from-[#2E5B4D] to-[#1E3D34] p-4 text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.18)]">
-								<p className="text-[11px] font-black uppercase tracking-wider text-white/75">
+							<div className="rounded-2xl border-2 border-b-4 border-[#032E23] bg-[#F8E7C9] p-4 text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.85)]">
+								<p className="text-[11px] font-black uppercase tracking-wider text-[#064E3B]/75">
 									Today&apos;s reward
 								</p>
-								<p className="mt-1.5 text-3xl font-black leading-none text-[#FFE066]">
+								<p className="mt-1.5 text-3xl font-black leading-none text-[#064E3B]">
 									+10 XP
 								</p>
-								<p className="mt-1.5 text-xs font-semibold text-white/80">
+								<p className="mt-1.5 text-xs font-semibold text-[#064E3B]/80">
 									Total: {progress.totalXp} XP
 								</p>
 							</div>
@@ -341,7 +343,7 @@ function CheckIn() {
 
 						<div className="mt-6 flex flex-col items-center text-center">
 							<SpeechBubble
-								variant="amber"
+								variant="champagne"
 								tail="bottom"
 								className="w-full max-w-md text-center"
 							>
@@ -388,11 +390,10 @@ function CheckIn() {
 		<PageLayout
 			title={
 				<>
-					Daily <span className="text-[#B85414]">Check-In</span>
+					Daily <span className="text-[#064E3B]">Check-In</span>
 				</>
 			}
 		>
-			{/* Top bar with back button & step indicator */}
 			<div className="flex items-center gap-3">
 				{step === 1 ? (
 					<Button
@@ -420,24 +421,23 @@ function CheckIn() {
 						<div
 							key={item}
 							className={`h-2.5 flex-1 rounded-full transition-colors ${
-								item <= step ? "bg-[#24483D]" : "bg-[#DFD7C5]"
+								item <= step ? "bg-[#064E3B]" : "bg-[#F8E7C9]"
 							}`}
 						/>
 					))}
 				</div>
 			</div>
 
-			{/* Step 1: Mood */}
 			{step === 1 && (
 				<LayoutSection
 					label="Step 1 · Mood"
-					badgeVariant="amber"
-					variant="sand"
+					badgeVariant="champagne"
+					variant="emeraldInk"
 				>
-					<h2 className="text-lg font-black text-[#24483D]">
+					<h2 className="text-lg font-black text-white">
 						How are you feeling today?
 					</h2>
-					<p className="mt-1 text-sm text-[#566B60]">
+					<p className="mt-1 text-sm text-white/80">
 						There are no right or wrong answers.
 					</p>
 
@@ -467,17 +467,16 @@ function CheckIn() {
 				</LayoutSection>
 			)}
 
-			{/* Step 2: Stayed on track */}
 			{step === 2 && (
 				<LayoutSection
 					label="Step 2 · Sugar goal"
-					badgeVariant="amber"
-					variant="sand"
+					badgeVariant="champagne"
+					variant="emeraldInk"
 				>
-					<h2 className="text-lg font-black text-[#24483D]">
+					<h2 className="text-lg font-black text-white">
 						Did you stay on track today?
 					</h2>
-					<p className="mt-1 text-sm text-[#566B60]">
+					<p className="mt-1 text-sm text-white/80">
 						Be honest. One difficult day doesn&apos;t erase your progress.
 					</p>
 
@@ -507,17 +506,16 @@ function CheckIn() {
 				</LayoutSection>
 			)}
 
-			{/* Step 3: Cravings */}
 			{step === 3 && (
 				<LayoutSection
 					label="Step 3 · Cravings"
-					badgeVariant="amber"
-					variant="sand"
+					badgeVariant="champagne"
+					variant="emeraldInk"
 				>
-					<h2 className="text-lg font-black text-[#24483D]">
+					<h2 className="text-lg font-black text-white">
 						Any cravings today?
 					</h2>
-					<p className="mt-1 text-sm text-[#566B60]">
+					<p className="mt-1 text-sm text-white/80">
 						Understanding your cravings helps you understand your habits.
 					</p>
 
@@ -547,14 +545,13 @@ function CheckIn() {
 				</LayoutSection>
 			)}
 
-			{/* Confirmation dialog when ending an active goal */}
 			{showBreakConfirmation && (
 				<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
 					<div
 						role="dialog"
 						aria-modal="true"
 						aria-labelledby="break-streak-modal-title"
-						className="w-full max-w-sm rounded-3xl border-2 border-[#BFB299] bg-linear-to-b from-[#F4EFE4] to-[#E2D9C6] p-6 text-center shadow-2xl"
+						className="w-full max-w-sm rounded-3xl border-2 border-[#032E23] bg-[#F8E7C9] p-6 text-center text-[#064E3B] shadow-2xl"
 					>
 						<img
 							src="/images/sad.png"
@@ -563,11 +560,11 @@ function CheckIn() {
 						/>
 						<h3
 							id="break-streak-modal-title"
-							className="mt-3 text-xl font-black text-[#24483D]"
+							className="mt-3 text-xl font-black text-[#064E3B]"
 						>
 							End your current streak?
 						</h3>
-						<p className="mt-2 text-sm text-[#566B60]">
+						<p className="mt-2 text-sm text-[#064E3B]/80">
 							Your current streak will end, but your progress will be saved.
 							You can start a new goal whenever you&apos;re ready.
 						</p>

@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
 
-type BubbleVariant =
-	| "amber"
-	| "green"
-	| "white"
-	| "sand"
-	| "teal"
-	| "dark"
-	| "peach";
+export type BubbleVariant =
+	| "champagne"
+	| "aquaFoam"
+	| "dragonfruit"
+	| "creamSoda"
+	| "white";
+
 type TailPosition = "left" | "right" | "bottom" | "top";
 
 interface SpeechBubbleProps {
@@ -26,19 +25,33 @@ const variantStyles: Record<
 		tailFill: string;
 	}
 > = {
-	amber: {
+	champagne: {
 		bubble:
-			"border-[#9E4E0D] bg-linear-to-b from-[#FFE066] via-[#F9B14A] to-[#E68627] shadow-[inset_0_3px_0_rgba(255,255,255,0.65),inset_0_-2px_0_rgba(158,78,13,0.35),0_6px_14px_rgba(158,78,13,0.22)]",
-		text: "text-[#1E3D34] font-semibold [text-shadow:0_1px_0_rgba(255,255,255,0.45)]",
-		tailBorder: "#9E4E0D",
-		tailFill: "#F9B14A",
+			"border-[#032E23] bg-[#F8E7C9] shadow-[inset_0_2px_0_rgba(255,255,255,0.85),0_6px_14px_rgba(6,78,59,0.2)]",
+		text: "text-[#064E3B] font-semibold",
+		tailBorder: "#032E23",
+		tailFill: "#F8E7C9",
 	},
-	green: {
+	aquaFoam: {
 		bubble:
-			"border-[#115E02] bg-linear-to-b from-[#6EF21D] via-[#34C712] to-[#1FA306] shadow-[inset_0_3px_0_rgba(255,255,255,0.6),inset_0_-2px_0_rgba(17,94,2,0.35),0_6px_14px_rgba(17,94,2,0.24)]",
-		text: "text-white font-bold [text-shadow:0_1.5px_0_#115E02,-1px_-1px_0_#115E02,1px_-1px_0_#115E02,-1px_1px_0_#115E02,1px_1px_0_#115E02]",
-		tailBorder: "#115E02",
-		tailFill: "#34C712",
+			"border-[#011D23] bg-[#8FFFE0] shadow-[inset_0_2px_0_rgba(255,255,255,0.75),0_6px_14px_rgba(3,49,58,0.2)]",
+		text: "text-[#03313A] font-semibold",
+		tailBorder: "#011D23",
+		tailFill: "#8FFFE0",
+	},
+	dragonfruit: {
+		bubble:
+			"border-[#130922] bg-[#FF4696] shadow-[inset_0_2px_0_rgba(255,255,255,0.4),0_6px_14px_rgba(30,16,51,0.24)]",
+		text: "text-[#1E1033] font-semibold",
+		tailBorder: "#130922",
+		tailFill: "#FF4696",
+	},
+	creamSoda: {
+		bubble:
+			"border-[#15245C] bg-[#FFF0C9] shadow-[inset_0_2px_0_rgba(255,255,255,0.85),0_6px_14px_rgba(36,59,143,0.2)]",
+		text: "text-[#243B8F] font-semibold",
+		tailBorder: "#15245C",
+		tailFill: "#FFF0C9",
 	},
 	white: {
 		bubble:
@@ -47,39 +60,11 @@ const variantStyles: Record<
 		tailBorder: "#D3CFC2",
 		tailFill: "#FCFBF8",
 	},
-	sand: {
-		bubble:
-			"border-[#BFB299] bg-linear-to-b from-[#F4EFE4] to-[#E2D9C6] shadow-[inset_0_2px_0_rgba(255,255,255,0.8),0_6px_14px_rgba(110,96,72,0.12)]",
-		text: "text-[#24483D] font-semibold",
-		tailBorder: "#BFB299",
-		tailFill: "#ECE4D3",
-	},
-	teal: {
-		bubble:
-			"border-[#96BCA6] bg-linear-to-b from-[#E7F3EB] to-[#CDE3D5] shadow-[inset_0_2px_0_rgba(255,255,255,0.75),0_6px_14px_rgba(36,72,61,0.1)]",
-		text: "text-[#24483D] font-semibold",
-		tailBorder: "#96BCA6",
-		tailFill: "#DAEBE0",
-	},
-	dark: {
-		bubble:
-			"border-[#132922] bg-linear-to-b from-[#2E5B4D] to-[#1E3D34] shadow-[inset_0_3px_0_rgba(255,255,255,0.22),inset_0_-2px_0_rgba(19,41,34,0.35),0_6px_14px_rgba(19,41,34,0.22)]",
-		text: "text-white font-semibold",
-		tailBorder: "#132922",
-		tailFill: "#264C40",
-	},
-	peach: {
-		bubble:
-			"border-[#D99B72] bg-linear-to-b from-[#FFF1E6] to-[#FCE2CE] shadow-[inset_0_2px_0_rgba(255,255,255,0.8),0_6px_14px_rgba(158,78,13,0.1)]",
-		text: "text-[#24483D] font-semibold",
-		tailBorder: "#D99B72",
-		tailFill: "#FDE9DA",
-	},
 };
 
 function SpeechBubble({
 	children,
-	variant = "amber",
+	variant = "champagne",
 	tail = "left",
 	className = "",
 }: SpeechBubbleProps) {

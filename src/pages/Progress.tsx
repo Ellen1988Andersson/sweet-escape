@@ -67,7 +67,7 @@ function InsightCard({
 	hasData,
 }: InsightCardProps) {
 	return (
-		<div className="flex flex-col items-center rounded-2xl border-2 border-b-4 border-[#CFD4C9] bg-linear-to-b from-white to-[#F2F3EE] px-3 py-4 text-center text-[#24483D] shadow-[inset_0_2px_0_rgba(255,255,255,0.9)]">
+		<div className="flex flex-col items-center rounded-2xl border-2 border-b-4 border-[#011D23] bg-[#8FFFE0] px-3 py-4 text-center text-[#03313A] shadow-[inset_0_2px_0_rgba(255,255,255,0.75)]">
 			<div className="flex h-14 w-14 items-center justify-center">
 				{imageSrc ? (
 					<img
@@ -88,11 +88,11 @@ function InsightCard({
 
 			{hasData ? (
 				<>
-					<p className="mt-2 text-lg font-black text-[#24483D]">{value}</p>
-					<p className="mt-0.5 text-xs font-bold text-[#5A6660]">{label}</p>
+					<p className="mt-2 text-lg font-black text-[#03313A]">{value}</p>
+					<p className="mt-0.5 text-xs font-bold text-[#03313A]/80">{label}</p>
 				</>
 			) : (
-				<p className="mt-2 text-xs font-bold text-[#6A746E]">
+				<p className="mt-2 text-xs font-bold text-[#03313A]/75">
 					No logged yet
 				</p>
 			)}
@@ -144,16 +144,16 @@ function Progress() {
 	const { progress } = useProgress();
 	const activeGoal = progress.activeGoal;
 
-	const pageTitle = (
-		<>
-			My <span className="text-[#DF813D]">Progress</span>
-		</>
-	);
+	const pageTitle = <span className="text-[#03313A]">My Progress</span>;
 
 	if (!activeGoal) {
 		return (
 			<PageLayout title={pageTitle}>
-				<LayoutSection label="No active goal" badgeVariant="dark" variant="teal">
+				<LayoutSection
+					label="No active goal"
+					badgeVariant="aquaFoam"
+					variant="cyberTeal"
+				>
 					<div className="flex items-center gap-3">
 						<img
 							src="/images/happy_waving.png"
@@ -161,7 +161,7 @@ function Progress() {
 							className="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28"
 						/>
 
-						<SpeechBubble variant="dark" tail="left">
+						<SpeechBubble variant="aquaFoam" tail="left">
 							<p className="font-extrabold">Ready for a fresh start?</p>
 							<p className="mt-1">
 								Pick a goal length and we&apos;ll track every day and check-in
@@ -218,14 +218,18 @@ function Progress() {
 	return (
 		<PageLayout title={pageTitle}>
 			{/* 1. Current goal & dual progress bars */}
-			<LayoutSection label="Current goal" badgeVariant="dark" variant="teal">
-				<h2 className="text-lg font-black text-[#24483D]">
+			<LayoutSection
+				label="Current goal"
+				badgeVariant="aquaFoam"
+				variant="cyberTeal"
+			>
+				<h2 className="text-lg font-black text-white">
 					{journey.completedDays} / {journey.goalDays} days
 				</h2>
 
 				<div className="mt-2 flex items-end justify-end gap-2">
 					<div className="mb-3">
-						<SpeechBubble variant="dark" tail="right">
+						<SpeechBubble variant="aquaFoam" tail="right">
 							<p>{progressMessage}</p>
 						</SpeechBubble>
 					</div>
@@ -237,7 +241,7 @@ function Progress() {
 					/>
 				</div>
 
-				<div className="space-y-5 border-t-2 border-[#24483D]/10 pt-5">
+				<div className="space-y-5 border-t-2 border-white/15 pt-5">
 					<ProgressBar
 						label="Goal progress"
 						sublabel={`${journey.completedDays} / ${journey.goalDays} days`}
@@ -263,8 +267,12 @@ function Progress() {
 			</LayoutSection>
 
 			{/* 2. Calendar & completed days */}
-			<LayoutSection label="Calendar" badgeVariant="dark" variant="teal">
-				<h2 className="text-lg font-black text-[#24483D]">Completed days</h2>
+			<LayoutSection
+				label="Calendar"
+				badgeVariant="aquaFoam"
+				variant="cyberTeal"
+			>
+				<h2 className="text-lg font-black text-white">Completed days</h2>
 
 				<GoalCalendar
 					startDate={activeGoal.startDate}
@@ -275,8 +283,12 @@ function Progress() {
 			</LayoutSection>
 
 			{/* 3. Weekly insights */}
-			<LayoutSection label="Weekly insights" badgeVariant="dark" variant="teal">
-				<h2 className="text-lg font-black text-[#24483D]">
+			<LayoutSection
+				label="Weekly insights"
+				badgeVariant="aquaFoam"
+				variant="cyberTeal"
+			>
+				<h2 className="text-lg font-black text-white">
 					How you&apos;ve been feeling
 				</h2>
 
@@ -285,7 +297,7 @@ function Progress() {
 						imageSrc={mostCommonMoodImage}
 						imageAlt={`Sugar looking ${mostCommonMood.toLowerCase()}`}
 						fallbackIcon="solar:smile-circle-bold"
-						fallbackIconClass="text-[#34C712] drop-shadow-[0_2px_0_#115E02]"
+						fallbackIconClass="text-[#03313A]"
 						value={mostCommonMood}
 						label="Most common mood"
 						hasData={hasMoodData}
@@ -294,7 +306,7 @@ function Progress() {
 						imageSrc={mostCommonCravingImage}
 						imageAlt={`Sugar for ${mostCommonCravings.toLowerCase()} cravings`}
 						fallbackIcon="solar:bolt-bold"
-						fallbackIconClass="text-[#D49A32] drop-shadow-[0_2px_0_#9E4E0D]"
+						fallbackIconClass="text-[#03313A]"
 						value={mostCommonCravings}
 						label="Most common craving"
 						hasData={hasCravingData}
@@ -303,12 +315,16 @@ function Progress() {
 			</LayoutSection>
 
 			{/* 4. Total XP */}
-			<LayoutSection label="Total XP" badgeVariant="dark" variant="teal">
+			<LayoutSection
+				label="Total XP"
+				badgeVariant="aquaFoam"
+				variant="cyberTeal"
+			>
 				<div>
-					<p className="text-4xl font-black text-[#24483D]">
+					<p className="text-4xl font-black text-[#8FFFE0]">
 						{progress.totalXp} XP
 					</p>
-					<p className="mt-2 text-sm text-[#4F5D57]">
+					<p className="mt-2 text-sm text-white/80">
 						Earn 10 XP for every daily check-in.
 					</p>
 				</div>
