@@ -14,7 +14,7 @@ const GOAL_OPTIONS = [7, 30, 60, 90, 180, 365];
 function Start() {
   const navigate = useNavigate();
   const shouldReduceMotion = useReducedMotion();
-  const { progress, startGoal } = useProgress();
+  const { progress, startGoal, showToast } = useProgress();
 
   const activeGoal = progress.activeGoal;
 
@@ -82,6 +82,7 @@ function Start() {
       return;
     }
 
+    showToast(`${goalDays}-day goal started!`, "solar:fire-bold");
     navigate("/");
   }
 
@@ -188,6 +189,27 @@ function Start() {
 
       {step === 1 && (
         <div className="space-y-6">
+          <div className="flex items-center gap-3">
+            <img
+              src="/images/sugar-coach.webp"
+              alt="Sugar, your little coach"
+              className="h-24 w-24 shrink-0 object-contain"
+            />
+            <SpeechBubble
+              variant="champagne"
+              tail="left"
+              className="max-w-md flex-1"
+            >
+              <p className="font-extrabold">Hey, I&apos;m Sugar!</p>
+              <p className="mt-1">
+                Having a craving? Don&apos;t eat it, share it with me!
+              </p>
+              <p className="mt-1 font-extrabold">
+                Let&apos;s beat those cravings!
+              </p>
+            </SpeechBubble>
+          </div>
+
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}

@@ -144,6 +144,7 @@ function CheckIn() {
 		todaysCheckIn,
 		currentStreakDays,
 		effectiveBestStreak,
+		showToast,
 		submitCheckIn,
 	} = useProgress();
 
@@ -195,6 +196,7 @@ function CheckIn() {
 	function finalizeCheckIn() {
 		if (!mood || !selectedTrackOption || !craving) return;
 
+		const wasEditing = isEditingToday;
 		const priorStreak = currentStreakDays;
 		const ok = submitCheckIn({
 			stayedSugarFree: selectedTrackOption.stayedSugarFree,
@@ -210,6 +212,9 @@ function CheckIn() {
 		setShowBreakConfirmation(false);
 		setIsEditingToday(false);
 		setCompleted(true);
+		if (wasEditing) {
+			showToast("Check-in updated!");
+		}
 	}
 
 	function handleNextOrSubmit() {

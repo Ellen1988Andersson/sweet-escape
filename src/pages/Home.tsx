@@ -23,6 +23,27 @@ const Home: React.FC = () => {
 	const streakLabel =
 		currentStreakDays === 1 ? "1 day" : `${currentStreakDays} days`;
 
+	const coachContent = !hasActiveGoal
+		? {
+				image: "/images/sugar-coach.webp",
+				alt: "Sugar, your Sweet Escape cat coach",
+				heading: "Ready when you are!",
+				body: "Start a sugar-free goal above and we'll take it one day at a time together.",
+			}
+		: !hasCheckedInToday
+			? {
+					image: "/images/determined.png",
+					alt: "Sugar cheering you on",
+					heading: "How are your cravings today?",
+					body: "Don't forget your daily check-in — every day you show up builds your streak!",
+				}
+			: {
+					image: "/images/celebrating.png",
+					alt: "Sugar celebrating your progress",
+					heading: "You showed up today!",
+					body: "Enjoy the rest of your sugar-free day. I'll be right here if a craving sneaks up!",
+				};
+
 	return (
 		<PageLayout
 			title={<span className="text-[#064E3B]">Sweet Escape</span>}
@@ -172,8 +193,8 @@ const Home: React.FC = () => {
 			>
 				<div className="flex items-center gap-3">
 					<img
-						src="/images/sugar-coach.webp"
-						alt="Sugar, your Sugar Escape cat coach"
+						src={coachContent.image}
+						alt={coachContent.alt}
 						className="h-28 w-28 shrink-0 object-contain sm:h-32 sm:w-32"
 					/>
 
@@ -182,15 +203,8 @@ const Home: React.FC = () => {
 						tail="left"
 						className="max-w-md flex-1"
 					>
-						<p className="font-extrabold">
-							Hey, I&apos;m Sugar!
-						</p>
-						<p className="mt-1">
-							Having a craving? Don&apos;t eat it, share it with me!
-						</p>
-						<p className="mt-2 font-extrabold">
-							Let&apos;s beat those cravings!
-						</p>
+						<p className="font-extrabold">{coachContent.heading}</p>
+						<p className="mt-1">{coachContent.body}</p>
 					</SpeechBubble>
 				</div>
 			</LayoutSection>
