@@ -18,6 +18,7 @@ import {
   updateSavedProfileName,
 } from "../utils/storage";
 import { calculateJourneyProgress } from "../utils/progress";
+import Toast from "../components/Toast";
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 const CHECK_IN_XP_REWARD = 10;
@@ -36,6 +37,12 @@ export interface CheckInInput {
   note?: string;
 }
 
+interface ToastState {
+  id: number;
+  message: string;
+  icon?: string;
+}
+
 export interface ProgressContextValue {
   progress: UserProgress;
   storageError: string | null;
@@ -43,6 +50,7 @@ export interface ProgressContextValue {
   hasCheckedInToday: boolean;
   currentStreakDays: number;
   effectiveBestStreak: number;
+  showToast: (message: string, icon?: string) => void;
   startGoal: (
     targetDays: GoalDuration,
     profileName?: string,
@@ -66,6 +74,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     initialResult.error ?? null,
   );
   const [now, setNow] = useState<number>(() => Date.now());
+  const [toast, setToast] = useState<ToastState | null>(null);
+
+  const showToast = useCallback((message: string, icon?: string) => {
+    setToast({ id: Date.now(), message, icon });
+  }, []);
+
+  const closeToast = useCallback(() => {
+    setToast(null);
+  }, []);
 
   // Tick every minute so 24h cycle and completed days stay live
   useEffect(() => {
@@ -115,7 +132,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const effectiveBestStreak = Math.max(progress.bestStreak, currentStreakDays);
 
   const startGoal = useCallback(
-    (targetDays: GoalDuration,
+    (
+      targetDays: GoalDuration,
       profileName?: string,
       startTomorrow: boolean = false,
     ): boolean => {
@@ -221,6 +239,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       hasCheckedInToday: todaysCheckIn !== null,
       currentStreakDays,
       effectiveBestStreak,
+      showToast,
       startGoal,
       submitCheckIn,
       breakActiveGoal,
@@ -234,6 +253,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       todaysCheckIn,
       currentStreakDays,
       effectiveBestStreak,
+      showToast,
       startGoal,
       submitCheckIn,
       breakActiveGoal,
@@ -246,6 +266,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   return (
     <ProgressContext.Provider value={value}>
       {children}
+      <Toast
+        key={toast?.id ?? 0}
+        open={toast !== null}
+        message={toast?.message ?? ""}
+        icon={toast?.icon}
+        onClose={closeToast}
+      />
     </ProgressContext.Provider>
   );
 }
