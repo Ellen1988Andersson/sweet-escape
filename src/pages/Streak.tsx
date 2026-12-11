@@ -3,7 +3,6 @@ import SpeechBubble from "../components/SpeechBubble";
 import Button from "../components/Button";
 import AppIcon from "../components/AppIcon";
 import StatTile from "../components/StatTile";
-import Card from "../components/Card";
 import { useProgress } from "../hooks/useProgress";
 import type { SugarFreeGoal } from "../types/tracker";
 import { calculateJourneyProgress } from "../utils/progress";
@@ -232,21 +231,20 @@ function Streak() {
 							const isCompleted = goal.status === "completed";
 
 							return (
-								<Card
+								<div
 									key={goal.id}
-									variant="emeraldInk"
-									className="flex items-center justify-between gap-3 px-4 py-3.5"
+									className="flex items-center justify-between gap-3 rounded-2xl border-2 border-b-4 border-[#032E23] bg-[#F8E7C9] px-4 py-3.5 text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.85)]"
 								>
 									<div className="min-w-0">
 										<div className="flex flex-wrap items-center gap-2">
-											<p className="text-base font-black text-white">
+											<p className="text-base font-black">
 												{days} {days === 1 ? "day" : "days"}
 											</p>
-											<span className="rounded-full border border-[#032E23] bg-[#F8E7C9] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#064E3B]">
+											<span className="rounded-full border border-[#032E23] bg-[#064E3B] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
 												{isCompleted ? "Completed" : "Ended"}
 											</span>
 										</div>
-										<p className="mt-1 text-xs font-semibold text-white/80">
+										<p className="mt-1 text-xs font-semibold text-[#064E3B]/85">
 											Target: {goal.targetDays} days · Started{" "}
 											{formatGoalDate(goal.startDate)}
 										</p>
@@ -260,7 +258,7 @@ function Streak() {
 										}
 										size={26}
 									/>
-								</Card>
+								</div>
 							);
 						})}
 					</div>

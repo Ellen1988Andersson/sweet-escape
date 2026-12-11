@@ -84,7 +84,7 @@ function InsightCard({
 				</>
 			) : (
 				<p className="mt-2 text-xs font-bold text-[#064E3B]/75">
-					No logged yet
+					None logged yet
 				</p>
 			)}
 		</div>
@@ -163,7 +163,7 @@ function Progress() {
 
 					<div className="mt-6 flex justify-end">
 						<Button to="/start" variant="primary">
-							Let's go!
+							Let&apos;s go!
 						</Button>
 					</div>
 				</LayoutSection>

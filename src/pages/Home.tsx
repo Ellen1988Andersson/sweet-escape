@@ -59,7 +59,7 @@ const Home: React.FC = () => {
 						<p className="text-sm font-medium text-white/80">
 							{hasActiveGoal ? "Active streak" : "No active streak"}
 						</p>
-						<p className="mt-1 text-3xl font-bold text-white">
+						<p className="mt-1 text-3xl font-black text-white">
 							{streakLabel}
 						</p>
 						{hasActiveGoal && progress.activeGoal && (

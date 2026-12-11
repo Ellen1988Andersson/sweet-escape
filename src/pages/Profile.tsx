@@ -130,8 +130,7 @@ function Profile() {
 	}
 
 	return (
-		<PageLayout
-			title={<span className="text-[#064E3B]">My Profile</span>}>
+		<PageLayout title={<span className="text-[#064E3B]">My Profile</span>}>
 			<LayoutSection
 				label="Profile & Total XP"
 				badgeVariant="champagne"
@@ -241,7 +240,6 @@ function Profile() {
 						<div className="rounded-2xl border-2 border-b-4 border-[#032E23] bg-[#F8E7C9] p-4 text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.85)]">
 							<div className="flex items-start justify-between gap-3">
 								<div>
-							
 									<h2 className="mt-1 text-xl font-black">
 										{activeGoal.targetDays}-day sugar-free goal
 									</h2>
@@ -351,11 +349,11 @@ function Profile() {
 												aria-pressed={isSelected}
 												className={`flex h-14 w-full min-w-0 cursor-pointer items-center justify-between gap-1 rounded-2xl border-2 border-b-4 px-3 py-2 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8E7C9] ${
 													isSelected
-														? "border-[#032E23] bg-[#F8E7C9] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.85)]"
-														: "border-[#032E23] bg-white text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.9)] hover:bg-[#F8E7C9]/60"
+														? "border-[#032E23] bg-[#B2D9B8] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.75)]"
+														: "border-[#032E23] bg-white text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.9)] hover:bg-[#064E3B] hover:text-white"
 												}`}
 											>
-												<span className="text-lg font-black leading-none text-[#064E3B]">
+												<span className="text-lg font-black leading-none">
 													{days}d
 												</span>
 

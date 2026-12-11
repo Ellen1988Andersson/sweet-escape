@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Icon } from "@iconify/react";
 import { motion } from "motion/react";
 
 import PageLayout, { LayoutSection } from "../components/PageLayout";
 import Button from "../components/Button";
 import SpeechBubble from "../components/SpeechBubble";
+import AppIcon from "../components/AppIcon";
+import Card from "../components/Card";
 import { useProgress } from "../hooks/useProgress";
 import type { CravingLevel, MoodLevel } from "../types/tracker";
 
@@ -21,12 +22,10 @@ interface ChoiceCardProps {
 
 function BackArrowIcon() {
 	return (
-		<Icon
+		<AppIcon
 			icon="solar:alt-arrow-left-bold"
-			width={24}
-			height={24}
-			className="text-white"
-			aria-hidden="true"
+			size={24}
+			className="text-white! drop-shadow-none!"
 		/>
 	);
 }
@@ -43,7 +42,7 @@ function ChoiceCard({
 			type="button"
 			onClick={onClick}
 			aria-pressed={selected}
-			className={`flex flex-col items-center justify-between gap-2.5 rounded-3xl border-2 border-b-[5px] p-3.5 text-center transition-all active:translate-y-0.5 active:border-b-2 ${
+			className={`flex cursor-pointer flex-col items-center justify-between gap-2.5 rounded-3xl border-2 border-b-[5px] p-3.5 text-center transition-all active:translate-y-0.5 active:border-b-2 ${
 				selected
 					? "border-[#032E23] bg-[#B2D9B8] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.75),0_6px_14px_rgba(6,78,59,0.22)]"
 					: "border-[#032E23] bg-white text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.9),0_4px_10px_rgba(6,78,59,0.12)] hover:bg-[#064E3B] hover:text-white"
@@ -426,7 +425,7 @@ function CheckIn() {
 						<div
 							key={item}
 							className={`h-2.5 flex-1 rounded-full transition-colors ${
-								item <= step ? "bg-[#064E3B]" : "bg-[#F8E7C9]"
+								item <= step ? "bg-[#064E3B]" : "bg-[#B2D9B8]"
 							}`}
 						/>
 					))}
@@ -551,12 +550,10 @@ function CheckIn() {
 			)}
 
 			{showBreakConfirmation && (
-				<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
-					<div
-						role="dialog"
-						aria-modal="true"
-						aria-labelledby="break-streak-modal-title"
-						className="w-full max-w-sm rounded-3xl border-2 border-[#032E23] bg-[#F8E7C9] p-6 text-center text-[#064E3B] shadow-2xl"
+				<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
+					<Card
+						variant="emeraldInk"
+						className="w-full max-w-sm text-center text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.2),0_16px_32px_rgba(3,46,35,0.45)]"
 					>
 						<img
 							src="/images/sad.png"
@@ -565,18 +562,19 @@ function CheckIn() {
 						/>
 						<h3
 							id="break-streak-modal-title"
-							className="mt-3 text-xl font-black text-[#064E3B]"
+							className="mt-3 text-xl font-black text-white"
 						>
 							End your current streak?
 						</h3>
-						<p className="mt-2 text-sm text-[#064E3B]/80">
+						<p className="mt-2 text-sm text-white/80">
 							Your current streak will end, but your progress will be saved.
 							You can start a new goal whenever you&apos;re ready.
 						</p>
-						<div className="mt-6 flex justify-end gap-2.5">
+						<div className="mt-6 flex items-center justify-end gap-2.5">
 							<Button
 								type="button"
 								variant="secondary"
+								size="sm"
 								onClick={() => setShowBreakConfirmation(false)}
 							>
 								GO BACK
@@ -584,12 +582,13 @@ function CheckIn() {
 							<Button
 								type="button"
 								variant="primary"
+								size="sm"
 								onClick={finalizeCheckIn}
 							>
 								END STREAK
 							</Button>
 						</div>
-					</div>
+					</Card>
 				</div>
 			)}
 		</PageLayout>
