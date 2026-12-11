@@ -7,6 +7,7 @@ import type {
 import { calculateJourneyProgress } from "./progress";
 
 const STORAGE_KEY = "sweet_escape_progress_v1";
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 export const DEFAULT_PROGRESS: UserProgress = {
   profileName: "",
@@ -139,6 +140,57 @@ export function completeActiveGoal(): StorageResult<UserProgress> {
   };
 
   return saveProgress(updated);
+}
+
+// Updates targetDays on the active goal, or marks it completed if already reached
+export function updateActiveGoalDuration(
+  newTargetDays: number,
+): StorageResult<UserProgress> {
+  const { data: current } = loadProgress();
+  const activeGoal = current.activeGoal;
+
+  if (!activeGoal || !Number.isFinite(newTargetDays) || newTargetDays <= 0) {
+    return { success: true, data: current };
+  }
+
+  const { completedDays } = calculateJourneyProgress(
+    activeGoal.startDate,
+    activeGoal.targetDays,
+  );
+
+  if (newTargetDays <= completedDays) {
+    const nowIso = new Date().toISOString();
+    const completedGoal: SugarFreeGoal = {
+      ...activeGoal,
+      targetDays: newTargetDays,
+      endDate: nowIso,
+      completedAt: nowIso,
+      status: "completed",
+    };
+
+    return saveProgress({
+      ...current,
+      activeGoal: null,
+      pastGoals: [completedGoal, ...current.pastGoals],
+      bestStreak: Math.max(current.bestStreak, completedDays),
+    });
+  }
+
+  const startMs = new Date(activeGoal.startDate).getTime();
+  const updatedEndDate = Number.isNaN(startMs)
+    ? activeGoal.endDate
+    : new Date(startMs + newTargetDays * MS_PER_DAY).toISOString();
+
+  const updatedGoal: SugarFreeGoal = {
+    ...activeGoal,
+    targetDays: newTargetDays,
+    endDate: updatedEndDate,
+  };
+
+  return saveProgress({
+    ...current,
+    activeGoal: updatedGoal,
+  });
 }
 
 // Ends/breaks the active goal and updates bestStreak if a new record was reached

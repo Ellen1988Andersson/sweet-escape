@@ -15,6 +15,7 @@ import {
   resetAllProgress,
   saveCheckIn,
   startNewGoal,
+  updateActiveGoalDuration,
   updateSavedProfileName,
 } from "../utils/storage";
 import { calculateJourneyProgress } from "../utils/progress";
@@ -57,6 +58,7 @@ export interface ProgressContextValue {
     startTomorrow?: boolean,
   ) => boolean;
   submitCheckIn: (input: CheckInInput) => boolean;
+  updateGoalDuration: (newTargetDays: number) => boolean;
   breakActiveGoal: () => boolean;
   updateProfileName: (name: string) => boolean;
   resetProgress: () => boolean;
@@ -84,7 +86,6 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setToast(null);
   }, []);
 
-  // Tick every minute so 24h cycle and completed days stay live
   useEffect(() => {
     const interval = window.setInterval(() => {
       setNow(Date.now());
@@ -93,7 +94,6 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     return () => window.clearInterval(interval);
   }, []);
 
-  // Automatically archive active goal as completed once targetDays have elapsed
   useEffect(() => {
     if (!progress.activeGoal) return;
 
@@ -206,6 +206,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [progress.activeGoal],
   );
 
+  const updateGoalDuration = useCallback((newTargetDays: number): boolean => {
+    const result = updateActiveGoalDuration(newTargetDays);
+    setProgress(result.data);
+    setStorageError(result.success ? null : (result.error ?? null));
+    setNow(Date.now());
+    return result.success;
+  }, []);
+
   const breakActiveGoal = useCallback((): boolean => {
     const result = endActiveGoal();
     setProgress(result.data);
@@ -242,6 +250,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       showToast,
       startGoal,
       submitCheckIn,
+      updateGoalDuration,
       breakActiveGoal,
       updateProfileName,
       resetProgress,
@@ -256,6 +265,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       showToast,
       startGoal,
       submitCheckIn,
+      updateGoalDuration,
       breakActiveGoal,
       updateProfileName,
       resetProgress,
