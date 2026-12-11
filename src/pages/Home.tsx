@@ -1,9 +1,8 @@
-import { Icon } from "@iconify/react";
-
 import Button from "../components/Button";
 import PageLayout, { LayoutSection } from "../components/PageLayout";
 import SpeechBubble from "../components/SpeechBubble";
 import StatTile from "../components/StatTile";
+import AppIcon from "../components/AppIcon";
 import { useProgress } from "../hooks/useProgress";
 
 const Home: React.FC = () => {
@@ -70,13 +69,7 @@ const Home: React.FC = () => {
 						)}
 					</div>
 
-					<Icon
-						icon="solar:fire-bold"
-						width={38}
-						height={38}
-						className="shrink-0 text-[#F8E7C9] drop-shadow-[0_2px_0_#032E23]"
-						aria-hidden="true"
-					/>
+					<AppIcon icon="solar:fire-bold" size={38} strongShadow />
 				</div>
 			</LayoutSection>
 
@@ -155,10 +148,6 @@ const Home: React.FC = () => {
 								? "solar:check-circle-bold"
 								: "solar:clock-circle-bold"
 						}
-						iconColor={
-							hasCheckedInToday ? "text-[#064E3B]" : "text-[#032E23]"
-						}
-						iconShadow="drop-shadow-[0_2px_0_rgba(255,255,255,0.6)]"
 						overlayIcon={
 							hasCheckedInToday ? "material-symbols:check-rounded" : undefined
 						}
@@ -168,16 +157,12 @@ const Home: React.FC = () => {
 					/>
 					<StatTile
 						icon="solar:fire-bold"
-						iconColor="text-[#064E3B]"
-						iconShadow="drop-shadow-[0_2px_0_rgba(255,255,255,0.6)]"
 						value={currentStreakDays}
 						label="Streak days"
 						variant="cream"
 					/>
 					<StatTile
 						icon="solar:stars-bold"
-						iconColor="text-[#064E3B]"
-						iconShadow="drop-shadow-[0_2px_0_rgba(255,255,255,0.6)]"
 						value={progress.totalXp}
 						label="Total XP"
 						variant="cream"

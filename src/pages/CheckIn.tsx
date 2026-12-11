@@ -45,8 +45,8 @@ function ChoiceCard({
 			aria-pressed={selected}
 			className={`flex flex-col items-center justify-between gap-2.5 rounded-3xl border-2 border-b-[5px] p-3.5 text-center transition-all active:translate-y-0.5 active:border-b-2 ${
 				selected
-					? "border-[#032E23] bg-[#F8E7C9] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.85),0_6px_14px_rgba(6,78,59,0.2)]"
-					: "border-[#032E23] bg-white text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.9),0_4px_10px_rgba(6,78,59,0.12)] hover:bg-[#F8E7C9]/60"
+					? "border-[#032E23] bg-[#B2D9B8] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.75),0_6px_14px_rgba(6,78,59,0.22)]"
+					: "border-[#032E23] bg-white text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.9),0_4px_10px_rgba(6,78,59,0.12)] hover:bg-[#064E3B] hover:text-white"
 			}`}
 		>
 			<img

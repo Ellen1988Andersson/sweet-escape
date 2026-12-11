@@ -1,11 +1,6 @@
 import type { ReactNode } from "react";
 
-export type BubbleVariant =
-	| "champagne"
-	| "aquaFoam"
-	| "dragonfruit"
-	| "creamSoda"
-	| "white";
+export type BubbleVariant = "champagne" | "dragonfruit" | "white";
 
 type TailPosition = "left" | "right" | "bottom" | "top";
 
@@ -32,13 +27,6 @@ const variantStyles: Record<
 		tailBorder: "#032E23",
 		tailFill: "#F8E7C9",
 	},
-	aquaFoam: {
-		bubble:
-			"border-[#011D23] bg-[#8FFFE0] shadow-[inset_0_2px_0_rgba(255,255,255,0.75),0_6px_14px_rgba(3,49,58,0.2)]",
-		text: "text-[#03313A] font-semibold",
-		tailBorder: "#011D23",
-		tailFill: "#8FFFE0",
-	},
 	dragonfruit: {
 		bubble:
 			"border-[#130922] bg-[#FF4696] shadow-[inset_0_2px_0_rgba(255,255,255,0.4),0_6px_14px_rgba(30,16,51,0.24)]",
@@ -46,17 +34,10 @@ const variantStyles: Record<
 		tailBorder: "#130922",
 		tailFill: "#FF4696",
 	},
-	creamSoda: {
-		bubble:
-			"border-[#15245C] bg-[#FFF0C9] shadow-[inset_0_2px_0_rgba(255,255,255,0.85),0_6px_14px_rgba(36,59,143,0.2)]",
-		text: "text-[#243B8F] font-semibold",
-		tailBorder: "#15245C",
-		tailFill: "#FFF0C9",
-	},
 	white: {
 		bubble:
 			"border-[#D3CFC2] bg-linear-to-b from-white to-[#F7F6F0] shadow-[inset_0_2px_0_rgba(255,255,255,0.9),0_6px_14px_rgba(36,72,61,0.08)]",
-		text: "text-[#24483D] font-semibold",
+		text: "text-[#064E3B] font-semibold",
 		tailBorder: "#D3CFC2",
 		tailFill: "#FCFBF8",
 	},

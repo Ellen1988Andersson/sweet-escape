@@ -12,8 +12,8 @@ interface StatTileProps {
 
 const StatTile: React.FC<StatTileProps> = ({
 	icon,
-	iconColor = "text-[#24483D]",
-	iconShadow = "",
+	iconColor = "text-[#FFB35C]",
+	iconShadow = "drop-shadow-[0_1.5px_0_#032E23]",
 	overlayIcon,
 	value,
 	label,
@@ -21,11 +21,11 @@ const StatTile: React.FC<StatTileProps> = ({
 }) => {
 	const variantStyles: Record<NonNullable<StatTileProps["variant"]>, string> = {
 		white:
-			"bg-linear-to-b from-white to-[#F2F3EE] border-2 border-b-4 border-[#CFD4C9] text-[#24483D] shadow-[inset_0_2px_0_rgba(255,255,255,0.9)]",
+			"bg-linear-to-b from-white to-[#F2F3EE] border-2 border-b-4 border-[#CFD4C9] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.9)]",
 		cream:
-			"bg-linear-to-b from-[#FCFBF7] to-[#EFECE2] border-2 border-b-4 border-[#B6CBBF] text-[#24483D] shadow-[inset_0_2px_0_rgba(255,255,255,0.95)]",
+			"bg-linear-to-b from-[#FCFBF7] to-[#EFECE2] border-2 border-b-4 border-[#032E23] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.95)]",
 		teal:
-			"bg-linear-to-b from-[#E7F3EB] to-[#CDE3D5] border-2 border-b-4 border-[#96BCA6] text-[#24483D] shadow-[inset_0_2px_0_rgba(255,255,255,0.75)]",
+			"bg-linear-to-b from-[#E7F3EB] to-[#CDE3D5] border-2 border-b-4 border-[#032E23] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.75)]",
 	};
 
 	return (
@@ -47,7 +47,7 @@ const StatTile: React.FC<StatTileProps> = ({
 				)}
 			</div>
 
-			<p className="mt-2 text-lg font-black text-[#24483D]">{value}</p>
+			<p className="mt-2 text-lg font-black text-[#064E3B]">{value}</p>
 
 			<p className="mt-0.5 text-xs font-bold text-[#5A6660]">{label}</p>
 		</div>

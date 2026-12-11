@@ -7,6 +7,7 @@ import PageLayout from "../components/PageLayout";
 import Card from "../components/Card";
 import Button from "../components/Button";
 import SpeechBubble from "../components/SpeechBubble";
+import AppIcon from "../components/AppIcon";
 import { useProgress } from "../hooks/useProgress";
 
 const GOAL_OPTIONS = [7, 30, 60, 90, 180, 365];
@@ -220,13 +221,7 @@ function Start() {
               variant="emeraldInk"
               className="flex items-center gap-4 px-5 py-4"
             >
-              <Icon
-                icon="solar:fire-bold"
-                width={26}
-                height={26}
-                className="shrink-0 text-[#F8E7C9]"
-                aria-hidden="true"
-              />
+              <AppIcon icon="solar:fire-bold" size={26} />
 
               <div>
                 <h2 className="text-sm font-bold text-white">
@@ -242,13 +237,7 @@ function Start() {
               variant="emeraldInk"
               className="flex items-center gap-4 px-5 py-4"
             >
-              <Icon
-                icon="solar:check-circle-bold"
-                width={26}
-                height={26}
-                className="shrink-0 text-[#F8E7C9]"
-                aria-hidden="true"
-              />
+              <AppIcon icon="solar:check-circle-bold" size={26} />
 
               <div>
                 <h2 className="text-sm font-bold text-white">
@@ -264,13 +253,7 @@ function Start() {
               variant="emeraldInk"
               className="flex items-center gap-4 px-5 py-4"
             >
-              <Icon
-                icon="solar:stars-bold"
-                width={26}
-                height={26}
-                className="shrink-0 text-[#F8E7C9]"
-                aria-hidden="true"
-              />
+              <AppIcon icon="solar:stars-bold" size={26} />
 
               <div>
                 <h2 className="text-sm font-bold text-white">

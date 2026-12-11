@@ -184,27 +184,27 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
 		viewYear === goalStart.getFullYear() && viewMonth === goalStart.getMonth();
 
 	return (
-		<div className="mt-4 rounded-2xl border-2 border-b-4 border-[#011D23] bg-white p-3.5 text-[#03313A] shadow-[inset_0_2px_0_rgba(255,255,255,0.95)]">
+		<div className="mt-4 rounded-2xl border-2 border-b-4 border-[#032E23] bg-white p-3.5 text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.95)]">
 			{/* Month navigation header */}
 			<div className="flex items-center justify-between gap-2 pb-3">
 				<button
 					type="button"
 					onClick={handlePrevMonth}
 					aria-label="Previous month"
-					className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-b-[3px] border-[#03313A] bg-[#8FFFE0] text-[#03313A] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] transition active:translate-y-0.5 hover:bg-[#8FFFE0]/80"
+					className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-b-[3px] border-[#032E23] bg-[#F8E7C9] text-[#064E3B] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] transition active:translate-y-0.5 hover:bg-[#F8E7C9]/80"
 				>
 					<Icon icon="solar:alt-arrow-left-bold" width={18} height={18} />
 				</button>
 
 				<div className="flex items-center gap-2">
-					<h3 className="text-sm font-black tracking-wide text-[#03313A] sm:text-base">
+					<h3 className="text-sm font-black tracking-wide text-[#064E3B] sm:text-base">
 						{monthLabel}
 					</h3>
 					{!isViewingGoalMonth && (
 						<button
 							type="button"
 							onClick={handleJumpToGoalStart}
-							className="rounded-lg border-2 border-[#03313A] bg-[#8FFFE0] px-2 py-0.5 text-[11px] font-extrabold text-[#03313A] hover:bg-[#8FFFE0]/80"
+							className="rounded-lg border-2 border-[#032E23] bg-[#F8E7C9] px-2 py-0.5 text-[11px] font-extrabold text-[#064E3B] hover:bg-[#F8E7C9]/80"
 						>
 							Goal start
 						</button>
@@ -215,7 +215,7 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
 					type="button"
 					onClick={handleNextMonth}
 					aria-label="Next month"
-					className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-b-[3px] border-[#03313A] bg-[#8FFFE0] text-[#03313A] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] transition active:translate-y-0.5 hover:bg-[#8FFFE0]/80"
+					className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-b-[3px] border-[#032E23] bg-[#F8E7C9] text-[#064E3B] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] transition active:translate-y-0.5 hover:bg-[#F8E7C9]/80"
 				>
 					<Icon icon="solar:alt-arrow-right-bold" width={18} height={18} />
 				</button>
@@ -226,7 +226,7 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
 				{WEEKDAY_HEADERS.map((dayName) => (
 					<div
 						key={dayName}
-						className="py-1 text-[11px] font-black uppercase tracking-wide text-[#03313A]/70"
+						className="py-1 text-[11px] font-black uppercase tracking-wide text-[#064E3B]/70"
 					>
 						{dayName}
 					</div>
@@ -237,23 +237,23 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
 			<div className="mt-1 grid grid-cols-7 gap-1">
 				{calendarDays.map((day) => {
 					let cellClasses =
-						"border border-transparent bg-transparent text-[#03313A]/35";
+						"border border-transparent bg-transparent text-[#064E3B]/35";
 
 					if (day.isToday) {
 						cellClasses =
-							"border-2 border-b-[3px] border-[#03313A] bg-[#F8E7C9] text-[#03313A] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.9)]";
+							"border-2 border-b-[3px] border-[#032E23] bg-[#F8E7C9] text-[#064E3B] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.9)]";
 					} else if (day.isCompleted) {
 						cellClasses =
-							"border-2 border-b-[3px] border-[#011D23] bg-[#34C712] text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.6)]";
+							"border-2 border-b-[3px] border-[#032E23] bg-[#34C712] text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.6)]";
 					} else if (day.inGoalPeriod && day.isCurrentMonth) {
 						cellClasses =
-							"border border-[#03313A]/35 bg-[#8FFFE0]/45 text-[#03313A]";
+							"border border-[#064E3B]/35 bg-[#F8E7C9]/55 text-[#064E3B]";
 					} else if (day.inGoalPeriod) {
 						cellClasses =
-							"border border-[#03313A]/20 bg-[#8FFFE0]/25 text-[#03313A]/65";
+							"border border-[#064E3B]/20 bg-[#F8E7C9]/30 text-[#064E3B]/65";
 					} else if (day.isCurrentMonth) {
 						cellClasses =
-							"border border-[#03313A]/15 bg-[#03313A]/5 text-[#03313A]";
+							"border border-[#064E3B]/15 bg-[#064E3B]/5 text-[#064E3B]";
 					}
 
 					return (
@@ -282,7 +282,7 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
 							{!day.isCompleted && day.inGoalPeriod && (
 								<span
 									aria-hidden="true"
-									className="mt-0.5 text-[8px] font-black uppercase tracking-wider text-[#03313A]/80"
+									className="mt-0.5 text-[8px] font-black uppercase tracking-wider text-[#064E3B]/80"
 								>
 									GOAL
 								</span>
@@ -290,7 +290,7 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
 							{!day.isCompleted && !day.inGoalPeriod && day.hasCheckIn && (
 								<span
 									aria-hidden="true"
-									className="mt-0.5 h-1.5 w-1.5 rounded-full bg-[#03313A]"
+									className="mt-0.5 h-1.5 w-1.5 rounded-full bg-[#064E3B]"
 								/>
 							)}
 						</div>
@@ -299,17 +299,17 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
 			</div>
 
 			{/* Legend */}
-			<div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#03313A]/15 pt-2.5 text-[11px] font-extrabold text-[#03313A]">
+			<div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#064E3B]/15 pt-2.5 text-[11px] font-extrabold text-[#064E3B]">
 				<div className="flex items-center gap-1.5">
-					<span className="inline-block h-3 w-3 rounded-sm border border-[#011D23] bg-[#34C712]" />
+					<span className="inline-block h-3 w-3 rounded-sm border border-[#032E23] bg-[#34C712]" />
 					<span>Completed</span>
 				</div>
 				<div className="flex items-center gap-1.5">
-					<span className="inline-block h-3 w-3 rounded-sm border border-[#03313A]/35 bg-[#8FFFE0]/45" />
+					<span className="inline-block h-3 w-3 rounded-sm border border-[#064E3B]/35 bg-[#F8E7C9]/55" />
 					<span>Goal day</span>
 				</div>
 				<div className="flex items-center gap-1.5">
-					<span className="inline-block h-3 w-3 rounded-sm border-2 border-[#03313A] bg-[#F8E7C9]" />
+					<span className="inline-block h-3 w-3 rounded-sm border-2 border-[#032E23] bg-[#F8E7C9]" />
 					<span>Today</span>
 				</div>
 			</div>
