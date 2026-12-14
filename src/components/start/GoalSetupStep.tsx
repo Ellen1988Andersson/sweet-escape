@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import Card from "../Card";
 import Button from "../Button";
 import AppIcon from "../AppIcon";
-import { GOAL_OPTIONS } from "../../constants/startOptions";
+import { GOAL_OPTIONS } from "../../constants/goalOptions";
 
 interface GoalSetupStepProps {
 	profileName: string;
