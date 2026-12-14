@@ -1,7 +1,7 @@
 import Card from "../Card";
 import Button from "../Button";
 import AppIcon from "../AppIcon";
-import { GOAL_OPTIONS } from "../../constants/profileOptions";
+import { GOAL_OPTIONS } from "../../constants/goalOptions";
 
 interface ChangeGoalModalProps {
 	confirmingEndGoal: boolean;
