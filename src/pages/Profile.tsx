@@ -9,17 +9,7 @@ import ChangeGoalModal from "../components/profile/ChangeGoalModal";
 import ResetProgressModal from "../components/profile/ResetProgressModal";
 import { useProgress } from "../hooks/useProgress";
 import { calculateJourneyProgress } from "../utils/progress";
-
-function formatDisplayDate(isoDate: string): string {
-	const parsed = new Date(isoDate);
-	if (Number.isNaN(parsed.getTime())) return isoDate;
-
-	return parsed.toLocaleDateString("en-US", {
-		month: "short",
-		day: "numeric",
-		year: "numeric",
-	});
-}
+import { formatDisplayDate } from "../utils/date";
 
 function getXpLevel(totalXp: number): { level: number; title: string } {
 	if (totalXp >= 500) return { level: 5, title: "Sugar-Free Legend" };

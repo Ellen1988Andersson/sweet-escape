@@ -2,20 +2,10 @@ import { LayoutSection } from "../PageLayout";
 import AppIcon from "../AppIcon";
 import type { SugarFreeGoal } from "../../types/tracker";
 import { calculateJourneyProgress } from "../../utils/progress";
+import { formatDisplayDate } from "../../utils/date";
 
 interface PreviousStreaksProps {
 	pastGoals: SugarFreeGoal[];
-}
-
-function formatGoalDate(isoDate: string): string {
-	const parsed = new Date(isoDate);
-	if (Number.isNaN(parsed.getTime())) return isoDate;
-
-	return parsed.toLocaleDateString("en-US", {
-		month: "short",
-		day: "numeric",
-		year: "numeric",
-	});
 }
 
 function getGoalStreakDays(goal: SugarFreeGoal): number {
@@ -64,7 +54,7 @@ function PreviousStreaks({ pastGoals }: PreviousStreaksProps) {
 									</div>
 									<p className="mt-1 text-xs font-semibold text-(--color-badge-text)/85">
 										Target: {goal.targetDays} days · Started{" "}
-										{formatGoalDate(goal.startDate)}
+										{formatDisplayDate(goal.startDate)}
 									</p>
 								</div>
 

@@ -1,57 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@iconify/react";
+import {
+	addDays,
+	diffCalendarDays,
+	parseToLocalStartOfDayOrToday,
+	toLocalDateKey,
+} from "../utils/date";
 
 const WEEKDAY_HEADERS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-
-function toLocalDateKey(date: Date): string {
-	const year = date.getFullYear();
-	const month = String(date.getMonth() + 1).padStart(2, "0");
-	const day = String(date.getDate()).padStart(2, "0");
-	return `${year}-${month}-${day}`;
-}
-
-function parseToLocalStartOfDay(dateInput: string): Date {
-	const isoDateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateInput.trim());
-	if (isoDateOnlyMatch) {
-		const year = Number(isoDateOnlyMatch[1]);
-		const month = Number(isoDateOnlyMatch[2]);
-		const day = Number(isoDateOnlyMatch[3]);
-		return new Date(year, month - 1, day);
-	}
-
-	const parsed = new Date(dateInput);
-	if (Number.isNaN(parsed.getTime())) {
-		const now = new Date();
-		return new Date(now.getFullYear(), now.getMonth(), now.getDate());
-	}
-
-	return new Date(
-		parsed.getFullYear(),
-		parsed.getMonth(),
-		parsed.getDate(),
-	);
-}
-
-function addDays(date: Date, days: number): Date {
-	const next = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-	next.setDate(next.getDate() + days);
-	return next;
-}
-
-function diffCalendarDays(startDay: Date, endDay: Date): number {
-	const utcStart = Date.UTC(
-		startDay.getFullYear(),
-		startDay.getMonth(),
-		startDay.getDate(),
-	);
-	const utcEnd = Date.UTC(
-		endDay.getFullYear(),
-		endDay.getMonth(),
-		endDay.getDate(),
-	);
-	const msPerDay = 24 * 60 * 60 * 1000;
-	return Math.floor((utcEnd - utcStart) / msPerDay);
-}
 
 export interface GoalCalendarProps {
 	startDate: string;
@@ -75,7 +31,7 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
 	const safeTargetDays = Math.max(1, targetDays);
 
 	const goalStart = useMemo(
-		() => parseToLocalStartOfDay(startDate),
+		() => parseToLocalStartOfDayOrToday(startDate),
 		[startDate],
 	);
 	const goalEnd = useMemo(

@@ -19,17 +19,12 @@ import {
   updateSavedProfileName,
 } from "../utils/storage";
 import { calculateJourneyProgress } from "../utils/progress";
+import { MS_PER_DAY, toLocalDateKey } from "../utils/date";
 import Toast from "../components/Toast";
 
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
-const CHECK_IN_XP_REWARD = 10;
+export { toLocalDateKey as getLocalDateKey };
 
-export function getLocalDateKey(date: Date = new Date()): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
+const CHECK_IN_XP_REWARD = 10;
 
 export interface CheckInInput {
   stayedSugarFree: boolean;
@@ -112,7 +107,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     }
   }, [progress.activeGoal, now]);
 
-  const todayKey = getLocalDateKey(new Date(now));
+  const todayKey = toLocalDateKey(new Date(now));
 
   const todaysCheckIn = useMemo(() => {
     return (
@@ -176,7 +171,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
       const checkIn: DailyCheckIn = {
         id: crypto.randomUUID(),
-        date: getLocalDateKey(),
+        date: toLocalDateKey(),
         goalId,
         stayedSugarFree: input.stayedSugarFree,
         mood: input.mood,

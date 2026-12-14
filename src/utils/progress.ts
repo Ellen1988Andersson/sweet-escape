@@ -1,5 +1,9 @@
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
-const MS_PER_MINUTE = 60 * 1000;
+import {
+	MS_PER_DAY,
+	MS_PER_MINUTE,
+	parseToLocalStartOfDay,
+	toLocalDateKey,
+} from "./date";
 
 export interface JourneyProgress {
 	completedDays: number;
@@ -21,39 +25,15 @@ export interface WeekDayStatus {
 	isToday: boolean;
 }
 
-function getStartOfLocalDayMs(dateInput: string | number): number {
-	if (typeof dateInput === "string") {
-		const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateInput.trim());
-		if (dateOnlyMatch) {
-			const year = Number(dateOnlyMatch[1]);
-			const month = Number(dateOnlyMatch[2]);
-			const day = Number(dateOnlyMatch[3]);
-			return new Date(year, month - 1, day, 0, 0, 0, 0).getTime();
-		}
-	}
-
-	const parsed = new Date(dateInput);
-	if (Number.isNaN(parsed.getTime())) {
-		return Number.NaN;
-	}
-
-	return new Date(
-		parsed.getFullYear(),
-		parsed.getMonth(),
-		parsed.getDate(),
-		0,
-		0,
-		0,
-		0,
-	).getTime();
-}
-
 export function calculateJourneyProgress(
 	startDate: string | number,
 	goalDays: number,
 	now: number = Date.now(),
 ): JourneyProgress {
-	const periodStartMidnightMs = getStartOfLocalDayMs(startDate);
+	const periodStartMidnight = parseToLocalStartOfDay(startDate);
+	const periodStartMidnightMs = periodStartMidnight
+		? periodStartMidnight.getTime()
+		: Number.NaN;
 
 	if (Number.isNaN(periodStartMidnightMs) || goalDays <= 0) {
 		return {
@@ -171,7 +151,8 @@ export function getCurrentWeekCalendar(
 	const startOfWeek = new Date(startOfToday);
 	startOfWeek.setDate(startOfToday.getDate() - currentDayIndex);
 
-	const periodStartMs = startDate ? getStartOfLocalDayMs(startDate) : null;
+	const parsedStart = startDate ? parseToLocalStartOfDay(startDate) : null;
+	const periodStartMs = parsedStart ? parsedStart.getTime() : null;
 	const endMs = endDate ? new Date(endDate).getTime() : now;
 
 	const weekLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -194,13 +175,9 @@ export function getCurrentWeekCalendar(
 
 		const isCompleted = hasMidnightPassed && wasActiveDuringDay;
 
-		const year = dayStart.getFullYear();
-		const month = String(dayStart.getMonth() + 1).padStart(2, "0");
-		const day = String(dayStart.getDate()).padStart(2, "0");
-
 		return {
 			label,
-			dateKey: `${year}-${month}-${day}`,
+			dateKey: toLocalDateKey(dayStart),
 			isCompleted,
 			isToday,
 		};
