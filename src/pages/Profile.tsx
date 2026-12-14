@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import PageLayout, { LayoutSection } from "../components/PageLayout";
 import ProfileOverview from "../components/profile/ProfileOverview";
@@ -34,15 +34,19 @@ function Profile() {
 	const [nameInput, setNameInput] = useState<string>(
 		progress.profileName ?? "",
 	);
+	const [prevProfileName, setPrevProfileName] = useState<string | undefined>(
+		progress.profileName,
+	);
 	const [nameError, setNameError] = useState<string | null>(null);
 	const [showChangeGoalModal, setShowChangeGoalModal] = useState(false);
 	const [selectedTargetDays, setSelectedTargetDays] = useState<number>(30);
 	const [confirmingEndGoal, setConfirmingEndGoal] = useState(false);
 	const [showResetModal, setShowResetModal] = useState(false);
 
-	useEffect(() => {
+	if (progress.profileName !== prevProfileName) {
+		setPrevProfileName(progress.profileName);
 		setNameInput(progress.profileName ?? "");
-	}, [progress.profileName]);
+	}
 
 	const activeGoal = progress.activeGoal;
 	const trimmedInput = nameInput.trim();

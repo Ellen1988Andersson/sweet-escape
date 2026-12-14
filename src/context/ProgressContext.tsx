@@ -1,283 +1,274 @@
-import { createContext, useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import type {
-  CravingLevel,
-  DailyCheckIn,
-  GoalDuration,
-  MoodLevel,
-  SugarFreeGoal,
-  UserProgress,
+	DailyCheckIn,
+	GoalDuration,
+	SugarFreeGoal,
+	UserProgress,
 } from "../types/tracker";
 import {
-  completeActiveGoal,
-  endActiveGoal,
-  loadProgress,
-  resetAllProgress,
-  saveCheckIn,
-  startNewGoal,
-  updateActiveGoalDuration,
-  updateSavedProfileName,
+	completeActiveGoal,
+	endActiveGoal,
+	loadProgress,
+	resetAllProgress,
+	saveCheckIn,
+	startNewGoal,
+	updateActiveGoalDuration,
+	updateSavedProfileName,
 } from "../utils/storage";
 import { calculateJourneyProgress } from "../utils/progress";
 import { MS_PER_DAY, toLocalDateKey } from "../utils/date";
 import Toast from "../components/Toast";
-
-export { toLocalDateKey as getLocalDateKey };
+import {
+	ProgressContext,
+	type CheckInInput,
+	type ProgressContextValue,
+} from "./progressContextInstance";
 
 const CHECK_IN_XP_REWARD = 10;
 
-export interface CheckInInput {
-  stayedSugarFree: boolean;
-  mood: MoodLevel;
-  craving: CravingLevel;
-  note?: string;
-}
-
 interface ToastState {
-  id: number;
-  message: string;
-  icon?: string;
+	id: number;
+	message: string;
+	icon?: string;
 }
 
-export interface ProgressContextValue {
-  progress: UserProgress;
-  storageError: string | null;
-  todaysCheckIn: DailyCheckIn | null;
-  hasCheckedInToday: boolean;
-  currentStreakDays: number;
-  effectiveBestStreak: number;
-  showToast: (message: string, icon?: string) => void;
-  startGoal: (
-    targetDays: GoalDuration,
-    profileName?: string,
-    startTomorrow?: boolean,
-  ) => boolean;
-  submitCheckIn: (input: CheckInInput) => boolean;
-  updateGoalDuration: (newTargetDays: number) => boolean;
-  breakActiveGoal: () => boolean;
-  updateProfileName: (name: string) => boolean;
-  resetProgress: () => boolean;
-  clearStorageError: () => void;
+function getInitialProgressState() {
+	const loaded = loadProgress();
+	if (loaded.data.activeGoal) {
+		const journey = calculateJourneyProgress(
+			loaded.data.activeGoal.startDate,
+			loaded.data.activeGoal.targetDays,
+			Date.now(),
+		);
+		if (journey.isGoalCompleted) {
+			const completed = completeActiveGoal();
+			return {
+				data: completed.data,
+				error: completed.success ? null : (completed.error ?? null),
+			};
+		}
+	}
+	return {
+		data: loaded.data,
+		error: loaded.error ?? null,
+	};
 }
-
-export const ProgressContext = createContext<ProgressContextValue | undefined>(
-  undefined,
-);
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
-  const [initialResult] = useState(() => loadProgress());
-  const [progress, setProgress] = useState<UserProgress>(initialResult.data);
-  const [storageError, setStorageError] = useState<string | null>(
-    initialResult.error ?? null,
-  );
-  const [now, setNow] = useState<number>(() => Date.now());
-  const [toast, setToast] = useState<ToastState | null>(null);
+	const [initialState] = useState(getInitialProgressState);
+	const [progress, setProgress] = useState<UserProgress>(initialState.data);
+	const [storageError, setStorageError] = useState<string | null>(
+		initialState.error,
+	);
+	const [now, setNow] = useState<number>(() => Date.now());
+	const [toast, setToast] = useState<ToastState | null>(null);
 
-  const showToast = useCallback((message: string, icon?: string) => {
-    setToast({ id: Date.now(), message, icon });
-  }, []);
+	const showToast = useCallback((message: string, icon?: string) => {
+		setToast({ id: Date.now(), message, icon });
+	}, []);
 
-  const closeToast = useCallback(() => {
-    setToast(null);
-  }, []);
+	const closeToast = useCallback(() => {
+		setToast(null);
+	}, []);
 
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      setNow(Date.now());
-    }, 60 * 1000);
+	useEffect(() => {
+		const interval = window.setInterval(() => {
+			const currentMs = Date.now();
+			setNow(currentMs);
 
-    return () => window.clearInterval(interval);
-  }, []);
+			setProgress((prev) => {
+				if (!prev.activeGoal) return prev;
+				const journey = calculateJourneyProgress(
+					prev.activeGoal.startDate,
+					prev.activeGoal.targetDays,
+					currentMs,
+				);
+				if (journey.isGoalCompleted) {
+					const result = completeActiveGoal();
+					if (!result.success && result.error) {
+						setStorageError(result.error);
+					}
+					return result.data;
+				}
+				return prev;
+			});
+		}, 60 * 1000);
 
-  useEffect(() => {
-    if (!progress.activeGoal) return;
+		return () => window.clearInterval(interval);
+	}, []);
 
-    const journey = calculateJourneyProgress(
-      progress.activeGoal.startDate,
-      progress.activeGoal.targetDays,
-      now,
-    );
+	const todayKey = toLocalDateKey(new Date(now));
 
-    if (journey.isGoalCompleted) {
-      const result = completeActiveGoal();
-      setProgress(result.data);
-      if (!result.success && result.error) {
-        setStorageError(result.error);
-      }
-    }
-  }, [progress.activeGoal, now]);
+	const todaysCheckIn = useMemo(() => {
+		return (
+			progress.checkIns.find((item) => item.date === todayKey) ?? null
+		);
+	}, [progress.checkIns, todayKey]);
 
-  const todayKey = toLocalDateKey(new Date(now));
+	const currentStreakDays = useMemo(() => {
+		if (!progress.activeGoal) return 0;
+		return calculateJourneyProgress(
+			progress.activeGoal.startDate,
+			progress.activeGoal.targetDays,
+			now,
+		).completedDays;
+	}, [progress.activeGoal, now]);
 
-  const todaysCheckIn = useMemo(() => {
-    return (
-      progress.checkIns.find((item) => item.date === todayKey) ?? null
-    );
-  }, [progress.checkIns, todayKey]);
+	const effectiveBestStreak = Math.max(progress.bestStreak, currentStreakDays);
 
-  const currentStreakDays = useMemo(() => {
-    if (!progress.activeGoal) return 0;
-    return calculateJourneyProgress(
-      progress.activeGoal.startDate,
-      progress.activeGoal.targetDays,
-      now,
-    ).completedDays;
-  }, [progress.activeGoal, now]);
+	const startGoal = useCallback(
+		(
+			targetDays: GoalDuration,
+			profileName?: string,
+			startTomorrow: boolean = false,
+		): boolean => {
+			if (!Number.isFinite(targetDays) || targetDays <= 0) {
+				return false;
+			}
 
-  const effectiveBestStreak = Math.max(progress.bestStreak, currentStreakDays);
+			const current = new Date();
+			const startDate = new Date(
+				current.getFullYear(),
+				current.getMonth(),
+				current.getDate() + (startTomorrow ? 1 : 0),
+				0,
+				0,
+				0,
+				0,
+			);
+			const endDate = new Date(startDate.getTime() + targetDays * MS_PER_DAY);
 
-  const startGoal = useCallback(
-    (
-      targetDays: GoalDuration,
-      profileName?: string,
-      startTomorrow: boolean = false,
-    ): boolean => {
-      if (!Number.isFinite(targetDays) || targetDays <= 0) {
-        return false;
-      }
+			const newGoal: SugarFreeGoal = {
+				id: crypto.randomUUID(),
+				targetDays,
+				startDate: startDate.toISOString(),
+				endDate: endDate.toISOString(),
+				status: "active",
+			};
 
-      const current = new Date();
-      const startDate = new Date(
-        current.getFullYear(),
-        current.getMonth(),
-        current.getDate() + (startTomorrow ? 1 : 0),
-        0,
-        0,
-        0,
-        0,
-      );
-      const endDate = new Date(startDate.getTime() + targetDays * MS_PER_DAY);
+			const result = startNewGoal(newGoal, profileName);
+			setProgress(result.data);
+			setStorageError(result.success ? null : (result.error ?? null));
+			setNow(Date.now());
+			return result.success;
+		},
+		[],
+	);
 
-      const newGoal: SugarFreeGoal = {
-        id: crypto.randomUUID(),
-        targetDays,
-        startDate: startDate.toISOString(),
-        endDate: endDate.toISOString(),
-        status: "active",
-      };
+	const submitCheckIn = useCallback(
+		(input: CheckInInput): boolean => {
+			const goalId = progress.activeGoal?.id ?? "no-active-goal";
 
-      const result = startNewGoal(newGoal, profileName);
-      setProgress(result.data);
-      setStorageError(result.success ? null : (result.error ?? null));
-      setNow(Date.now());
-      return result.success;
-    },
-    [],
-  );
+			const checkIn: DailyCheckIn = {
+				id: crypto.randomUUID(),
+				date: toLocalDateKey(),
+				goalId,
+				stayedSugarFree: input.stayedSugarFree,
+				mood: input.mood,
+				craving: input.craving,
+				note: input.note?.trim() || undefined,
+				xpEarned: CHECK_IN_XP_REWARD,
+				createdAt: new Date().toISOString(),
+			};
 
-  const submitCheckIn = useCallback(
-    (input: CheckInInput): boolean => {
-      const goalId = progress.activeGoal?.id ?? "no-active-goal";
+			const checkInResult = saveCheckIn(checkIn);
+			if (!checkInResult.success) {
+				setStorageError(checkInResult.error ?? "Could not save check-in.");
+				return false;
+			}
 
-      const checkIn: DailyCheckIn = {
-        id: crypto.randomUUID(),
-        date: toLocalDateKey(),
-        goalId,
-        stayedSugarFree: input.stayedSugarFree,
-        mood: input.mood,
-        craving: input.craving,
-        note: input.note?.trim() || undefined,
-        xpEarned: CHECK_IN_XP_REWARD,
-        createdAt: new Date().toISOString(),
-      };
+			if (!input.stayedSugarFree && progress.activeGoal) {
+				const endResult = endActiveGoal();
+				setProgress(endResult.data);
+				setStorageError(endResult.success ? null : (endResult.error ?? null));
+				return endResult.success;
+			}
 
-      const checkInResult = saveCheckIn(checkIn);
-      if (!checkInResult.success) {
-        setStorageError(checkInResult.error ?? "Could not save check-in.");
-        return false;
-      }
+			setProgress(checkInResult.data);
+			setStorageError(null);
+			return true;
+		},
+		[progress.activeGoal],
+	);
 
-      if (!input.stayedSugarFree && progress.activeGoal) {
-        const endResult = endActiveGoal();
-        setProgress(endResult.data);
-        setStorageError(endResult.success ? null : (endResult.error ?? null));
-        return endResult.success;
-      }
+	const updateGoalDuration = useCallback((newTargetDays: number): boolean => {
+		const result = updateActiveGoalDuration(newTargetDays);
+		setProgress(result.data);
+		setStorageError(result.success ? null : (result.error ?? null));
+		setNow(Date.now());
+		return result.success;
+	}, []);
 
-      setProgress(checkInResult.data);
-      setStorageError(null);
-      return true;
-    },
-    [progress.activeGoal],
-  );
+	const breakActiveGoal = useCallback((): boolean => {
+		const result = endActiveGoal();
+		setProgress(result.data);
+		setStorageError(result.success ? null : (result.error ?? null));
+		return result.success;
+	}, []);
 
-  const updateGoalDuration = useCallback((newTargetDays: number): boolean => {
-    const result = updateActiveGoalDuration(newTargetDays);
-    setProgress(result.data);
-    setStorageError(result.success ? null : (result.error ?? null));
-    setNow(Date.now());
-    return result.success;
-  }, []);
+	const updateProfileName = useCallback((name: string): boolean => {
+		const result = updateSavedProfileName(name);
+		setProgress(result.data);
+		setStorageError(result.success ? null : (result.error ?? null));
+		return result.success;
+	}, []);
 
-  const breakActiveGoal = useCallback((): boolean => {
-    const result = endActiveGoal();
-    setProgress(result.data);
-    setStorageError(result.success ? null : (result.error ?? null));
-    return result.success;
-  }, []);
+	const resetProgress = useCallback((): boolean => {
+		const result = resetAllProgress();
+		setProgress(result.data);
+		setStorageError(result.success ? null : (result.error ?? null));
+		return result.success;
+	}, []);
 
-  const updateProfileName = useCallback((name: string): boolean => {
-    const result = updateSavedProfileName(name);
-    setProgress(result.data);
-    setStorageError(result.success ? null : (result.error ?? null));
-    return result.success;
-  }, []);
+	const clearStorageError = useCallback(() => {
+		setStorageError(null);
+	}, []);
 
-  const resetProgress = useCallback((): boolean => {
-    const result = resetAllProgress();
-    setProgress(result.data);
-    setStorageError(result.success ? null : (result.error ?? null));
-    return result.success;
-  }, []);
+	const value = useMemo<ProgressContextValue>(
+		() => ({
+			progress,
+			storageError,
+			todaysCheckIn,
+			hasCheckedInToday: todaysCheckIn !== null,
+			currentStreakDays,
+			effectiveBestStreak,
+			showToast,
+			startGoal,
+			submitCheckIn,
+			updateGoalDuration,
+			breakActiveGoal,
+			updateProfileName,
+			resetProgress,
+			clearStorageError,
+		}),
+		[
+			progress,
+			storageError,
+			todaysCheckIn,
+			currentStreakDays,
+			effectiveBestStreak,
+			showToast,
+			startGoal,
+			submitCheckIn,
+			updateGoalDuration,
+			breakActiveGoal,
+			updateProfileName,
+			resetProgress,
+			clearStorageError,
+		],
+	);
 
-  const clearStorageError = useCallback(() => {
-    setStorageError(null);
-  }, []);
-
-  const value = useMemo<ProgressContextValue>(
-    () => ({
-      progress,
-      storageError,
-      todaysCheckIn,
-      hasCheckedInToday: todaysCheckIn !== null,
-      currentStreakDays,
-      effectiveBestStreak,
-      showToast,
-      startGoal,
-      submitCheckIn,
-      updateGoalDuration,
-      breakActiveGoal,
-      updateProfileName,
-      resetProgress,
-      clearStorageError,
-    }),
-    [
-      progress,
-      storageError,
-      todaysCheckIn,
-      currentStreakDays,
-      effectiveBestStreak,
-      showToast,
-      startGoal,
-      submitCheckIn,
-      updateGoalDuration,
-      breakActiveGoal,
-      updateProfileName,
-      resetProgress,
-      clearStorageError,
-    ],
-  );
-
-  return (
-    <ProgressContext.Provider value={value}>
-      {children}
-      <Toast
-        key={toast?.id ?? 0}
-        open={toast !== null}
-        message={toast?.message ?? ""}
-        icon={toast?.icon}
-        onClose={closeToast}
-      />
-    </ProgressContext.Provider>
-  );
+	return (
+		<ProgressContext.Provider value={value}>
+			{children}
+			<Toast
+				key={toast?.id ?? 0}
+				open={toast !== null}
+				message={toast?.message ?? ""}
+				icon={toast?.icon}
+				onClose={closeToast}
+			/>
+		</ProgressContext.Provider>
+	);
 }

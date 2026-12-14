@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import PageLayout, { LayoutSection } from "../components/PageLayout";
@@ -41,19 +41,31 @@ function CheckIn() {
 		submitCheckIn,
 	} = useProgress();
 
-	const [step, setStep] = useState<1 | 2 | 3>(1);
-	const [mood, setMood] = useState<MoodLevel | null>(null);
-	const [trackChoice, setTrackChoice] = useState<TrackStatusChoice | null>(
-		null,
-	);
-	const [craving, setCraving] = useState<CravingLevel | null>(null);
+	const canAutoEditOnLoad = editParam && todaysCheckIn !== null;
 
-	const [isEditingToday, setIsEditingToday] = useState(false);
+	const [step, setStep] = useState<1 | 2 | 3>(1);
+	const [mood, setMood] = useState<MoodLevel | null>(
+		canAutoEditOnLoad ? todaysCheckIn.mood : null,
+	);
+	const [trackChoice, setTrackChoice] = useState<TrackStatusChoice | null>(
+		canAutoEditOnLoad
+			? todaysCheckIn.stayedSugarFree
+				? "on-track"
+				: "a-little"
+			: null,
+	);
+	const [craving, setCraving] = useState<CravingLevel | null>(
+		canAutoEditOnLoad ? todaysCheckIn.craving : null,
+	);
+
+	const [isEditingToday, setIsEditingToday] = useState(canAutoEditOnLoad);
 	const [completed, setCompleted] = useState(false);
 	const [showBreakConfirmation, setShowBreakConfirmation] = useState(false);
 	const [brokenStreakDays, setBrokenStreakDays] = useState(0);
+	const [prevEditParam, setPrevEditParam] = useState(editParam);
 
-	useEffect(() => {
+	if (editParam !== prevEditParam) {
+		setPrevEditParam(editParam);
 		if (editParam && todaysCheckIn && !completed && !isEditingToday) {
 			setMood(todaysCheckIn.mood);
 			setTrackChoice(todaysCheckIn.stayedSugarFree ? "on-track" : "a-little");
@@ -61,7 +73,7 @@ function CheckIn() {
 			setStep(1);
 			setIsEditingToday(true);
 		}
-	}, [editParam, todaysCheckIn, completed, isEditingToday]);
+	}
 
 	const selectedTrackOption =
 		TRACK_OPTIONS.find((opt) => opt.value === trackChoice) ?? null;

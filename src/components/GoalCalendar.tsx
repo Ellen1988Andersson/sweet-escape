@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Icon } from "@iconify/react";
 import {
 	addDays,
@@ -22,10 +22,10 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
 	completedDays,
 	checkInDateKeys,
 }) => {
-	const today = useMemo(() => {
+	const [today] = useState<Date>(() => {
 		const now = new Date();
 		return new Date(now.getFullYear(), now.getMonth(), now.getDate());
-	}, []);
+	});
 	const todayKey = toLocalDateKey(today);
 
 	const safeTargetDays = Math.max(1, targetDays);
@@ -62,11 +62,13 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
 
 	const [viewYear, setViewYear] = useState(goalStart.getFullYear());
 	const [viewMonth, setViewMonth] = useState(goalStart.getMonth());
+	const [prevGoalStartKey, setPrevGoalStartKey] = useState(goalStartKey);
 
-	useEffect(() => {
+	if (goalStartKey !== prevGoalStartKey) {
+		setPrevGoalStartKey(goalStartKey);
 		setViewYear(goalStart.getFullYear());
 		setViewMonth(goalStart.getMonth());
-	}, [goalStart]);
+	}
 
 	const monthLabel = new Date(viewYear, viewMonth, 1).toLocaleDateString(
 		"en-US",
