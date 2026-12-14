@@ -5,6 +5,7 @@ import PageLayout, { LayoutSection } from "../components/PageLayout";
 import Button from "../components/Button";
 import SpeechBubble from "../components/SpeechBubble";
 import AppIcon from "../components/AppIcon";
+import StepProgressBar from "../components/StepProgressBar";
 import ChoiceCard from "../components/check-in/ChoiceCard";
 import CheckInComplete from "../components/check-in/CheckInComplete";
 import BreakStreakConfirmation from "../components/check-in/BreakStreakConfirmation";
@@ -241,18 +242,7 @@ function CheckIn() {
 					</Button>
 				)}
 
-				<div className="flex flex-1 gap-2">
-					{[1, 2, 3].map((item) => (
-						<div
-							key={item}
-							className={`h-2.5 flex-1 rounded-full transition-colors ${
-								item <= step
-									? "bg-(--color-primary)"
-									: "bg-(--color-primary-light)"
-							}`}
-						/>
-					))}
-				</div>
+				<StepProgressBar currentStep={step} className="flex-1" />
 			</div>
 
 			{step === 1 && (

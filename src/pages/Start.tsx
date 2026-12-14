@@ -5,21 +5,19 @@ import PageLayout from "../components/PageLayout";
 import Card from "../components/Card";
 import Button from "../components/Button";
 import AppIcon from "../components/AppIcon";
+import StepProgressBar from "../components/StepProgressBar";
 
 import StartIntro from "../components/start/StartIntro";
 import GoalSetupStep from "../components/start/GoalSetupStep";
 import StartDateStep from "../components/start/StartDateStep";
 
 import { useProgress } from "../hooks/useProgress";
-import useTheme from "../hooks/useTheme";
 
 function Start() {
 	const navigate = useNavigate();
 	const { progress, startGoal, showToast } = useProgress();
-	const { theme } = useTheme();
 
 	const activeGoal = progress.activeGoal;
-	const isViolet = theme === "violet";
 
 	const [step, setStep] = useState<1 | 2 | 3>(1);
 	const [goalDays, setGoalDays] = useState<number | null>(null);
@@ -170,25 +168,7 @@ function Start() {
 				</span>
 			</div>
 
-			<div
-				role="group"
-				aria-label={`Step ${step} of 3`}
-				className="flex gap-2"
-			>
-				{[1, 2, 3].map((item) => (
-					<div
-						key={item}
-						aria-hidden="true"
-						className={`h-2.5 flex-1 rounded-full transition-colors ${
-							item <= step
-								? isViolet
-									? "bg-[#FF4696]"
-									: "bg-[#032E23]"
-								: "bg-(--color-border)"
-						}`}
-					/>
-				))}
-			</div>
+			<StepProgressBar currentStep={step} />
 
 			{step === 1 && (
 				<StartIntro onContinue={() => changeStep(2)} />
