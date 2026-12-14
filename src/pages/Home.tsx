@@ -4,6 +4,7 @@ import SpeechBubble from "../components/SpeechBubble";
 import StatTile from "../components/StatTile";
 import AppIcon from "../components/AppIcon";
 import { useProgress } from "../hooks/useProgress";
+import { formatDays } from "../utils/formatPlural";
 
 const Home: React.FC = () => {
 	const {
@@ -19,8 +20,7 @@ const Home: React.FC = () => {
 		? `Welcome back, ${trimmedName}!`
 		: "Track your sugar-free journey, one day at a time.";
 
-	const streakLabel =
-		currentStreakDays === 1 ? "1 day" : `${currentStreakDays} days`;
+	const streakLabel = formatDays(currentStreakDays);
 
 	const coachContent = !hasActiveGoal
 		? {

@@ -1,5 +1,6 @@
 import { LayoutSection } from "../PageLayout";
 import AppIcon from "../AppIcon";
+import { formatDays } from "../../utils/formatPlural";
 
 interface BestStreakProps {
 	bestStreakLabel: string;
@@ -33,7 +34,7 @@ function BestStreak({
 							: isMatchingRecord
 								? "You're matching your all-time best right now!"
 								: hasActiveGoal
-									? `${daysToBeatRecord} ${daysToBeatRecord === 1 ? "day" : "days"} away from beating your record.`
+									? `${formatDays(daysToBeatRecord)} away from beating your record.`
 									: "Your longest sugar-free run so far. Can you beat it?"}
 					</p>
 				</div>

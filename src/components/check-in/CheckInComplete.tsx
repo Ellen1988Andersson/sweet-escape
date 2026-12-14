@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import PageLayout, { LayoutSection } from "../PageLayout";
 import Button from "../Button";
 import SpeechBubble from "../SpeechBubble";
+import { formatDays } from "../../utils/formatPlural";
 
 interface CheckInCompleteProps {
 	wasBroken: boolean;
@@ -46,11 +47,10 @@ function CheckInComplete({
 								{wasBroken ? "Previous streak" : "Current streak"}
 							</p>
 							<p className="mt-1.5 text-3xl font-black leading-none">
-								{displayedStreak} {displayedStreak === 1 ? "day" : "days"}
+								{formatDays(displayedStreak)}
 							</p>
 							<p className="mt-1.5 text-xs font-semibold text-(--color-badge-text)/80">
-								Best streak: {effectiveBestStreak}{" "}
-								{effectiveBestStreak === 1 ? "day" : "days"}
+								Best streak: {formatDays(effectiveBestStreak)}
 							</p>
 						</div>
 

@@ -2,6 +2,7 @@ import Modal from "../Modal";
 import Button from "../Button";
 import AppIcon from "../AppIcon";
 import { GOAL_OPTIONS } from "../../constants/goalOptions";
+import { formatDays } from "../../utils/formatPlural";
 
 interface ChangeGoalModalProps {
 	confirmingEndGoal: boolean;
@@ -45,8 +46,7 @@ function ChangeGoalModal({
 							Update your goal
 						</h3>
 						<p className="mt-1 text-xs font-medium text-white/80">
-							You&apos;ve completed {completedDays}{" "}
-							{completedDays === 1 ? "day" : "days"} so far. Extend or
+							You&apos;ve completed {formatDays(completedDays)} so far. Extend or
 							shorten your challenge below.
 						</p>
 					</div>

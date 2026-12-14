@@ -19,6 +19,7 @@ import {
 	calculateJourneyProgress,
 	getCurrentWeekCalendar,
 } from "../utils/progress";
+import { formatDays } from "../utils/formatPlural";
 
 function getMostFrequentValue<T extends string>(items: T[]): T | null {
 	if (items.length === 0) return null;
@@ -107,9 +108,7 @@ function Progress() {
 		? `Starts at midnight (${journey.startsInHours}h ${journey.startsInMinutes}m left)!`
 		: journey.isGoalCompleted
 			? "You reached your Sweet Escape goal!"
-			: remainingDays === 1
-				? "Just 1 day to go. Keep going!"
-				: `${remainingDays} days to go. Keep going!`;
+			: `${formatDays(remainingDays)} to go. Keep going!`;
 
 	return (
 		<PageLayout title={pageTitle}>

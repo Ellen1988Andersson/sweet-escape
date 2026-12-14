@@ -1,6 +1,7 @@
 import { LayoutSection } from "../PageLayout";
 import AppIcon from "../AppIcon";
 import { MILESTONES, type Milestone } from "../../constants/streakOptions";
+import { formatDays } from "../../utils/formatPlural";
 
 interface StreakMilestonesProps {
 	effectiveBestStreak: number;
@@ -23,7 +24,7 @@ function StreakMilestones({
 				<h2 className="text-lg font-black text-white">Streak milestones</h2>
 				<p className="text-xs font-bold text-(--color-badge)">
 					{nextMilestone
-						? `${daysToNextMilestone} ${daysToNextMilestone === 1 ? "day" : "days"} to ${nextMilestone.days}d`
+						? `${formatDays(daysToNextMilestone)} to ${nextMilestone.days}d`
 						: "All unlocked!"}
 				</p>
 			</div>

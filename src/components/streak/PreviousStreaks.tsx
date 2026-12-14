@@ -3,6 +3,7 @@ import AppIcon from "../AppIcon";
 import type { SugarFreeGoal } from "../../types/tracker";
 import { calculateJourneyProgress } from "../../utils/progress";
 import { formatDisplayDate } from "../../utils/date";
+import { formatDays } from "../../utils/formatPlural";
 
 interface PreviousStreaksProps {
 	pastGoals: SugarFreeGoal[];
@@ -46,7 +47,7 @@ function PreviousStreaks({ pastGoals }: PreviousStreaksProps) {
 								<div className="min-w-0">
 									<div className="flex flex-wrap items-center gap-2">
 										<p className="text-base font-black">
-											{days} {days === 1 ? "day" : "days"}
+											{formatDays(days)}
 										</p>
 										<span className="rounded-full border border-(--color-primary-dark) bg-(--color-primary) px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
 											{isCompleted ? "Completed" : "Ended"}

@@ -6,6 +6,7 @@ import PreviousStreaks from "../components/streak/PreviousStreaks";
 
 import { MILESTONES } from "../constants/streakOptions";
 import { useProgress } from "../hooks/useProgress";
+import { formatDays } from "../utils/formatPlural";
 
 function Streak() {
 	const {
@@ -18,11 +19,9 @@ function Streak() {
 	const activeGoal = progress.activeGoal;
 	const hasActiveGoal = activeGoal !== null;
 
-	const streakLabel =
-		currentStreakDays === 1 ? "1 day" : `${currentStreakDays} days`;
+	const streakLabel = formatDays(currentStreakDays);
 
-	const bestStreakLabel =
-		effectiveBestStreak === 1 ? "1 day" : `${effectiveBestStreak} days`;
+	const bestStreakLabel = formatDays(effectiveBestStreak);
 
 	const isMatchingRecord =
 		hasActiveGoal &&
