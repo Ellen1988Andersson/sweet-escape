@@ -221,22 +221,36 @@ export function endActiveGoal(): StorageResult<UserProgress> {
   return saveProgress(updated);
 }
 
-// Saves or updates a daily check-in and recalculates total XP
+// Saves or updates a daily check-in (max one XP reward per calendar day)
 export function saveCheckIn(checkIn: DailyCheckIn): StorageResult<UserProgress> {
   const { data: current } = loadProgress();
   const existingIndex = current.checkIns.findIndex(
-    (item) => item.date === checkIn.date && item.goalId === checkIn.goalId,
+    (item) => item.date === checkIn.date,
   );
 
+  const alreadyEarnedToday = current.checkIns.some(
+    (item) => item.date === checkIn.date && item.xpEarned > 0,
+  );
+
+  const effectiveXpEarned = alreadyEarnedToday
+    ? current.checkIns[existingIndex]?.xpEarned ?? 0
+    : checkIn.xpEarned;
+
+  const normalizedCheckIn: DailyCheckIn = {
+    ...checkIn,
+    xpEarned: effectiveXpEarned,
+  };
+
   let updatedCheckIns: DailyCheckIn[];
-  let xpDelta = checkIn.xpEarned;
+  let xpDelta = 0;
 
   if (existingIndex >= 0) {
-    xpDelta = checkIn.xpEarned - current.checkIns[existingIndex].xpEarned;
+    xpDelta = effectiveXpEarned - current.checkIns[existingIndex].xpEarned;
     updatedCheckIns = [...current.checkIns];
-    updatedCheckIns[existingIndex] = checkIn;
+    updatedCheckIns[existingIndex] = normalizedCheckIn;
   } else {
-    updatedCheckIns = [checkIn, ...current.checkIns];
+    xpDelta = effectiveXpEarned;
+    updatedCheckIns = [normalizedCheckIn, ...current.checkIns];
   }
 
   const updated: UserProgress = {

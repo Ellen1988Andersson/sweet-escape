@@ -7,6 +7,8 @@ import { formatDays } from "../../utils/formatPlural";
 
 interface CheckInCompleteProps {
 	wasBroken: boolean;
+	wasUpdated?: boolean;
+	xpEarned: number;
 	displayedStreak: number;
 	effectiveBestStreak: number;
 	totalXp: number;
@@ -14,10 +16,14 @@ interface CheckInCompleteProps {
 
 function CheckInComplete({
 	wasBroken,
+	wasUpdated = false,
+	xpEarned,
 	displayedStreak,
 	effectiveBestStreak,
 	totalXp,
 }: CheckInCompleteProps) {
+	const isAlreadyClaimed = xpEarned === 0;
+
 	return (
 		<motion.div
 			initial={{ opacity: 0, y: 12 }}
@@ -26,9 +32,15 @@ function CheckInComplete({
 		>
 			<PageLayout
 				title={
-					<>
-						Check-In <span className="text-(--color-heading)">Complete!</span>
-					</>
+					wasUpdated ? (
+						<>
+							Check-In <span className="text-(--color-heading)">Updated!</span>
+						</>
+					) : (
+						<>
+							Check-In <span className="text-(--color-heading)">Complete!</span>
+						</>
+					)
 				}
 				subtitle={
 					wasBroken
@@ -56,13 +68,19 @@ function CheckInComplete({
 
 						<div className="rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]">
 							<p className="text-[11px] font-black uppercase tracking-wider text-(--color-badge-text)/75">
-								Today's reward
+								{isAlreadyClaimed
+									? "Total XP"
+									: wasBroken
+										? "Check-in logged"
+										: "Today's reward"}
 							</p>
 							<p className="mt-1.5 text-3xl font-black leading-none text-(--color-badge-text)">
-								+10 XP
+								{isAlreadyClaimed ? `${totalXp} XP` : `+${xpEarned} XP`}
 							</p>
 							<p className="mt-1.5 text-xs font-semibold text-(--color-badge-text)/80">
-								Total: {totalXp} XP
+								{isAlreadyClaimed
+									? "Today's +10 XP already added"
+									: `Total: ${totalXp} XP`}
 							</p>
 						</div>
 					</div>
@@ -75,13 +93,17 @@ function CheckInComplete({
 						>
 							<p className="font-extrabold">
 								{wasBroken
-									? "Your streak has ended."
-									: "Woohoo! Nice work showing up for yourself today."}
+									? "One tough day doesn't erase your progress."
+									: wasUpdated
+										? "Today's check-in has been updated!"
+										: "Woohoo! Nice work showing up for yourself today."}
 							</p>
 							<p className="mt-1">
 								{wasBroken
-									? "You had a difficult day, but your progress hasn't disappeared."
-									: "You're doing great. Keep it up! One day at a time."}
+									? "Every reset is a fresh start, not a failure. Start a new period whenever you're ready!"
+									: wasUpdated
+										? "Your log is up to date. Keep going one day at a time!"
+										: "You're doing great. Keep it up! One day at a time."}
 							</p>
 						</SpeechBubble>
 

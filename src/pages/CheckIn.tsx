@@ -63,6 +63,9 @@ function CheckIn() {
 	const [completed, setCompleted] = useState(false);
 	const [showBreakConfirmation, setShowBreakConfirmation] = useState(false);
 	const [brokenStreakDays, setBrokenStreakDays] = useState(0);
+	const [didBreakGoal, setDidBreakGoal] = useState(false);
+	const [earnedXpThisSubmit, setEarnedXpThisSubmit] = useState(0);
+	const [wasUpdatedSubmit, setWasUpdatedSubmit] = useState(false);
 	const [prevEditParam, setPrevEditParam] = useState(editParam);
 
 	if (editParam !== prevEditParam) {
@@ -103,7 +106,11 @@ function CheckIn() {
 		if (!mood || !selectedTrackOption || !craving) return;
 
 		const wasEditing = isEditingToday;
+		const alreadyCheckedInBefore = hasCheckedInToday;
 		const priorStreak = currentStreakDays;
+		const brokeActiveGoal =
+			!selectedTrackOption.stayedSugarFree && progress.activeGoal !== null;
+
 		const ok = submitCheckIn({
 			stayedSugarFree: selectedTrackOption.stayedSugarFree,
 			mood,
@@ -115,6 +122,9 @@ function CheckIn() {
 		if (!selectedTrackOption.stayedSugarFree) {
 			setBrokenStreakDays(priorStreak);
 		}
+		setDidBreakGoal(brokeActiveGoal || !selectedTrackOption.stayedSugarFree);
+		setEarnedXpThisSubmit(alreadyCheckedInBefore ? 0 : 10);
+		setWasUpdatedSubmit(wasEditing || alreadyCheckedInBefore);
 		setShowBreakConfirmation(false);
 		setIsEditingToday(false);
 		setCompleted(true);
@@ -146,6 +156,8 @@ function CheckIn() {
 	}
 
 	if (!completed && !isEditingToday && hasCheckedInToday && todaysCheckIn) {
+		const hadDifficultDay = !todaysCheckIn.stayedSugarFree;
+
 		return (
 			<PageLayout
 				title={
@@ -162,8 +174,12 @@ function CheckIn() {
 				>
 					<div className="flex items-center gap-3">
 						<img
-							src="/images/happy_waving.png"
-							alt="Sugar waving happily"
+							src={hadDifficultDay ? "/images/sad.png" : "/images/happy_waving.png"}
+							alt={
+								hadDifficultDay
+									? "Sugar comforting you"
+									: "Sugar waving happily"
+							}
 							className="h-24 w-24 shrink-0 object-contain"
 						/>
 						<SpeechBubble
@@ -171,11 +187,15 @@ function CheckIn() {
 							tail="left"
 							className="max-w-md flex-1"
 						>
-							<p className="font-extrabold">You&apos;re all checked in today!</p>
+							<p className="font-extrabold">
+								{hadDifficultDay
+									? "Today's check-in is logged."
+									: "You're all checked in today!"}
+							</p>
 							<p className="mt-1">
-								Come back tomorrow for your next check-in and +
-								{todaysCheckIn.xpEarned} XP, or update today&apos;s log if
-								anything changed.
+								{hadDifficultDay
+									? "Every reset is a fresh start, not a failure. Start a new period whenever you're ready, or update today's log if anything changed."
+									: `Come back tomorrow for your next check-in and +${todaysCheckIn.xpEarned} XP, or update today's log if anything changed.`}
 							</p>
 						</SpeechBubble>
 					</div>
@@ -188,9 +208,15 @@ function CheckIn() {
 						>
 							UPDATE CHECK-IN
 						</Button>
-						<Button to="/" variant="primary">
-							BACK TO HOME
-						</Button>
+						{hadDifficultDay ? (
+							<Button to="/start" variant="primary">
+								START NEW GOAL
+							</Button>
+						) : (
+							<Button to="/" variant="primary">
+								BACK TO HOME
+							</Button>
+						)}
 					</div>
 				</LayoutSection>
 			</PageLayout>
@@ -198,13 +224,14 @@ function CheckIn() {
 	}
 
 	if (completed && selectedTrackOption) {
-		const wasBroken =
-			!selectedTrackOption.stayedSugarFree && brokenStreakDays > 0;
+		const wasBroken = didBreakGoal;
 		const displayedStreak = wasBroken ? brokenStreakDays : currentStreakDays;
 
 		return (
 			<CheckInComplete
 				wasBroken={wasBroken}
+				wasUpdated={wasUpdatedSubmit}
+				xpEarned={earnedXpThisSubmit}
 				displayedStreak={displayedStreak}
 				effectiveBestStreak={effectiveBestStreak}
 				totalXp={progress.totalXp}
