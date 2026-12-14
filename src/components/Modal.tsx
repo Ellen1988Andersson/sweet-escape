@@ -35,7 +35,7 @@ function Modal({ onClose, labelledBy, className = "", children }: ModalProps) {
 		>
 			<Card
 				variant="emeraldInk"
-				className={`w-full max-w-sm text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.2),0_16px_32px_rgba(3,46,35,0.45)] ${className}`.trim()}
+				className={`w-full max-w-sm text-(--color-badge) shadow-[inset_0_2px_0_var(--color-badge),0_16px_32px_var(--color-shadow)] ${className}`.trim()}
 			>
 				{children}
 			</Card>

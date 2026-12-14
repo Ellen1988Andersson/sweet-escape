@@ -28,8 +28,8 @@ function StepProgressBar({
 						aria-hidden="true"
 						className={`h-2.5 flex-1 rounded-full transition-colors ${
 							isCompletedOrCurrent
-								? "bg-[#34C712] shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"
-								: "bg-white/35"
+								? "bg-(--color-icon) shadow-(--color-shadow)"
+								: "bg-(--color-primary-light)"
 						}`}
 					/>
 				);

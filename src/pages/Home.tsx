@@ -56,10 +56,10 @@ const Home: React.FC = () => {
 			>
 				<div className="flex items-center justify-between gap-4">
 					<div>
-						<p className="text-sm font-medium text-white/80">
+						<p className="text-sm font-medium text-(--color-badge)/80">
 							{hasActiveGoal ? "Active streak" : "No active streak"}
 						</p>
-						<p className="mt-1 text-3xl font-black text-white">
+						<p className="mt-1 text-3xl font-black text-(--color-badge)">
 							{streakLabel}
 						</p>
 						{hasActiveGoal && progress.activeGoal && (
@@ -81,10 +81,10 @@ const Home: React.FC = () => {
 			>
 				{!hasActiveGoal ? (
 					<>
-						<h2 className="text-lg font-bold text-white">
+						<h2 className="text-lg font-bold text-(--color-badge)">
 							Ready to begin?
 						</h2>
-						<p className="mt-1.5 text-sm leading-6 text-white/80">
+						<p className="mt-1.5 text-sm leading-6 text-(--color-badge)/80">
 							Set your sugar-free goal period to start tracking your progress
 							and earning XP.
 						</p>
@@ -97,10 +97,10 @@ const Home: React.FC = () => {
 					</>
 				) : !hasCheckedInToday ? (
 					<>
-						<h2 className="text-lg font-bold text-white">
+						<h2 className="text-lg font-bold text-(--color-badge)">
 							How did today go?
 						</h2>
-						<p className="mt-1.5 text-sm leading-6 text-white/80">
+						<p className="mt-1.5 text-sm leading-6 text-(--color-badge)/80">
 							Log your mood and cravings for today to earn +10 XP and keep
 							your momentum going.
 						</p>
@@ -113,10 +113,10 @@ const Home: React.FC = () => {
 					</>
 				) : (
 					<>
-						<h2 className="text-lg font-bold text-white">
+						<h2 className="text-lg font-bold text-(--color-badge)">
 							Today&apos;s check-in is complete!
 						</h2>
-						<p className="mt-1.5 text-sm leading-6 text-white/80">
+						<p className="mt-1.5 text-sm leading-6 text-(--color-badge)/80">
 							Great work showing up today. Need to adjust something? You can
 							update today&apos;s check-in anytime before midnight.
 						</p>
@@ -136,8 +136,8 @@ const Home: React.FC = () => {
 				badgeVariant="champagne"
 				variant="emeraldInk"
 			>
-				<h2 className="text-lg font-bold text-white">Keep going!</h2>
-				<p className="mt-1 text-sm text-white/80">
+				<h2 className="text-lg font-bold text-(--color-badge)">Keep going!</h2>
+				<p className="mt-1 text-sm text-(--color-badge)/80">
 					Every small step makes a difference.
 				</p>
 
@@ -145,11 +145,8 @@ const Home: React.FC = () => {
 					<StatTile
 						icon={
 							hasCheckedInToday
-								? "solar:check-circle-bold"
+								? "fa6-solid:check"
 								: "solar:clock-circle-bold"
-						}
-						overlayIcon={
-							hasCheckedInToday ? "material-symbols:check-rounded" : undefined
 						}
 						value={hasCheckedInToday ? "Done" : "Pending"}
 						label="Check-in"

@@ -24,12 +24,12 @@ function ResetProgressModal({
 
 			<h3
 				id="reset-all-modal-title"
-				className="mt-3 text-xl font-black text-white"
+				className="mt-3 text-xl font-black text-(--color-badge)"
 			>
 				Reset all progress?
 			</h3>
 
-			<p className="mt-2 text-sm text-white/80">
+			<p className="mt-2 text-sm text-(--color-badge)/80">
 				This permanently removes your active goal, streak records,
 				check-ins, XP, and saved name from this browser.
 			</p>

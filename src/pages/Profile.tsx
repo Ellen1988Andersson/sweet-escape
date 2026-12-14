@@ -165,14 +165,14 @@ function Profile() {
 					<ProfileNoActiveGoal />
 				)}
 
-				<div className="mt-6 flex items-center justify-between gap-3 border-t-2 border-white/15 pt-4">
-					<p className="text-xs text-white/75">
+				<div className="mt-6 flex items-center justify-between gap-3 border-t-2 border-(--color-badge)/20 pt-4">
+					<p className="text-xs text-(--color-badge)/75">
 						Want to clear all saved data on this device?
 					</p>
 					<button
 						type="button"
 						onClick={() => setShowResetModal(true)}
-						className="cursor-pointer text-xs font-extrabold text-(--color-badge) underline underline-offset-4 hover:text-white"
+						className="cursor-pointer text-xs font-extrabold text-(--color-badge) underline underline-offset-4 hover:text-(--color-badge)/80"
 					>
 						Reset all progress
 					</button>

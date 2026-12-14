@@ -31,7 +31,7 @@ function StartDateStep({
 				className="space-y-5"
 			>
 				<Card variant="emeraldInk" className="space-y-3 p-4">
-					<span className="block text-sm font-bold text-white">
+					<span className="block text-sm font-bold text-(--color-badge)">
 						Have you had any sugar or snacks today?
 					</span>
 
@@ -40,10 +40,10 @@ function StartDateStep({
 							type="button"
 							onClick={() => onHadSugarTodayChange(false)}
 							aria-pressed={!hadSugarToday}
-							className={`flex cursor-pointer items-center justify-between gap-2 rounded-2xl border-2 border-b-4 px-4 py-3.5 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) ${
+							className={`flex cursor-pointer items-center justify-between gap-2 rounded-2xl border-2 border-b-4 border-(--color-primary-dark) px-4 py-3.5 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) ${
 								!hadSugarToday
-									? "border-(--color-primary-dark) bg-[#34C712] text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.5)]"
-									: "border-(--color-primary-dark) bg-(--color-badge) text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.15)]"
+									? "bg-(--color-accent-hover) text-(--color-badge-text) shadow-(--color-shadow)"
+									: "bg-(--color-badge) text-(--color-badge-text) shadow-(--color-shadow)"
 							}`}
 						>
 							<span className="text-sm font-bold">No, start today</span>
@@ -52,7 +52,7 @@ function StartDateStep({
 								<AppIcon
 									icon="solar:check-circle-bold"
 									size={20}
-									className="shrink-0 text-white! drop-shadow-none!"
+									className="shrink-0 text-(--color-badge-text)! drop-shadow-none!"
 								/>
 							)}
 						</button>
@@ -61,10 +61,10 @@ function StartDateStep({
 							type="button"
 							onClick={() => onHadSugarTodayChange(true)}
 							aria-pressed={hadSugarToday}
-							className={`flex cursor-pointer items-center justify-between gap-2 rounded-2xl border-2 border-b-4 px-4 py-3.5 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) ${
+							className={`flex cursor-pointer items-center justify-between gap-2 rounded-2xl border-2 border-b-4 border-(--color-primary-dark) px-4 py-3.5 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) ${
 								hadSugarToday
-									? "border-(--color-primary-dark) bg-[#34C712] text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.5)]"
-									: "border-(--color-primary-dark) bg-(--color-badge) text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.15)]"
+									? "bg-(--color-accent-hover) text-(--color-badge-text) shadow-(--color-shadow)"
+									: "bg-(--color-badge) text-(--color-badge-text) shadow-(--color-shadow)"
 							}`}
 						>
 							<span className="text-sm font-bold">
@@ -75,7 +75,7 @@ function StartDateStep({
 								<AppIcon
 									icon="solar:check-circle-bold"
 									size={20}
-									className="shrink-0 text-white! drop-shadow-none!"
+									className="shrink-0 text-(--color-badge-text)! drop-shadow-none!"
 								/>
 							)}
 						</button>
@@ -114,7 +114,7 @@ function StartDateStep({
 			{errorMessage && (
 				<p
 					role="alert"
-					className="rounded-xl border-2 border-[#6E0925] bg-[#E8255A] px-4 py-3 text-sm font-bold text-white"
+					className="rounded-xl border-2 border-(--color-primary-dark) bg-(--color-primary) px-4 py-3 text-sm font-bold text-(--color-badge)"
 				>
 					{errorMessage}
 				</p>

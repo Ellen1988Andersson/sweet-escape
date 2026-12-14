@@ -278,12 +278,9 @@ function CheckIn() {
 					badgeVariant="champagne"
 					variant="emeraldInk"
 				>
-					<h2 className="text-lg font-black text-white">
+					<h2 className="text-lg font-black text-(--color-badge)">
 						How are you feeling today?
 					</h2>
-					<p className="mt-1 text-sm text-white/80">
-						There are no right or wrong answers.
-					</p>
 
 					<div className="mt-4 grid grid-cols-2 gap-3">
 						{MOOD_OPTIONS.map((opt) => (
@@ -317,12 +314,9 @@ function CheckIn() {
 					badgeVariant="champagne"
 					variant="emeraldInk"
 				>
-					<h2 className="text-lg font-black text-white">
+					<h2 className="text-lg font-black text-(--color-badge)">
 						Did you stay on track today?
 					</h2>
-					<p className="mt-1 text-sm text-white/80">
-						Be honest. One difficult day doesn&apos;t erase your progress.
-					</p>
 
 					<div className="mt-4 grid grid-cols-3 gap-2.5">
 						{TRACK_OPTIONS.map((opt) => (
@@ -356,12 +350,9 @@ function CheckIn() {
 					badgeVariant="champagne"
 					variant="emeraldInk"
 				>
-					<h2 className="text-lg font-black text-white">
+					<h2 className="text-lg font-black text-(--color-badge)">
 						Any cravings today?
 					</h2>
-					<p className="mt-1 text-sm text-white/80">
-						Understanding your cravings helps you understand your habits.
-					</p>
 
 					<div className="mt-4 grid grid-cols-3 gap-2.5">
 						{CRAVING_OPTIONS.map((opt) => (

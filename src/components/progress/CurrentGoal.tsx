@@ -35,7 +35,7 @@ function CurrentGoal({
 			badgeVariant="champagne"
 			variant="emeraldInk"
 		>
-			<h2 className="text-lg font-black text-white">
+			<h2 className="text-lg font-black text-(--color-badge)">
 				{completedDays} / {goalDays} days
 			</h2>
 
@@ -53,7 +53,7 @@ function CurrentGoal({
 				/>
 			</div>
 
-			<div className="space-y-5 border-t-2 border-white/15 pt-5">
+			<div className="space-y-5 border-t-2 border-(--color-badge)/15 pt-5">
 				<ProgressBar
 					label="Goal progress"
 					sublabel={`${completedDays} / ${goalDays} days`}

@@ -54,7 +54,7 @@ function CheckInComplete({
 					variant="emeraldInk"
 				>
 					<div className="grid grid-cols-2 gap-3">
-						<div className="rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]">
+						<div className="rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-(--color-shadow)">
 							<p className="text-[11px] font-black uppercase tracking-wider text-(--color-badge-text)/75">
 								{wasBroken ? "Previous streak" : "Current streak"}
 							</p>
@@ -66,7 +66,7 @@ function CheckInComplete({
 							</p>
 						</div>
 
-						<div className="rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]">
+						<div className="rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-(--color-shadow)">
 							<p className="text-[11px] font-black uppercase tracking-wider text-(--color-badge-text)/75">
 								{isAlreadyClaimed
 									? "Total XP"

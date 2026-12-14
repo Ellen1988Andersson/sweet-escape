@@ -31,7 +31,7 @@ function ProfileOverview({
 			badgeVariant="champagne"
 			variant="emeraldInk"
 		>
-			<div className="flex items-center justify-between gap-4 rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]">
+			<div className="flex items-center justify-between gap-4 rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-(--color-shadow)">
 				<div>
 					<p className="text-xs font-black uppercase tracking-wider text-(--color-badge-text)/75">
 						Level {level} · {levelTitle}
@@ -47,7 +47,7 @@ function ProfileOverview({
 			<form onSubmit={onSaveName} className="mt-5 space-y-2.5">
 				<label
 					htmlFor="profile-display-name"
-					className="block text-sm font-bold text-white"
+					className="block text-sm font-bold text-(--color-badge)"
 				>
 					Name
 				</label>
@@ -62,7 +62,7 @@ function ProfileOverview({
 						maxLength={40}
 						aria-invalid={Boolean(nameError)}
 						aria-describedby={nameError ? "profile-name-err" : undefined}
-						className="flex-1 rounded-xl border-2 border-(--color-primary-dark) bg-(--color-badge) px-3.5 py-2.5 text-sm font-semibold text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(6,78,59,0.08)] placeholder:font-normal placeholder:text-(--color-badge-text)/60 focus:border-(--color-primary) focus:outline-none"
+						className="flex-1 rounded-xl border-2 border-(--color-primary-dark) bg-(--color-badge) px-3.5 py-2.5 text-sm font-semibold text-(--color-badge-text) shadow-[inset_0_2px_4px_var(--color-shadow)] placeholder:font-normal placeholder:text-(--color-badge-text)/60 focus:border-(--color-primary) focus:outline-none"
 					/>
 
 					<Button

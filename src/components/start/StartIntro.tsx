@@ -26,10 +26,10 @@ function StartIntro({ onContinue }: StartIntroProps) {
 					<AppIcon icon="solar:fire-bold" size={26} />
 
 					<div>
-						<h2 className="text-sm font-bold text-white">
+						<h2 className="text-sm font-bold text-(--color-badge)">
 							Track your streak
 						</h2>
-						<p className="mt-0.5 text-sm leading-5 text-white/80">
+						<p className="mt-0.5 text-sm leading-5 text-(--color-badge)/80">
 							Every completed day past midnight counts toward your streak.
 						</p>
 					</div>
@@ -42,10 +42,10 @@ function StartIntro({ onContinue }: StartIntroProps) {
 					<AppIcon icon="solar:check-circle-bold" size={26} />
 
 					<div>
-						<h2 className="text-sm font-bold text-white">
+						<h2 className="text-sm font-bold text-(--color-badge)">
 							Check in daily
 						</h2>
-						<p className="mt-0.5 text-sm leading-5 text-white/80">
+						<p className="mt-0.5 text-sm leading-5 text-(--color-badge)/80">
 							Reflect on your mood, progress, and cravings.
 						</p>
 					</div>
@@ -58,10 +58,10 @@ function StartIntro({ onContinue }: StartIntroProps) {
 					<AppIcon icon="solar:stars-bold" size={26} />
 
 					<div>
-						<h2 className="text-sm font-bold text-white">
+						<h2 className="text-sm font-bold text-(--color-badge)">
 							Earn XP as you go
 						</h2>
-						<p className="mt-0.5 text-sm leading-5 text-white/80">
+						<p className="mt-0.5 text-sm leading-5 text-(--color-badge)/80">
 							Get rewarded for completing your daily check-ins.
 						</p>
 					</div>

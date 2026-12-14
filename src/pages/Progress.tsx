@@ -133,7 +133,9 @@ function Progress() {
 				badgeVariant="champagne"
 				variant="emeraldInk"
 			>
-				<h2 className="text-lg font-black text-white">Completed days</h2>
+				<h2 className="text-lg font-black text-(--color-badge)">
+					Completed days
+				</h2>
 
 				<GoalCalendar
 					startDate={activeGoal.startDate}

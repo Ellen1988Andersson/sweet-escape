@@ -41,11 +41,11 @@ function ChangeGoalModal({
 						/>
 						<h3
 							id="change-goal-modal-title"
-							className="mt-2 text-xl font-black text-white"
+							className="mt-2 text-xl font-black text-(--color-badge)"
 						>
 							Update your goal
 						</h3>
-						<p className="mt-1 text-xs font-medium text-white/80">
+						<p className="mt-1 text-xs font-medium text-(--color-badge)/80">
 							You&apos;ve completed {formatDays(completedDays)} so far. Extend or
 							shorten your challenge below.
 						</p>
@@ -67,8 +67,8 @@ function ChangeGoalModal({
 									aria-pressed={isSelected}
 									className={`flex h-14 w-full min-w-0 cursor-pointer items-center justify-between gap-1 rounded-2xl border-2 border-b-4 border-(--color-primary-dark) px-3 py-2 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-badge) ${
 										isSelected
-											? "bg-(--color-badge) text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]"
-											: "bg-white text-(--color-primary) shadow-[inset_0_2px_0_rgba(255,255,255,0.9)] hover:bg-(--color-primary) hover:text-white"
+											? "bg-(--color-badge) text-(--color-badge-text) shadow-(--color-shadow)"
+											: "bg-(--color-primary-light) text-(--color-badge) shadow-(--color-shadow) hover:bg-(--color-primary)"
 									}`}
 								>
 									<span className="text-lg font-black leading-none">
@@ -77,7 +77,7 @@ function ChangeGoalModal({
 
 									{isSelected && (
 										<AppIcon
-											icon="solar:check-circle-bold"
+											icon="fa6-solid:check"
 											size={18}
 											className="shrink-0 text-(--color-badge-text)! drop-shadow-none!"
 										/>
@@ -107,11 +107,11 @@ function ChangeGoalModal({
 						</Button>
 					</div>
 
-					<div className="mt-5 border-t-2 border-white/15 pt-3.5 text-center">
+					<div className="mt-5 border-t-2 border-(--color-badge)/15 pt-3.5 text-center">
 						<button
 							type="button"
 							onClick={onStartConfirmEndGoal}
-							className="cursor-pointer text-xs font-extrabold text-(--color-badge) underline underline-offset-4 hover:text-white"
+							className="cursor-pointer text-xs font-extrabold text-(--color-badge) underline underline-offset-4 hover:opacity-80"
 						>
 							Or end current goal
 						</button>
@@ -126,11 +126,11 @@ function ChangeGoalModal({
 					/>
 					<h3
 						id="change-goal-modal-title"
-						className="mt-3 text-xl font-black text-white"
+						className="mt-3 text-xl font-black text-(--color-badge)"
 					>
 						End your current goal?
 					</h3>
-					<p className="mt-2 text-sm text-white/80">
+					<p className="mt-2 text-sm text-(--color-badge)/80">
 						Your current streak will end and move to your Streak
 						history, but your XP and check-ins stay saved.
 					</p>

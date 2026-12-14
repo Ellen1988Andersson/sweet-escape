@@ -34,9 +34,9 @@ const Button: React.FC<ButtonProps> = ({
 		danger:
 			"bg-linear-to-b from-[#FF6B7A] via-[#E8255A] to-[#B81441] text-white uppercase font-black tracking-wider border-2 border-b-[5px] border-[#6E0925] shadow-[inset_0_3px_0_rgba(255,255,255,0.55),inset_0_-2px_0_rgba(110,9,37,0.35),0_4px_10px_rgba(110,9,37,0.25)] [text-shadow:0_2px_0_#6E0925,-1px_-1px_0_#6E0925,1px_-1px_0_#6E0925,-1px_1px_0_#6E0925,1px_1px_0_#6E0925] hover:brightness-105 disabled:opacity-50 disabled:pointer-events-none",
 		outline:
-			"bg-(--color-surface) text-(--color-primary) font-extrabold border-2 border-b-4 border-(--color-primary) shadow-[0_3px_8px_var(--color-shadow)] hover:bg-(--color-surface-elevated) disabled:opacity-50 disabled:pointer-events-none",
+			"bg-(--color-badge) text-(--color-badge-text) font-extrabold border-2 border-b-4 border-(--color-primary-dark) shadow-(--color-shadow) hover:brightness-95 disabled:opacity-50 disabled:pointer-events-none",
 		ghost:
-			"bg-transparent text-(--color-primary) font-semibold border border-transparent hover:bg-(--color-surface-elevated) underline underline-offset-4",
+			"bg-transparent text-(--color-badge) font-semibold border border-transparent hover:bg-(--color-primary)/15 underline underline-offset-4",
 	};
 
 	const sizeStyles: Record<ButtonSize, string> = {

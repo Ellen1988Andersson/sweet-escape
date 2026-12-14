@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
-import { Icon } from "@iconify/react";
 import { motion } from "motion/react";
+import AppIcon from "../components/AppIcon";
 
 const navItems = [
 	{ to: "/", label: "Home", icon: "solar:home-2-linear", activeIcon: "solar:home-2-bold" },
@@ -11,10 +11,10 @@ const navItems = [
 
 const getLinkClass = ({ isActive }: { isActive: boolean }) =>
 	`group relative flex flex-1 flex-col items-center justify-center gap-1 rounded-full py-2 text-[11px] font-extrabold tracking-wide transition-colors duration-200 ` +
-	`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFB35C] sm:flex-row sm:gap-2 sm:py-2.5 sm:text-xs md:text-sm ` +
+	`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-icon) sm:flex-row sm:gap-2 sm:py-2.5 sm:text-xs md:text-sm ` +
 	(isActive
-		? "text-white [text-shadow:0_1.5px_0_rgba(0,0,0,0.35)]"
-		: "text-white/75 hover:bg-white/10 hover:text-white");
+		? "text-(--color-badge-text)"
+		: "text-(--color-badge)/80 hover:bg-(--color-badge)/15 hover:text-(--color-badge)");
 
 function Navbar() {
 	return (
@@ -31,15 +31,15 @@ function Navbar() {
 									<motion.span
 										layoutId="activeNavPill"
 										transition={{ type: "spring", stiffness: 380, damping: 30 }}
-										className="absolute inset-0 rounded-full border-2 border-b-[3px] border-(--color-primary-dark) bg-(--color-primary-light) shadow-[inset_0_2px_0_rgba(255,255,255,0.3)]"
+										className="absolute inset-0 rounded-full border-2 border-b-[3px] border-(--color-primary-dark) bg-(--color-badge) shadow-(--color-shadow)"
 									/>
 								)}
-								<Icon
+								<AppIcon
 									icon={isActive ? activeIcon : icon}
-									width={20}
-									height={20}
-									aria-hidden="true"
-									className="relative z-10 text-[#FFB35C]"
+									size={20}
+									className={`relative z-10 drop-shadow-none! ${
+										isActive ? "text-(--color-badge-text)!" : "text-(--color-icon)!"
+									}`}
 								/>
 								<span className="relative z-10">{label}</span>
 							</>

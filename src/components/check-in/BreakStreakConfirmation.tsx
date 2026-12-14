@@ -14,7 +14,7 @@ function BreakStreakConfirmation({
 		<Modal
 			onClose={onCancel}
 			labelledBy="break-streak-modal-title"
-			className="text-center shadow-[inset_0_2px_0_rgba(255,255,255,0.2),0_16px_32px_var(--color-shadow)]"
+			className="text-center shadow-[inset_0_2px_0_var(--color-badge),0_16px_32px_var(--color-shadow)]"
 		>
 			<img
 				src="/images/sad.png"
@@ -23,11 +23,11 @@ function BreakStreakConfirmation({
 			/>
 			<h3
 				id="break-streak-modal-title"
-				className="mt-3 text-xl font-black text-white"
+				className="mt-3 text-xl font-black text-(--color-badge)"
 			>
 				End your current streak?
 			</h3>
-			<p className="mt-2 text-sm text-white/80">
+			<p className="mt-2 text-sm text-(--color-badge)/80">
 				Your current streak will end, but your progress will be saved.
 				You can start a new goal whenever you&apos;re ready.
 			</p>

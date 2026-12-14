@@ -89,18 +89,22 @@ function Start() {
 
 	if (activeGoal) {
 		return (
-			<PageLayout title="Goal already active">
+			<PageLayout
+				title={
+					<span className="text-(--color-heading)">Goal already active</span>
+				}
+			>
 				<Card
 					variant="emeraldInk"
 					badge="In progress"
 					badgeVariant="champagne"
 					className="space-y-4"
 				>
-					<h2 className="text-xl font-bold text-white">
+					<h2 className="text-xl font-bold text-(--color-badge)">
 						{activeGoal.targetDays}-day sugar-free goal
 					</h2>
 
-					<p className="text-sm leading-relaxed text-white/80">
+					<p className="text-sm leading-relaxed text-(--color-badge)/80">
 						You can only have one active goal at a time. Complete your
 						current goal or adjust it on your Profile page. You can end it
 						under Change Goal to start a new one.

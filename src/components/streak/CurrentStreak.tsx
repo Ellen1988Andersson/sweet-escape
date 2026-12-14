@@ -1,4 +1,3 @@
-
 import { LayoutSection } from "../PageLayout";
 import SpeechBubble from "../SpeechBubble";
 import Button from "../Button";
@@ -34,11 +33,11 @@ function CurrentStreak({
 		>
 			<div className="flex items-start justify-between gap-4">
 				<div>
-					<h2 className="text-3xl font-black tracking-tight text-white">
+					<h2 className="text-3xl font-black tracking-tight text-(--color-badge)">
 						{streakLabel}
 					</h2>
 					{hasActiveGoal && activeGoal && (
-						<p className="mt-1 text-sm font-semibold text-white/80">
+						<p className="mt-1 text-sm font-semibold text-(--color-badge)/80">
 							Goal target: {activeGoal.targetDays} sugar-free days
 						</p>
 					)}
@@ -46,7 +45,7 @@ function CurrentStreak({
 				<AppIcon icon="solar:fire-bold" size={38} strongShadow />
 			</div>
 
-			<div className="mt-5 flex items-center gap-3 border-t-2 border-white/15 pt-4">
+			<div className="mt-5 flex items-center gap-3 border-t-2 border-(--color-badge)/15 pt-4">
 				<img
 					src={sugarMessage.image}
 					alt={sugarMessage.alt}

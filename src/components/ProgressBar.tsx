@@ -13,7 +13,6 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
 	sublabel,
 	percentage,
 	showPercentage = true,
-	variant = "light",
 	size = "md",
 	className = "",
 }) => {
@@ -21,16 +20,14 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
 	const clampedPercentage = Math.min(100, Math.max(0, Math.round(percentage)));
 
 	const trackStyles =
-		variant === "dark"
-			? "bg-(--color-primary-light) border-2 border-(--color-primary-dark) shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
-			: "bg-(--color-primary-light) border-2 border-(--color-primary-dark) shadow-[inset_0_2px_4px_rgba(0,0,0,0.16)]";
+		"bg-(--color-primary-light) border-2 border-(--color-primary-dark) shadow-[inset_0_2px_4px_var(--color-shadow)]";
 
 	const fillStyles =
-		"bg-linear-to-b from-[#6EF21D] via-[#34C712] to-[#1FA306] shadow-[inset_0_2px_0_rgba(255,255,255,0.65)]";
+		"bg-linear-to-b from-(--color-accent) via-(--color-accent-hover) to-(--color-accent-dark) shadow-(--color-shadow)";
 
-	const labelStyles = "text-white";
-	
-	const sublabelStyles = "text-white/80";
+	const labelStyles = "text-(--color-badge)";
+
+	const sublabelStyles = "text-(--color-badge)/80";
 
 	const heightStyles = size === "sm" ? "h-3.5" : "h-4.5";
 

@@ -1,5 +1,11 @@
-
 .app {
+  // Shared colors
+  --color-accent: #6EF21D;
+  --color-accent-hover: #34C712;
+  --color-accent-dark: #1FA306;
+  --color-icon: #FFB35C;
+  --color-dragonfruit: #FF4696;
+
   min-height: 100vh;
   background-color: var(--app-background);
   color: var(--app-text);
@@ -12,95 +18,63 @@
 .app.emerald {
   color-scheme: light;
 
-  // App background
-  --app-background: #629478;
-  --app-text: #17211D;
+  // App background (Champagne with EmeraldInk text)
+  --app-background: #F8E7C9;
+  --app-text: #064E3B;
 
-  // Primary colors
+  // Primary colors (EmeraldInk)
   --color-primary: #064E3B;
   --color-primary-dark: #032E23;
-  --color-primary-light: #92b196;
+  --color-primary-light: #92B196;
+  --color-on-primary: #F8E7C9;
 
-  // Accent colors
-  --color-accent: #6EF21D;
-  --color-accent-hover: #34C712;
-  --color-accent-dark: #1FA306;
-
-  // Selection colors
-  --color-selection: #B2D9B8;
-  --color-selection-text: #064E3B;
-
-  // Headings
+  // Headings & text
   --color-heading: #064E3B;
+  --color-heading-shadow: rgba(6, 78, 59, 0.2);
+  --color-text-secondary: #064E3B;
 
-  // Surfaces
-  --color-surface: #FFFFFF;
-  --color-surface-elevated: #F7F5EF;
-
-  // Badges
+  // Badges (Champagne with EmeraldInk text)
   --color-badge: #F8E7C9;
   --color-badge-text: #064E3B;
 
-  // Speech bubbles
+  // Speech bubbles (Champagne with EmeraldInk text)
   --color-speech-bubble: #F8E7C9;
   --color-speech-bubble-text: #064E3B;
   --color-speech-bubble-border: #032E23;
   --color-speech-bubble-shadow: rgba(6, 78, 59, 0.2);
 
-  // Text
-  --color-text-primary: #17211D;
-  --color-text-secondary: #262b28;
-  --color-text-inverse: #FFFFFF;
-
-  // Borders and shadows
-  --color-border: #DCE5D9;
+  // Shadows
   --color-shadow: rgba(6, 78, 59, 0.12);
 }
 
 .app.violet {
   color-scheme: dark;
 
-  // App background
+  // App background (NightViolet-deep with Dragonfruit text)
   --app-background: #130922;
-  --app-text: #FFFFFF;
+  --app-text: #FF4696;
 
-  // Primary colors
+  // Primary colors (NightViolet)
   --color-primary: #1E1033;
   --color-primary-dark: #130922;
   --color-primary-light: #49345F;
+  --color-on-primary: #FF4696;
 
-  // Accent colors
-  --color-accent: #FF4696;
-  --color-accent-hover: #F52E83;
-  --color-accent-dark: #D92370;
-
-  // Selection colors
-  --color-selection: #49345F;
-  --color-selection-text: #FFFFFF;
-
-  // Headings
+  // Headings & text
   --color-heading: #FF4696;
+  --color-heading-shadow: rgba(0, 0, 0, 0.45);
+  --color-text-secondary: #FF4696;
 
-  // Surfaces
-  --color-surface: #1E1033;
-  --color-surface-elevated: #29183F;
-
-  // Badges
+  // Badges (Dragonfruit with NightViolet text)
   --color-badge: #FF4696;
   --color-badge-text: #1E1033;
 
-  // Speech bubbles
+  // Speech bubbles (Dragonfruit with NightViolet text)
   --color-speech-bubble: #FF4696;
   --color-speech-bubble-text: #1E1033;
   --color-speech-bubble-border: #130922;
   --color-speech-bubble-shadow: rgba(30, 16, 51, 0.24);
 
-  // Text
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #E7DDF1;
-  --color-text-inverse: #130922;
-
-  // Borders and shadows
-  --color-border: #49345F;
+  // Shadows
   --color-shadow: rgba(0, 0, 0, 0.3);
 }

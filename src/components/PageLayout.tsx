@@ -49,7 +49,7 @@ function PageLayout({ title, subtitle, children }: PageLayoutProps) {
 	return (
 		<div className="mx-auto w-full max-w-md md:max-w-2xl">
 			<header className="mb-7">
-				<h1 className="text-3xl font-black tracking-tight text-(--color-heading) [text-shadow:0_2px_0_rgba(255,255,255,0.85)]">
+				<h1 className="text-3xl font-black tracking-tight text-(--color-heading) [text-shadow:0_2px_0_var(--color-heading-shadow)]">
 					{title}
 				</h1>
 				{subtitle && (

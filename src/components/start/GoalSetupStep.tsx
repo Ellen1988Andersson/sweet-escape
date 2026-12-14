@@ -33,10 +33,10 @@ function GoalSetupStep({
 			<Card variant="emeraldInk" className="space-y-2 p-4">
 				<label
 					htmlFor="profile-name"
-					className="block text-sm font-bold text-white"
+					className="block text-sm font-bold text-(--color-badge)"
 				>
 					Your name{" "}
-					<span className="text-(--color-badge)" aria-hidden="true">
+					<span className="text-(--color-icon)" aria-hidden="true">
 						*
 					</span>
 				</label>
@@ -57,7 +57,7 @@ function GoalSetupStep({
 					maxLength={40}
 					className={`w-full rounded-xl border-2 bg-(--color-badge) px-3.5 py-2.5 text-sm font-semibold text-(--color-badge-text) shadow-[inset_0_2px_0_var(--color-shadow)] placeholder:font-normal placeholder:text-(--color-badge-text)/70 focus:outline-none ${
 						isNameInvalid
-							? "border-[#FF4696] focus:border-[#FF4696]"
+							? "border-(--color-icon) focus:border-(--color-icon)"
 							: "border-(--color-primary-dark) focus:border-(--color-accent)"
 					}`}
 				/>
@@ -90,10 +90,10 @@ function GoalSetupStep({
 							type="button"
 							onClick={() => onGoalDaysChange(days)}
 							aria-pressed={selected}
-							className={`group flex min-h-15 cursor-pointer items-center justify-between gap-2 rounded-2xl border-2 border-b-4 px-4 py-3 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) ${
+							className={`group flex min-h-15 cursor-pointer items-center justify-between gap-2 rounded-2xl border-2 border-b-4 border-(--color-primary-dark) px-4 py-3 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) ${
 								selected
-									? "border-(--color-primary-dark) bg-[#34C712] text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.5)]"
-									: "border-(--color-primary-dark) bg-(--color-badge) text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.15)]"
+									? "bg-(--color-accent-hover) text-(--color-badge-text) shadow-(--color-shadow)"
+									: "bg-(--color-badge) text-(--color-badge-text) shadow-(--color-shadow)"
 							}`}
 						>
 							<span className="flex items-baseline gap-1.5">
@@ -107,7 +107,7 @@ function GoalSetupStep({
 								<AppIcon
 									icon="solar:check-circle-bold"
 									size={20}
-									className="shrink-0 text-white! drop-shadow-none!"
+									className="shrink-0 text-(--color-badge-text)! drop-shadow-none!"
 								/>
 							)}
 						</button>

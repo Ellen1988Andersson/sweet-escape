@@ -28,7 +28,7 @@ function InsightCard({
 	hasData,
 }: InsightCardProps) {
 	return (
-		<div className="flex flex-col items-center rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) px-3 py-4 text-center text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]">
+		<div className="flex flex-col items-center rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) px-3 py-4 text-center text-(--color-badge-text) shadow-(--color-shadow)">
 			<div className="flex h-14 w-14 items-center justify-center">
 				{imageSrc ? (
 					<img
@@ -73,7 +73,7 @@ function WeeklyInsights({
 			badgeVariant="champagne"
 			variant="emeraldInk"
 		>
-			<h2 className="text-lg font-black text-white">
+			<h2 className="text-lg font-black text-(--color-badge)">
 				How you&apos;ve been feeling
 			</h2>
 
