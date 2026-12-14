@@ -13,7 +13,7 @@ interface StatTileProps {
 const StatTile: React.FC<StatTileProps> = ({
 	icon,
 	iconColor = "text-[#FFB35C]",
-	iconShadow = "drop-shadow-[0_1.5px_0_#032E23]",
+	iconShadow = "drop-shadow-[0_1.5px_0_var(--color-primary-dark)]",
 	overlayIcon,
 	value,
 	label,
@@ -21,11 +21,11 @@ const StatTile: React.FC<StatTileProps> = ({
 }) => {
 	const variantStyles: Record<NonNullable<StatTileProps["variant"]>, string> = {
 		white:
-			"bg-linear-to-b from-white to-[#F2F3EE] border-2 border-b-4 border-[#CFD4C9] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.9)]",
+			"bg-linear-to-b from-white to-[#F2F3EE] border-2 border-b-4 border-[#CFD4C9] text-(--color-primary) shadow-[inset_0_2px_0_rgba(255,255,255,0.9)]",
 		cream:
-			"bg-linear-to-b from-[#FCFBF7] to-[#EFECE2] border-2 border-b-4 border-[#032E23] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.95)]",
+			"bg-linear-to-b from-(--color-badge) to-(--color-badge) border-2 border-b-4 border-(--color-primary-dark) text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]",
 		teal:
-			"bg-linear-to-b from-[#E7F3EB] to-[#CDE3D5] border-2 border-b-4 border-[#032E23] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.75)]",
+			"bg-linear-to-b from-(--color-primary) to-(--color-primary) border-2 border-b-4 border-(--color-primary-dark) text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.2)]",
 	};
 
 	return (
@@ -47,9 +47,9 @@ const StatTile: React.FC<StatTileProps> = ({
 				)}
 			</div>
 
-			<p className="mt-2 text-lg font-black text-[#064E3B]">{value}</p>
+			<p className="mt-2 text-lg font-black text-(--color-primary)">{value}</p>
 
-			<p className="mt-0.5 text-xs font-bold text-[#5A6660]">{label}</p>
+			<p className="mt-0.5 text-xs font-bold text-(--color-text-secondary)">{label}</p>
 		</div>
 	);
 };

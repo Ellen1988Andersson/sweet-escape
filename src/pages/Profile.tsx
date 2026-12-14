@@ -130,22 +130,19 @@ function Profile() {
 	}
 
 	return (
-		<PageLayout title={<span className="text-[#064E3B]">My Profile</span>}>
+		<PageLayout title={<span className="text-(--color-heading)">My Profile</span>}>
 			<LayoutSection
 				label="Profile & Total XP"
 				badgeVariant="champagne"
 				variant="emeraldInk"
 			>
-				<div className="flex items-center justify-between gap-4 rounded-2xl border-2 border-b-4 border-[#032E23] bg-[#F8E7C9] p-4 text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.85)]">
+				<div className="flex items-center justify-between gap-4 rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]">
 					<div>
-						<p className="text-xs font-black uppercase tracking-wider text-[#064E3B]/75">
+						<p className="text-xs font-black uppercase tracking-wider text-(--color-badge-text)/75">
 							Level {xpRank.level} · {xpRank.title}
 						</p>
 						<p className="mt-1 text-3xl font-black leading-none">
 							{progress.totalXp} XP
-						</p>
-						<p className="mt-1.5 text-xs font-semibold text-[#064E3B]/80">
-							+10 XP earned for every daily check-in
 						</p>
 					</div>
 
@@ -157,7 +154,7 @@ function Profile() {
 						htmlFor="profile-display-name"
 						className="block text-sm font-bold text-white"
 					>
-						Display name
+						Name
 					</label>
 
 					<div className="flex flex-col gap-2.5 sm:flex-row">
@@ -173,7 +170,7 @@ function Profile() {
 							maxLength={40}
 							aria-invalid={Boolean(nameError)}
 							aria-describedby={nameError ? "profile-name-err" : undefined}
-							className="flex-1 rounded-xl border-2 border-[#032E23] bg-white px-3.5 py-2.5 text-sm font-semibold text-[#064E3B] shadow-[inset_0_2px_0_rgba(6,78,59,0.08)] placeholder:font-normal placeholder:text-[#064E3B]/50 focus:border-[#F8E7C9] focus:outline-none"
+							className="flex-1 rounded-xl border-2 border-(--color-primary-dark) bg-(--color-badge) px-3.5 py-2.5 text-sm font-semibold text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(6,78,59,0.08)] placeholder:font-normal placeholder:text-(--color-badge-text)/60 focus:border-(--color-primary) focus:outline-none"
 						/>
 
 						<Button
@@ -189,7 +186,7 @@ function Profile() {
 						<p
 							id="profile-name-err"
 							role="alert"
-							className="text-xs font-bold text-[#F8E7C9]"
+							className="text-xs font-bold text-(--color-badge)"
 						>
 							{nameError}
 						</p>
@@ -237,13 +234,13 @@ function Profile() {
 			>
 				{activeGoal && activeJourney ? (
 					<div className="space-y-4">
-						<div className="rounded-2xl border-2 border-b-4 border-[#032E23] bg-[#F8E7C9] p-4 text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.85)]">
+						<div className="rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]">
 							<div className="flex items-start justify-between gap-3">
 								<div>
 									<h2 className="mt-1 text-xl font-black">
 										{activeGoal.targetDays}-day sugar-free goal
 									</h2>
-									<p className="mt-1 text-xs font-semibold text-[#064E3B]/80">
+									<p className="mt-1 text-xs font-semibold text-(--color-badge-text)/80">
 										Started {formatDisplayDate(activeGoal.startDate)} ·{" "}
 										{activeJourney.completedDays} / {activeJourney.goalDays}{" "}
 										days completed
@@ -299,7 +296,7 @@ function Profile() {
 					<button
 						type="button"
 						onClick={() => setShowResetModal(true)}
-						className="cursor-pointer text-xs font-extrabold text-[#F8E7C9] underline underline-offset-4 hover:text-white"
+						className="cursor-pointer text-xs font-extrabold text-(--color-badge) underline underline-offset-4 hover:text-white"
 					>
 						Reset all progress
 					</button>
@@ -347,10 +344,10 @@ function Profile() {
 												type="button"
 												onClick={() => setSelectedTargetDays(days)}
 												aria-pressed={isSelected}
-												className={`flex h-14 w-full min-w-0 cursor-pointer items-center justify-between gap-1 rounded-2xl border-2 border-b-4 px-3 py-2 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8E7C9] ${
+												className={`flex h-14 w-full min-w-0 cursor-pointer items-center justify-between gap-1 rounded-2xl border-2 border-b-4 border-(--color-primary-dark) px-3 py-2 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-badge) ${
 													isSelected
-														? "border-[#032E23] bg-[#B2D9B8] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.75)]"
-														: "border-[#032E23] bg-white text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.9)] hover:bg-[#064E3B] hover:text-white"
+														? "bg-(--color-badge) text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]"
+														: "bg-white text-(--color-primary) shadow-[inset_0_2px_0_rgba(255,255,255,0.9)] hover:bg-(--color-primary) hover:text-white"
 												}`}
 											>
 												<span className="text-lg font-black leading-none">
@@ -361,7 +358,7 @@ function Profile() {
 													<AppIcon
 														icon="solar:check-circle-bold"
 														size={18}
-														className="shrink-0 text-[#064E3B]! drop-shadow-none!"
+														className="shrink-0 text-(--color-badge-text)! drop-shadow-none!"
 													/>
 												)}
 											</button>
@@ -393,7 +390,7 @@ function Profile() {
 									<button
 										type="button"
 										onClick={() => setConfirmingEndGoal(true)}
-										className="cursor-pointer text-xs font-extrabold text-[#F8E7C9] underline underline-offset-4 hover:text-white"
+										className="cursor-pointer text-xs font-extrabold text-(--color-badge) underline underline-offset-4 hover:text-white"
 									>
 										Or end current goal
 									</button>

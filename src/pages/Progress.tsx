@@ -64,7 +64,7 @@ function InsightCard({
 	hasData,
 }: InsightCardProps) {
 	return (
-		<div className="flex flex-col items-center rounded-2xl border-2 border-b-4 border-[#032E23] bg-[#F8E7C9] px-3 py-4 text-center text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.85)]">
+		<div className="flex flex-col items-center rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) px-3 py-4 text-center text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]">
 			<div className="flex h-14 w-14 items-center justify-center">
 				{imageSrc ? (
 					<img
@@ -79,11 +79,15 @@ function InsightCard({
 
 			{hasData ? (
 				<>
-					<p className="mt-2 text-lg font-black text-[#064E3B]">{value}</p>
-					<p className="mt-0.5 text-xs font-bold text-[#064E3B]/80">{label}</p>
+					<p className="mt-2 text-lg font-black text-(--color-badge-text)">
+						{value}
+					</p>
+					<p className="mt-0.5 text-xs font-bold text-(--color-badge-text)/80">
+						{label}
+					</p>
 				</>
 			) : (
-				<p className="mt-2 text-xs font-bold text-[#064E3B]/75">
+				<p className="mt-2 text-xs font-bold text-(--color-badge-text)/75">
 					None logged yet
 				</p>
 			)}
@@ -135,7 +139,9 @@ function Progress() {
 	const { progress } = useProgress();
 	const activeGoal = progress.activeGoal;
 
-	const pageTitle = <span className="text-[#064E3B]">My Progress</span>;
+	const pageTitle = (
+		<span className="text-(--color-heading)">My Progress</span>
+	);
 
 	if (!activeGoal) {
 		return (
@@ -310,7 +316,7 @@ function Progress() {
 				variant="emeraldInk"
 			>
 				<div>
-					<p className="text-4xl font-black text-[#F8E7C9]">
+					<p className="text-4xl font-black text-(--color-badge)">
 						{progress.totalXp} XP
 					</p>
 					<p className="mt-2 text-sm text-white/80">

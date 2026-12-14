@@ -25,7 +25,7 @@ function BackArrowIcon() {
 		<AppIcon
 			icon="solar:alt-arrow-left-bold"
 			size={24}
-			className="text-white! drop-shadow-none!"
+			className="text-(--color-badge-text)! drop-shadow-none!"
 		/>
 	);
 }
@@ -42,10 +42,10 @@ function ChoiceCard({
 			type="button"
 			onClick={onClick}
 			aria-pressed={selected}
-			className={`flex cursor-pointer flex-col items-center justify-between gap-2.5 rounded-3xl border-2 border-b-[5px] p-3.5 text-center transition-all active:translate-y-0.5 active:border-b-2 ${
+			className={`flex cursor-pointer flex-col items-center justify-between gap-2.5 rounded-3xl border-2 border-b-[5px] border-(--color-primary-dark) p-3.5 text-center transition-all active:translate-y-0.5 active:border-b-2 ${
 				selected
-					? "border-[#032E23] bg-[#B2D9B8] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.75),0_6px_14px_rgba(6,78,59,0.22)]"
-					: "border-[#032E23] bg-white text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.9),0_4px_10px_rgba(6,78,59,0.12)] hover:bg-[#064E3B] hover:text-white"
+					? "bg-(--color-selection) text-(--color-selection-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.65),0_6px_14px_var(--color-shadow)]"
+					: "bg-white text-(--color-primary) shadow-[inset_0_2px_0_rgba(255,255,255,0.9),0_4px_10px_var(--color-shadow)] hover:bg-(--color-primary) hover:text-white"
 			}`}
 		>
 			<img
@@ -243,7 +243,7 @@ function CheckIn() {
 			<PageLayout
 				title={
 					<>
-						Daily <span className="text-[#064E3B]">Check-In</span>
+						Daily <span className="text-(--color-heading)">Check-In</span>
 					</>
 				}
 				subtitle="One check-in per day keeps your log clean."
@@ -304,7 +304,7 @@ function CheckIn() {
 				<PageLayout
 					title={
 						<>
-							Check-In <span className="text-[#064E3B]">Complete!</span>
+							Check-In <span className="text-(--color-heading)">Complete!</span>
 						</>
 					}
 					subtitle={
@@ -319,27 +319,27 @@ function CheckIn() {
 						variant="emeraldInk"
 					>
 						<div className="grid grid-cols-2 gap-3">
-							<div className="rounded-2xl border-2 border-b-4 border-[#032E23] bg-[#F8E7C9] p-4 text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.85)]">
-								<p className="text-[11px] font-black uppercase tracking-wider text-[#064E3B]/75">
+							<div className="rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]">
+								<p className="text-[11px] font-black uppercase tracking-wider text-(--color-badge-text)/75">
 									{wasBroken ? "Previous streak" : "Current streak"}
 								</p>
 								<p className="mt-1.5 text-3xl font-black leading-none">
 									{displayedStreak} {displayedStreak === 1 ? "day" : "days"}
 								</p>
-								<p className="mt-1.5 text-xs font-semibold text-[#064E3B]/80">
+								<p className="mt-1.5 text-xs font-semibold text-(--color-badge-text)/80">
 									Best streak: {effectiveBestStreak}{" "}
 									{effectiveBestStreak === 1 ? "day" : "days"}
 								</p>
 							</div>
 
-							<div className="rounded-2xl border-2 border-b-4 border-[#032E23] bg-[#F8E7C9] p-4 text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.85)]">
-								<p className="text-[11px] font-black uppercase tracking-wider text-[#064E3B]/75">
+							<div className="rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]">
+								<p className="text-[11px] font-black uppercase tracking-wider text-(--color-badge-text)/75">
 									Today&apos;s reward
 								</p>
-								<p className="mt-1.5 text-3xl font-black leading-none text-[#064E3B]">
+								<p className="mt-1.5 text-3xl font-black leading-none text-(--color-badge-text)">
 									+10 XP
 								</p>
-								<p className="mt-1.5 text-xs font-semibold text-[#064E3B]/80">
+								<p className="mt-1.5 text-xs font-semibold text-(--color-badge-text)/80">
 									Total: {progress.totalXp} XP
 								</p>
 							</div>
@@ -394,7 +394,7 @@ function CheckIn() {
 		<PageLayout
 			title={
 				<>
-					Daily <span className="text-[#064E3B]">Check-In</span>
+					Daily <span className="text-(--color-heading)">Check-In</span>
 				</>
 			}
 		>
@@ -425,7 +425,9 @@ function CheckIn() {
 						<div
 							key={item}
 							className={`h-2.5 flex-1 rounded-full transition-colors ${
-								item <= step ? "bg-[#064E3B]" : "bg-[#B2D9B8]"
+								item <= step
+									? "bg-(--color-primary)"
+									: "bg-(--color-primary-light)"
 							}`}
 						/>
 					))}
@@ -553,7 +555,7 @@ function CheckIn() {
 				<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
 					<Card
 						variant="emeraldInk"
-						className="w-full max-w-sm text-center text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.2),0_16px_32px_rgba(3,46,35,0.45)]"
+						className="w-full max-w-sm text-center text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.2),0_16px_32px_var(--color-shadow)]"
 					>
 						<img
 							src="/images/sad.png"

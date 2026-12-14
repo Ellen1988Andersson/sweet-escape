@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "motion/react";
+import useTheme from "../hooks/useTheme";
 
 interface ToastProps {
 	open: boolean;
@@ -17,11 +18,15 @@ function Toast({
 	duration = 2500,
 	onClose,
 }: ToastProps) {
+	const { theme } = useTheme();
+
 	useEffect(() => {
 		if (!open) return;
 		const timer = window.setTimeout(onClose, duration);
 		return () => window.clearTimeout(timer);
 	}, [open, duration, onClose]);
+
+	const isViolet = theme === "violet";
 
 	return (
 		<div
@@ -32,13 +37,23 @@ function Toast({
 				{open && (
 					<motion.div
 						role="status"
-						initial={{ opacity: 0, y: -16 }}
-						animate={{ opacity: 1, y: 0 }}
-						exit={{ opacity: 0, y: -12 }}
-						transition={{ duration: 0.2 }}
-						className="inline-flex items-center gap-2 rounded-full border-2 border-b-4 border-[#032E23] bg-[#F8E7C9] px-4 py-2 text-sm font-extrabold text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.85),0_6px_16px_rgba(3,46,35,0.25)]"
+						initial={{ opacity: 0, y: -14, scale: 0.96 }}
+						animate={{ opacity: 1, y: 0, scale: 1 }}
+						exit={{ opacity: 0, y: -10, scale: 0.96 }}
+						transition={{ duration: 0.22, ease: "easeOut" }}
+						className={`inline-flex items-center gap-2.5 rounded-2xl border-2 border-b-4 px-5 py-3 text-sm font-extrabold shadow-[inset_0_2px_0_rgba(255,255,255,0.4),0_8px_20px_rgba(0,0,0,0.25)] ${
+							isViolet
+								? "border-[#130922] bg-[#FF4696] text-[#1E1033]"
+								: "border-[#032E23] bg-[#F8E7C9] text-[#064E3B]"
+						}`}
 					>
-						<Icon icon={icon} width={18} height={18} aria-hidden="true" />
+						<Icon
+							icon={icon}
+							width={20}
+							height={20}
+							className="shrink-0"
+							aria-hidden="true"
+						/>
 						<span>{message}</span>
 					</motion.div>
 				)}

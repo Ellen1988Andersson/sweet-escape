@@ -2,7 +2,6 @@ import PageLayout, { LayoutSection } from "../components/PageLayout";
 import SpeechBubble from "../components/SpeechBubble";
 import Button from "../components/Button";
 import AppIcon from "../components/AppIcon";
-import StatTile from "../components/StatTile";
 import { useProgress } from "../hooks/useProgress";
 import type { SugarFreeGoal } from "../types/tracker";
 import { calculateJourneyProgress } from "../utils/progress";
@@ -100,7 +99,7 @@ function Streak() {
 					};
 
 	return (
-		<PageLayout title={<span className="text-[#064E3B]">My Streak</span>}>
+		<PageLayout title={<span className="text-(--color-heading)">My Streak</span>}>
 			<LayoutSection
 				label="Current streak"
 				badgeVariant="champagne"
@@ -111,11 +110,11 @@ function Streak() {
 						<h2 className="text-3xl font-black tracking-tight text-white">
 							{streakLabel}
 						</h2>
-						<p className="mt-1 text-sm font-semibold text-white/80">
-							{hasActiveGoal && activeGoal
-								? `Goal target: ${activeGoal.targetDays} sugar-free days`
-								: "Start a goal to begin counting days"}
-						</p>
+						{hasActiveGoal && activeGoal && (
+							<p className="mt-1 text-sm font-semibold text-white/80">
+								Goal target: {activeGoal.targetDays} sugar-free days
+							</p>
+						)}
 					</div>
 
 					<AppIcon icon="solar:fire-bold" size={38} strongShadow />
@@ -180,7 +179,7 @@ function Streak() {
 			>
 				<div className="flex flex-wrap items-baseline justify-between gap-2">
 					<h2 className="text-lg font-black text-white">Streak milestones</h2>
-					<p className="text-xs font-bold text-[#F8E7C9]">
+					<p className="text-xs font-bold text-(--color-badge)">
 						{nextMilestone
 							? `${daysToNextMilestone} ${daysToNextMilestone === 1 ? "day" : "days"} to ${nextMilestone.days}d`
 							: "All unlocked!"}
@@ -192,21 +191,43 @@ function Streak() {
 						const unlocked = effectiveBestStreak >= milestone.days;
 
 						return (
-							<StatTile
+							<div
 								key={milestone.days}
-								icon={
+								className={
 									unlocked
-										? "solar:medal-ribbons-star-bold"
-										: "solar:lock-keyhole-minimalistic-bold"
+										? "flex flex-col items-center rounded-2xl border-2 border-b-4 border-[#115E02] bg-linear-to-b from-[#6EF21D] via-[#34C712] to-[#1FA306] px-3 py-4 text-center text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.55),0_4px_8px_rgba(17,94,2,0.25)]"
+										: "flex flex-col items-center rounded-2xl border-2 border-b-4 border-[#CFD4C9] bg-linear-to-b from-white to-[#F2F3EE] px-3 py-4 text-center text-(--color-primary) shadow-[inset_0_2px_0_rgba(255,255,255,0.9)]"
 								}
-								iconColor={unlocked ? "text-[#FFB35C]" : "text-[#064E3B]/45"}
-								iconShadow={
-									unlocked ? "drop-shadow-[0_1.5px_0_#032E23]" : ""
-								}
-								value={`${milestone.days}d`}
-								label={milestone.label}
-								variant={unlocked ? "cream" : "white"}
-							/>
+							>
+								<AppIcon
+									icon={
+										unlocked
+											? "solar:medal-ribbons-star-bold"
+											: "solar:lock-keyhole-minimalistic-bold"
+									}
+									size={28}
+									className={
+										unlocked ? "" : "text-(--color-primary) opacity-45"
+									}
+									strongShadow={unlocked}
+								/>
+
+								<p
+									className={`mt-2 text-lg font-black ${
+										unlocked ? "text-white" : "text-(--color-primary)"
+									}`}
+								>
+									{milestone.days}d
+								</p>
+
+								<p
+									className={`mt-0.5 text-xs font-bold ${
+										unlocked ? "text-white/90" : "text-[#5A6660]"
+									}`}
+								>
+									{milestone.label}
+								</p>
+							</div>
 						);
 					})}
 				</div>
@@ -218,9 +239,9 @@ function Streak() {
 				variant="emeraldInk"
 			>
 				{progress.pastGoals.length === 0 ? (
-					<div className="rounded-2xl border-2 border-b-4 border-[#032E23] bg-[#F8E7C9] px-4 py-4 text-center text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.85)]">
+					<div className="rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) px-4 py-4 text-center text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]">
 						<p className="text-sm font-black">No previous goals yet</p>
-						<p className="mt-1 text-xs font-semibold text-[#064E3B]/85">
+						<p className="mt-1 text-xs font-semibold text-(--color-badge-text)/85">
 							Completed or ended goals will appear here with their streak length.
 						</p>
 					</div>
@@ -233,18 +254,18 @@ function Streak() {
 							return (
 								<div
 									key={goal.id}
-									className="flex items-center justify-between gap-3 rounded-2xl border-2 border-b-4 border-[#032E23] bg-[#F8E7C9] px-4 py-3.5 text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.85)]"
+									className="flex items-center justify-between gap-3 rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) px-4 py-3.5 text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]"
 								>
 									<div className="min-w-0">
 										<div className="flex flex-wrap items-center gap-2">
 											<p className="text-base font-black">
 												{days} {days === 1 ? "day" : "days"}
 											</p>
-											<span className="rounded-full border border-[#032E23] bg-[#064E3B] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+											<span className="rounded-full border border-(--color-primary-dark) bg-(--color-primary) px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
 												{isCompleted ? "Completed" : "Ended"}
 											</span>
 										</div>
-										<p className="mt-1 text-xs font-semibold text-[#064E3B]/85">
+										<p className="mt-1 text-xs font-semibold text-(--color-badge-text)/85">
 											Target: {goal.targetDays} days · Started{" "}
 											{formatGoalDate(goal.startDate)}
 										</p>

@@ -26,15 +26,15 @@ const Home: React.FC = () => {
 		? {
 				image: "/images/sugar-coach.webp",
 				alt: "Sugar, your Sweet Escape cat coach",
-				heading: "Ready when you are!",
-				body: "Start a sugar-free goal above and we'll take it one day at a time together.",
+				heading: "Hi, I'm Sugar!",
+				body: "I'll be here to cheer you on, help you through cravings and celebrate every sugar-free day. Let's do this together!",
 			}
 		: !hasCheckedInToday
 			? {
 					image: "/images/determined.png",
 					alt: "Sugar cheering you on",
 					heading: "How are your cravings today?",
-					body: "Don't forget your daily check-in — every day you show up builds your streak!",
+					body: "Don't forget to do your daily check-in!",
 				}
 			: {
 					image: "/images/celebrating.png",
@@ -45,7 +45,7 @@ const Home: React.FC = () => {
 
 	return (
 		<PageLayout
-			title={<span className="text-[#064E3B]">Sweet Escape</span>}
+			title={<span className="text-(--color-heading)">Sweet Escape</span>}
 			subtitle={subtitle}
 		>
 			{/* Section 1: Current streak */}
@@ -63,7 +63,7 @@ const Home: React.FC = () => {
 							{streakLabel}
 						</p>
 						{hasActiveGoal && progress.activeGoal && (
-							<p className="mt-1 text-xs font-medium text-[#F8E7C9]">
+							<p className="mt-1 text-xs font-medium text-(--color-badge)">
 								Goal: {progress.activeGoal.targetDays} sugar-free days
 							</p>
 						)}

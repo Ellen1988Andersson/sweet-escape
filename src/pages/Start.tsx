@@ -8,6 +8,7 @@ import Button from "../components/Button";
 import SpeechBubble from "../components/SpeechBubble";
 import AppIcon from "../components/AppIcon";
 import { useProgress } from "../hooks/useProgress";
+import useTheme from "../hooks/useTheme";
 
 const GOAL_OPTIONS = [7, 30, 60, 90, 180, 365];
 
@@ -15,8 +16,10 @@ function Start() {
 	const navigate = useNavigate();
 	const shouldReduceMotion = useReducedMotion();
 	const { progress, startGoal, showToast } = useProgress();
+	const { theme } = useTheme();
 
 	const activeGoal = progress.activeGoal;
+	const isViolet = theme === "violet";
 
 	const [step, setStep] = useState<1 | 2 | 3>(1);
 	const [goalDays, setGoalDays] = useState<number | null>(null);
@@ -88,8 +91,7 @@ function Start() {
 
 	if (activeGoal) {
 		return (
-			<PageLayout
-				title="Goal already active">
+			<PageLayout title="Goal already active">
 				<Card
 					variant="emeraldInk"
 					badge="In progress"
@@ -101,10 +103,10 @@ function Start() {
 					</h2>
 
 					<p className="text-sm leading-relaxed text-white/80">
-            You can only have one active goal at a time. Complete your current goal or
-            adjust it on your Profile page. You can end it under Change Goal to start a new
-            one.
-          </p>
+						You can only have one active goal at a time. Complete your current goal or
+						adjust it on your Profile page. You can end it under Change Goal to start a new
+						one.
+					</p>
 
 					<div className="flex flex-wrap gap-3 pt-2">
 						<Button to="/" variant="primary">
@@ -123,15 +125,15 @@ function Start() {
 	const pageTitle =
 		step === 1 ? (
 			<>
-				Start your <span className="text-[#064E3B]">Sweet Escape</span>
+				Start your <span className="text-(--color-heading)">Sweet Escape</span>
 			</>
 		) : step === 2 ? (
 			<>
-				What&apos;s your <span className="text-[#064E3B]">GOAL?</span>
+				What's your <span className="text-(--color-heading)">GOAL?</span>
 			</>
 		) : (
 			<>
-				When do we <span className="text-[#064E3B]">START?</span>
+				When do we <span className="text-(--color-heading)">START?</span>
 			</>
 		);
 
@@ -159,11 +161,11 @@ function Start() {
 					<AppIcon
 						icon="solar:alt-arrow-left-bold"
 						size={24}
-						className="text-white! drop-shadow-none!"
+						className="text-(--color-badge-text)! drop-shadow-none!"
 					/>
 				</Button>
 
-				<span className="text-xs font-semibold tracking-wide text-[#064E3B] uppercase">
+				<span className="text-xs font-semibold tracking-wide text-(--color-heading) uppercase">
 					Step {step} of 3
 				</span>
 			</div>
@@ -178,7 +180,11 @@ function Start() {
 						key={item}
 						aria-hidden="true"
 						className={`h-2.5 flex-1 rounded-full transition-colors ${
-							item <= step ? "bg-[#064E3B]" : "bg-[#B2D9B8]"
+							item <= step
+								? isViolet
+									? "bg-[#FF4696]"
+									: "bg-[#032E23]"
+								: "bg-(--color-border)"
 						}`}
 					/>
 				))}
@@ -186,27 +192,6 @@ function Start() {
 
 			{step === 1 && (
 				<div className="space-y-6">
-					<div className="flex items-center gap-3">
-						<img
-							src="/images/sugar-coach.webp"
-							alt="Sugar, your little coach"
-							className="h-24 w-24 shrink-0 object-contain"
-						/>
-						<SpeechBubble
-							variant="champagne"
-							tail="left"
-							className="max-w-md flex-1"
-						>
-							<p className="font-extrabold">Hey, I&apos;m Sugar!</p>
-							<p className="mt-1">
-								Having a craving? Don&apos;t eat it, share it with me!
-							</p>
-							<p className="mt-1 font-extrabold">
-								Let&apos;s beat those cravings!
-							</p>
-						</SpeechBubble>
-					</div>
-
 					<motion.div
 						initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
 						animate={{ opacity: 1, y: 0 }}
@@ -282,7 +267,7 @@ function Start() {
 							className="block text-sm font-bold text-white"
 						>
 							Your name{" "}
-							<span className="text-[#F8E7C9]" aria-hidden="true">
+							<span className="text-(--color-badge)" aria-hidden="true">
 								*
 							</span>
 						</label>
@@ -301,10 +286,10 @@ function Start() {
 							onBlur={() => setNameTouched(true)}
 							placeholder="What's your name?"
 							maxLength={40}
-							className={`w-full rounded-xl border-2 bg-white px-3.5 py-2.5 text-sm font-semibold text-[#064E3B] shadow-[inset_0_2px_0_rgba(6,78,59,0.08)] placeholder:font-normal placeholder:text-[#064E3B]/55 focus:outline-none ${
+							className={`w-full rounded-xl border-2 bg-(--color-badge) px-3.5 py-2.5 text-sm font-semibold text-(--color-badge-text) shadow-[inset_0_2px_0_var(--color-shadow)] placeholder:font-normal placeholder:text-(--color-badge-text)/70 focus:outline-none ${
 								isNameInvalid
 									? "border-[#FF4696] focus:border-[#FF4696]"
-									: "border-[#032E23] focus:border-[#064E3B]"
+									: "border-(--color-primary-dark) focus:border-(--color-accent)"
 							}`}
 						/>
 
@@ -312,7 +297,7 @@ function Start() {
 							<p
 								id="profile-name-error"
 								role="alert"
-								className="text-xs font-semibold text-[#F8E7C9]"
+								className="text-xs font-semibold text-(--color-badge)"
 							>
 								Please enter your name before starting your Sweet Escape!
 							</p>
@@ -336,21 +321,15 @@ function Start() {
 									type="button"
 									onClick={() => setGoalDays(days)}
 									aria-pressed={selected}
-									className={`group flex min-h-15 cursor-pointer items-center justify-between gap-2 rounded-2xl border-2 border-b-4 px-4 py-3 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#064E3B] ${
+									className={`group flex min-h-15 cursor-pointer items-center justify-between gap-2 rounded-2xl border-2 border-b-4 px-4 py-3 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) ${
 										selected
-											? "border-[#032E23] bg-[#B2D9B8] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.75)]"
-											: "border-[#032E23] bg-white text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.9)] hover:bg-[#064E3B] hover:text-white"
+											? "border-(--color-primary-dark) bg-[#34C712] text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.5)]"
+											: "border-(--color-primary-dark) bg-(--color-badge) text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.15)]"
 									}`}
 								>
 									<span className="flex items-baseline gap-1.5">
 										<span className="text-2xl font-bold">{days}</span>
-										<span
-											className={`text-sm font-medium ${
-												selected
-													? "text-[#064E3B]/80"
-													: "text-[#064E3B]/80 group-hover:text-white/85"
-											}`}
-										>
+										<span className="text-sm font-medium opacity-80">
 											days
 										</span>
 									</span>
@@ -359,7 +338,7 @@ function Start() {
 										<AppIcon
 											icon="solar:check-circle-bold"
 											size={20}
-											className="shrink-0 text-[#064E3B]! drop-shadow-none!"
+											className="shrink-0 text-white! drop-shadow-none!"
 										/>
 									)}
 								</button>
@@ -398,10 +377,10 @@ function Start() {
 									type="button"
 									onClick={() => setHadSugarToday(false)}
 									aria-pressed={!hadSugarToday}
-									className={`flex cursor-pointer items-center justify-between gap-2 rounded-2xl border-2 border-b-4 px-4 py-3.5 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#064E3B] ${
+									className={`flex cursor-pointer items-center justify-between gap-2 rounded-2xl border-2 border-b-4 px-4 py-3.5 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) ${
 										!hadSugarToday
-											? "border-[#032E23] bg-[#B2D9B8] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.75)]"
-											: "border-[#032E23] bg-white text-[#064E3B] hover:bg-[#064E3B] hover:text-white"
+											? "border-(--color-primary-dark) bg-[#34C712] text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.5)]"
+											: "border-(--color-primary-dark) bg-(--color-badge) text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.15)]"
 									}`}
 								>
 									<span className="text-sm font-bold">No, start today</span>
@@ -410,7 +389,7 @@ function Start() {
 										<AppIcon
 											icon="solar:check-circle-bold"
 											size={20}
-											className="shrink-0 text-[#064E3B]! drop-shadow-none!"
+											className="shrink-0 text-white! drop-shadow-none!"
 										/>
 									)}
 								</button>
@@ -419,10 +398,10 @@ function Start() {
 									type="button"
 									onClick={() => setHadSugarToday(true)}
 									aria-pressed={hadSugarToday}
-									className={`flex cursor-pointer items-center justify-between gap-2 rounded-2xl border-2 border-b-4 px-4 py-3.5 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#064E3B] ${
+									className={`flex cursor-pointer items-center justify-between gap-2 rounded-2xl border-2 border-b-4 px-4 py-3.5 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) ${
 										hadSugarToday
-											? "border-[#032E23] bg-[#B2D9B8] text-[#064E3B] shadow-[inset_0_2px_0_rgba(255,255,255,0.75)]"
-											: "border-[#032E23] bg-white text-[#064E3B] hover:bg-[#064E3B] hover:text-white"
+											? "border-(--color-primary-dark) bg-[#34C712] text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.5)]"
+											: "border-(--color-primary-dark) bg-(--color-badge) text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.15)]"
 									}`}
 								>
 									<span className="text-sm font-bold">Yes, start tomorrow</span>
@@ -431,7 +410,7 @@ function Start() {
 										<AppIcon
 											icon="solar:check-circle-bold"
 											size={20}
-											className="shrink-0 text-[#064E3B]! drop-shadow-none!"
+											className="shrink-0 text-white! drop-shadow-none!"
 										/>
 									)}
 								</button>
@@ -452,6 +431,7 @@ function Start() {
 								}
 								className="h-24 w-24 shrink-0 object-contain"
 							/>
+
 							<SpeechBubble
 								variant="champagne"
 								tail="left"
@@ -469,7 +449,7 @@ function Start() {
 					{errorMessage && (
 						<p
 							role="alert"
-							className="rounded-xl border-2 border-[#130922] bg-[#FF4696] px-4 py-3 text-sm font-bold text-[#1E1033]"
+							className="rounded-xl border-2 border-[#6E0925] bg-[#E8255A] px-4 py-3 text-sm font-bold text-white"
 						>
 							{errorMessage}
 						</p>

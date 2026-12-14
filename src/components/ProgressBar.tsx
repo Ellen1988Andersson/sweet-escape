@@ -22,14 +22,14 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
 
 	const trackStyles =
 		variant === "dark"
-			? "bg-[#E5E7EB] border-2 border-[#032E23] shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
-			: "bg-[#E5E7EB] border-2 border-[#032E23] shadow-[inset_0_2px_4px_rgba(0,0,0,0.16)]";
+			? "bg-(--color-primary-light) border-2 border-(--color-primary-dark) shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
+			: "bg-(--color-primary-light) border-2 border-(--color-primary-dark) shadow-[inset_0_2px_4px_rgba(0,0,0,0.16)]";
 
 	const fillStyles =
 		"bg-linear-to-b from-[#6EF21D] via-[#34C712] to-[#1FA306] shadow-[inset_0_2px_0_rgba(255,255,255,0.65)]";
 
 	const labelStyles = "text-white";
-
+	
 	const sublabelStyles = "text-white/80";
 
 	const heightStyles = size === "sm" ? "h-3.5" : "h-4.5";
