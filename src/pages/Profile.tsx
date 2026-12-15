@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import PageLayout, { LayoutSection } from "../components/PageLayout";
 import ProfileOverview from "../components/profile/ProfileOverview";
@@ -20,6 +21,8 @@ function getXpLevel(totalXp: number): { level: number; title: string } {
 }
 
 function Profile() {
+	const navigate = useNavigate();
+
 	const {
 		progress,
 		currentStreakDays,
@@ -116,10 +119,10 @@ function Profile() {
 
 	function handleConfirmResetAll() {
 		if (resetProgress()) {
-			showToast("All progress reset");
+			setShowResetModal(false);
+			setNameError(null);
+			navigate("/");
 		}
-		setShowResetModal(false);
-		setNameError(null);
 	}
 
 	return (
