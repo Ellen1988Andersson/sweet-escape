@@ -231,7 +231,7 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
 								<AppIcon
 									icon="fa6-solid:check"
 									size={10}
-									className="mt-0.5"
+									className="mt-0.5 text-(--color-primary)!"
 								/>
 							)}
 							{!day.isCompleted && day.inGoalPeriod && (

@@ -1,5 +1,6 @@
 import Modal from "../Modal";
 import Button from "../Button";
+import SpeechBubble from "../SpeechBubble";
 
 interface BreakStreakConfirmationProps {
 	onCancel: () => void;
@@ -16,21 +17,30 @@ function BreakStreakConfirmation({
 			labelledBy="break-streak-modal-title"
 			className="text-center shadow-[inset_0_2px_0_var(--color-badge),0_16px_32px_var(--color-shadow)]"
 		>
-			<img
-				src="/images/sad.png"
-				alt="Sugar with a caring expression"
-				className="mx-auto h-20 w-20 object-contain"
-			/>
 			<h3
 				id="break-streak-modal-title"
-				className="mt-3 text-xl font-black text-(--color-badge)"
+				className="text-xl font-black text-(--color-badge)"
 			>
 				End your current streak?
 			</h3>
-			<p className="mt-2 text-sm text-(--color-badge)/80">
-				Your current streak will end, but your progress will be saved.
-				You can start a new goal whenever you&apos;re ready.
-			</p>
+
+			<div className="mt-4 flex items-center gap-3">
+				<SpeechBubble
+					variant="champagne"
+					tail="right"
+					className="text-left"
+				>
+					Your current streak will end, but your progress will be saved.
+					You can start a new goal whenever you&apos;re ready.
+				</SpeechBubble>
+
+				<img
+					src="/images/sad.png"
+					alt="Sugar with a caring expression"
+					className="h-20 w-20 shrink-0 object-contain"
+				/>
+			</div>
+
 			<div className="mt-6 flex items-center justify-end gap-2.5">
 				<Button
 					type="button"
@@ -42,7 +52,7 @@ function BreakStreakConfirmation({
 				</Button>
 				<Button
 					type="button"
-					variant="primary"
+					variant="danger"
 					size="sm"
 					onClick={onConfirm}
 				>

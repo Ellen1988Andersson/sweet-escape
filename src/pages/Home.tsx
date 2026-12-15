@@ -2,9 +2,8 @@ import Button from "../components/Button";
 import PageLayout, { LayoutSection } from "../components/PageLayout";
 import SpeechBubble from "../components/SpeechBubble";
 import StatTile from "../components/StatTile";
-import AppIcon from "../components/AppIcon";
+import SugarSOS from "../components/SugarSOS";
 import { useProgress } from "../hooks/useProgress";
-import { formatDays } from "../utils/formatPlural";
 
 const Home: React.FC = () => {
 	const {
@@ -16,11 +15,9 @@ const Home: React.FC = () => {
 	const hasActiveGoal = progress.activeGoal !== null;
 	const trimmedName = (progress.profileName ?? "").trim();
 
-	const subtitle = trimmedName
-		? `Welcome back, ${trimmedName}!`
-		: "Track your sugar-free journey, one day at a time.";
-
-	const streakLabel = formatDays(currentStreakDays);
+	const pageTitle = trimmedName
+		? `${trimmedName}'s Sweet Escape`
+		: "Sweet Escape";
 
 	const coachContent = !hasActiveGoal
 		? {
@@ -44,38 +41,10 @@ const Home: React.FC = () => {
 				};
 
 	return (
-		<PageLayout
-			title={<span className="text-(--color-heading)">Sweet Escape</span>}
-			subtitle={subtitle}
-		>
-			{/* Section 1: Current streak */}
+		<PageLayout title={pageTitle}>
+			{/* Section 1: Daily check-in / Start CTA */}
 			<LayoutSection
-				label="Current streak"
-				badgeVariant="champagne"
-				variant="emeraldInk"
-			>
-				<div className="flex items-center justify-between gap-4">
-					<div>
-						<p className="text-sm font-medium text-(--color-badge)/80">
-							{hasActiveGoal ? "Active streak" : "No active streak"}
-						</p>
-						<p className="mt-1 text-3xl font-black text-(--color-badge)">
-							{streakLabel}
-						</p>
-						{hasActiveGoal && progress.activeGoal && (
-							<p className="mt-1 text-xs font-medium text-(--color-badge)">
-								Goal: {progress.activeGoal.targetDays} sugar-free days
-							</p>
-						)}
-					</div>
-
-					<AppIcon icon="solar:fire-bold" size={38} strongShadow />
-				</div>
-			</LayoutSection>
-
-			{/* Section 2: Daily check-in / Start CTA */}
-			<LayoutSection
-				label="Daily check-in"
+				label={hasActiveGoal ? "Daily check-in" : "Your fresh start"}
 				badgeVariant="champagne"
 				variant="emeraldInk"
 			>
@@ -85,7 +54,7 @@ const Home: React.FC = () => {
 							Ready to begin?
 						</h2>
 						<p className="mt-1.5 text-sm leading-6 text-(--color-badge)/80">
-							Set your sugar-free goal period to start tracking your progress
+							Choose a sugar-free goal to start tracking your progress
 							and earning XP.
 						</p>
 
@@ -130,44 +99,41 @@ const Home: React.FC = () => {
 				)}
 			</LayoutSection>
 
-			{/* Section 3: Today's progress */}
-			<LayoutSection
-				label="Today's progress"
-				badgeVariant="champagne"
-				variant="emeraldInk"
-			>
-				<h2 className="text-lg font-bold text-(--color-badge)">Keep going!</h2>
-				<p className="mt-1 text-sm text-(--color-badge)/80">
-					Every small step makes a difference.
-				</p>
+			{/* Section 2: Today's progress */}
+			{hasActiveGoal && (
+				<LayoutSection
+					label="Today's progress"
+					badgeVariant="champagne"
+					variant="emeraldInk"
+				>
+					<div className="mt-5 grid grid-cols-3 gap-3">
+						<StatTile
+							icon={
+								hasCheckedInToday
+									? "fa6-solid:check"
+									: "solar:clock-circle-bold"
+							}
+							value={hasCheckedInToday ? "Done" : "Pending"}
+							label="Check-in"
+							variant="cream"
+						/>
+						<StatTile
+							icon="solar:fire-bold"
+							value={currentStreakDays}
+							label="Streak days"
+							variant="cream"
+						/>
+						<StatTile
+							icon="solar:stars-bold"
+							value={progress.totalXp}
+							label="Total XP"
+							variant="cream"
+						/>
+					</div>
+				</LayoutSection>
+			)}
 
-				<div className="mt-5 grid grid-cols-3 gap-3">
-					<StatTile
-						icon={
-							hasCheckedInToday
-								? "fa6-solid:check"
-								: "solar:clock-circle-bold"
-						}
-						value={hasCheckedInToday ? "Done" : "Pending"}
-						label="Check-in"
-						variant="cream"
-					/>
-					<StatTile
-						icon="solar:fire-bold"
-						value={currentStreakDays}
-						label="Streak days"
-						variant="cream"
-					/>
-					<StatTile
-						icon="solar:stars-bold"
-						value={progress.totalXp}
-						label="Total XP"
-						variant="cream"
-					/>
-				</div>
-			</LayoutSection>
-
-			{/* Section 4: Sugar Coach */}
+			{/* Section 3: Sugar Coach */}
 			<LayoutSection
 				label="Your little coach"
 				badgeVariant="champagne"
@@ -189,6 +155,12 @@ const Home: React.FC = () => {
 						<p className="mt-1">{coachContent.body}</p>
 					</SpeechBubble>
 				</div>
+
+				{hasActiveGoal && (
+					<div className="mt-4 flex justify-end">
+						<SugarSOS />
+					</div>
+				)}
 			</LayoutSection>
 		</PageLayout>
 	);

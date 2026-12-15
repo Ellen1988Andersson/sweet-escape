@@ -14,7 +14,7 @@ interface ToastProps {
 function Toast({
 	open,
 	message,
-	icon = "solar:check-circle-bold",
+	icon = "fa6-solid:check",
 	duration = 2500,
 	onClose,
 }: ToastProps) {
@@ -44,7 +44,7 @@ function Toast({
 						className={`inline-flex items-center gap-2.5 rounded-2xl border-2 border-b-4 px-5 py-3 text-sm font-extrabold shadow-[inset_0_2px_0_rgba(255,255,255,0.4),0_8px_20px_rgba(0,0,0,0.25)] ${
 							isViolet
 								? "border-[#130922] bg-[#FF4696] text-[#1E1033]"
-								: "border-[#032E23] bg-[#F8E7C9] text-[#064E3B]"
+								: "border-[#032E23] bg-[#064E3B] text-[#F8E7C9]"
 						}`}
 					>
 						<Icon

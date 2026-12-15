@@ -65,9 +65,7 @@ function Progress() {
 	const { progress } = useProgress();
 	const activeGoal = progress.activeGoal;
 
-	const pageTitle = (
-		<span className="text-(--color-heading)">My Progress</span>
-	);
+	const pageTitle = "My Progress";
 
 	if (!activeGoal) {
 		return (

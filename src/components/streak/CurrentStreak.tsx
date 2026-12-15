@@ -20,7 +20,6 @@ interface CurrentStreakProps {
 
 function CurrentStreak({
 	streakLabel,
-	activeGoal,
 	hasActiveGoal,
 	hasCheckedInToday,
 	sugarMessage,
@@ -36,11 +35,6 @@ function CurrentStreak({
 					<h2 className="text-3xl font-black tracking-tight text-(--color-badge)">
 						{streakLabel}
 					</h2>
-					{hasActiveGoal && activeGoal && (
-						<p className="mt-1 text-sm font-semibold text-(--color-badge)/80">
-							Goal target: {activeGoal.targetDays} sugar-free days
-						</p>
-					)}
 				</div>
 				<AppIcon icon="solar:fire-bold" size={38} strongShadow />
 			</div>

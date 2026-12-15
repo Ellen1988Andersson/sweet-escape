@@ -1,6 +1,7 @@
 import Modal from "../Modal";
 import Button from "../Button";
 import AppIcon from "../AppIcon";
+import SpeechBubble from "../SpeechBubble";
 import { GOAL_OPTIONS } from "../../constants/goalOptions";
 import { formatDays } from "../../utils/formatPlural";
 
@@ -33,22 +34,28 @@ function ChangeGoalModal({
 		<Modal onClose={onClose} labelledBy="change-goal-modal-title">
 			{!confirmingEndGoal ? (
 				<>
-					<div className="text-center">
+					<h3
+						id="change-goal-modal-title"
+						className="text-center text-xl font-black text-(--color-badge)"
+					>
+						Update your goal
+					</h3>
+
+					<div className="mt-4 flex items-center gap-3">
+						<SpeechBubble
+							variant="champagne"
+							tail="right"
+							className="text-left"
+						>
+							You&apos;ve completed {formatDays(completedDays)} so far.
+							Extend or shorten your challenge below!
+						</SpeechBubble>
+
 						<img
 							src="/images/determined.png"
 							alt="Sugar helping adjust your goal"
-							className="mx-auto h-20 w-20 object-contain"
+							className="h-20 w-20 shrink-0 object-contain"
 						/>
-						<h3
-							id="change-goal-modal-title"
-							className="mt-2 text-xl font-black text-(--color-badge)"
-						>
-							Update your goal
-						</h3>
-						<p className="mt-1 text-xs font-medium text-(--color-badge)/80">
-							You&apos;ve completed {formatDays(completedDays)} so far. Extend or
-							shorten your challenge below.
-						</p>
 					</div>
 
 					<div
@@ -118,22 +125,30 @@ function ChangeGoalModal({
 					</div>
 				</>
 			) : (
-				<div className="text-center">
-					<img
-						src="/images/sad.png"
-						alt="Sugar with a caring expression"
-						className="mx-auto h-20 w-20 object-contain"
-					/>
+				<>
 					<h3
 						id="change-goal-modal-title"
-						className="mt-3 text-xl font-black text-(--color-badge)"
+						className="text-center text-xl font-black text-(--color-badge)"
 					>
 						End your current goal?
 					</h3>
-					<p className="mt-2 text-sm text-(--color-badge)/80">
-						Your current streak will end and move to your Streak
-						history, but your XP and check-ins stay saved.
-					</p>
+					<div className="mt-4 flex items-center gap-3">
+						<SpeechBubble
+							variant="champagne"
+							tail="right"
+							className="text-left"
+						>
+							Your current streak will end and move to your Streak
+							history, but your XP and check-ins will stay saved.
+						</SpeechBubble>
+
+						<img
+							src="/images/sad.png"
+							alt="Sugar with a caring expression"
+							className="h-20 w-20 shrink-0 object-contain"
+						/>
+					</div>
+
 					<div className="mt-6 flex items-center justify-end gap-2.5">
 						<Button
 							type="button"
@@ -141,18 +156,18 @@ function ChangeGoalModal({
 							size="sm"
 							onClick={onCancelConfirmEndGoal}
 						>
-							BACK
+							CANCEL
 						</Button>
 						<Button
 							type="button"
-							variant="primary"
+							variant="danger"
 							size="sm"
 							onClick={onConfirmEndGoal}
 						>
 							END GOAL
 						</Button>
 					</div>
-				</div>
+				</>
 			)}
 		</Modal>
 	);

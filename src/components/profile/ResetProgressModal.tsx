@@ -1,5 +1,6 @@
 import Modal from "../Modal";
 import Button from "../Button";
+import SpeechBubble from "../SpeechBubble";
 
 interface ResetProgressModalProps {
 	onClose: () => void;
@@ -16,23 +17,30 @@ function ResetProgressModal({
 			labelledBy="reset-all-modal-title"
 			className="text-center"
 		>
-			<img
-				src="/images/grumpy.png"
-				alt="Sugar looking serious"
-				className="mx-auto h-20 w-20 object-contain"
-			/>
-
 			<h3
 				id="reset-all-modal-title"
-				className="mt-3 text-xl font-black text-(--color-badge)"
+				className="text-xl font-black text-(--color-badge)"
 			>
 				Reset all progress?
 			</h3>
 
-			<p className="mt-2 text-sm text-(--color-badge)/80">
-				This permanently removes your active goal, streak records,
-				check-ins, XP, and saved name from this browser.
-			</p>
+			<div className="mt-4 flex items-center gap-3">
+				<SpeechBubble
+					variant="champagne"
+					tail="right"
+					className="text-left"
+				>
+					This permanently removes your active goal, streak
+					records, check-ins, XP, and saved name from this
+					browser.
+				</SpeechBubble>
+
+				<img
+					src="/images/grumpy.png"
+					alt="Sugar looking serious"
+					className="h-20 w-20 shrink-0 object-contain"
+				/>
+			</div>
 
 			<div className="mt-6 flex items-center justify-end gap-2.5">
 				<Button
@@ -46,7 +54,7 @@ function ResetProgressModal({
 
 				<Button
 					type="button"
-					variant="primary"
+					variant="danger"
 					size="sm"
 					onClick={onConfirm}
 				>

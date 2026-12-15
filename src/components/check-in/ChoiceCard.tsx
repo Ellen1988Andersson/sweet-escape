@@ -1,8 +1,8 @@
 import AppIcon from "../AppIcon";
 
 interface ChoiceCardProps {
-	imageSrc: string;
-	imageAlt: string;
+	imageSrc?: string;
+	imageAlt?: string;
 	label: string;
 	selected: boolean;
 	onClick: () => void;
@@ -10,7 +10,7 @@ interface ChoiceCardProps {
 
 function ChoiceCard({
 	imageSrc,
-	imageAlt,
+	imageAlt = "",
 	label,
 	selected,
 	onClick,
@@ -30,15 +30,17 @@ function ChoiceCard({
 				<AppIcon
 					icon="material-symbols:check-rounded"
 					size={22}
-					className="absolute top-2.5 right-2.5 text-(--color-dragonfruit)! drop-shadow-none!"
+					className="absolute top-2.5 right-2.5 text-(--color-badge)! drop-shadow-none!"
 				/>
 			)}
 
-			<img
-				src={imageSrc}
-				alt={imageAlt}
-				className="h-20 w-20 object-contain"
-			/>
+			{imageSrc && (
+				<img
+					src={imageSrc}
+					alt={imageAlt}
+					className="h-20 w-20 object-contain"
+				/>
+			)}
 			<span className="text-sm font-extrabold leading-snug">{label}</span>
 		</button>
 	);

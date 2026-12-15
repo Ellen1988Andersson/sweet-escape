@@ -123,9 +123,7 @@ function Profile() {
 	}
 
 	return (
-		<PageLayout
-			title={<span className="text-(--color-heading)">My Profile</span>}
-		>
+		<PageLayout title="My Profile">
 			<ProfileOverview
 				level={xpRank.level}
 				levelTitle={xpRank.title}

@@ -1,18 +1,13 @@
 import { LayoutSection } from "../PageLayout";
 import AppIcon from "../AppIcon";
-import { MILESTONES, type Milestone } from "../../constants/streakOptions";
-import { formatDays } from "../../utils/formatPlural";
+import { MILESTONES } from "../../constants/streakOptions";
 
 interface StreakMilestonesProps {
 	effectiveBestStreak: number;
-	nextMilestone: Milestone | null;
-	daysToNextMilestone: number;
 }
 
 function StreakMilestones({
 	effectiveBestStreak,
-	nextMilestone,
-	daysToNextMilestone,
 }: StreakMilestonesProps) {
 	return (
 		<LayoutSection
@@ -20,16 +15,9 @@ function StreakMilestones({
 			badgeVariant="champagne"
 			variant="emeraldInk"
 		>
-			<div className="flex flex-wrap items-baseline justify-between gap-2">
-				<h2 className="text-lg font-black text-(--color-badge)">
-					Streak milestones
-				</h2>
-				<p className="text-xs font-bold text-(--color-badge)">
-					{nextMilestone
-						? `${formatDays(daysToNextMilestone)} to ${nextMilestone.days}d`
-						: "All unlocked!"}
-				</p>
-			</div>
+			<h2 className="text-lg font-black text-(--color-badge)">
+				Streak milestones
+			</h2>
 
 			<div className="mt-4 grid grid-cols-3 gap-3">
 				{MILESTONES.map((milestone) => {
@@ -78,7 +66,7 @@ function StreakMilestones({
 								{unlocked ? (
 									<span className="inline-flex items-center gap-1 rounded-full bg-(--color-primary) px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-(--color-badge)">
 										<AppIcon
-											icon="solar:check-circle-bold"
+											icon="fa6-solid:check"
 											size={11}
 											className="text-(--color-accent)! drop-shadow-none!"
 										/>

@@ -34,10 +34,7 @@ function ProfileCurrentGoal({
 				</div>
 			</div>
 
-			<div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-				<p className="text-xs text-(--color-badge)/80">
-					Adjust your target days or end your current goal.
-				</p>
+			<div className="flex justify-end pt-1">
 				<Button
 					type="button"
 					variant="secondary"

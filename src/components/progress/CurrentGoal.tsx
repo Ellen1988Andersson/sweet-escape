@@ -31,13 +31,10 @@ function CurrentGoal({
 }: CurrentGoalProps) {
 	return (
 		<LayoutSection
-			label="Current goal"
+			label={`Current goal · ${completedDays} / ${goalDays} days`}
 			badgeVariant="champagne"
 			variant="emeraldInk"
 		>
-			<h2 className="text-lg font-black text-(--color-badge)">
-				{completedDays} / {goalDays} days
-			</h2>
 
 			<div className="mt-2 flex items-end justify-end gap-2">
 				<div className="mb-3">

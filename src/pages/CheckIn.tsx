@@ -52,7 +52,7 @@ function CheckIn() {
 		canAutoEditOnLoad
 			? todaysCheckIn.stayedSugarFree
 				? "on-track"
-				: "a-little"
+				: "had-sugar"
 			: null,
 	);
 	const [craving, setCraving] = useState<CravingLevel | null>(
@@ -72,7 +72,9 @@ function CheckIn() {
 		setPrevEditParam(editParam);
 		if (editParam && todaysCheckIn && !completed && !isEditingToday) {
 			setMood(todaysCheckIn.mood);
-			setTrackChoice(todaysCheckIn.stayedSugarFree ? "on-track" : "a-little");
+			setTrackChoice(
+				todaysCheckIn.stayedSugarFree ? "on-track" : "had-sugar",
+			);
 			setCraving(todaysCheckIn.craving);
 			setStep(1);
 			setIsEditingToday(true);
@@ -95,7 +97,9 @@ function CheckIn() {
 		if (!todaysCheckIn) return;
 
 		setMood(todaysCheckIn.mood);
-		setTrackChoice(todaysCheckIn.stayedSugarFree ? "on-track" : "a-little");
+		setTrackChoice(
+			todaysCheckIn.stayedSugarFree ? "on-track" : "had-sugar",
+		);
 		setCraving(todaysCheckIn.craving);
 		setStep(1);
 		setCompleted(false);
@@ -109,7 +113,8 @@ function CheckIn() {
 		const alreadyCheckedInBefore = hasCheckedInToday;
 		const priorStreak = currentStreakDays;
 		const brokeActiveGoal =
-			!selectedTrackOption.stayedSugarFree && progress.activeGoal !== null;
+			!selectedTrackOption.stayedSugarFree &&
+			progress.activeGoal !== null;
 
 		const ok = submitCheckIn({
 			stayedSugarFree: selectedTrackOption.stayedSugarFree,
@@ -122,13 +127,20 @@ function CheckIn() {
 		if (!selectedTrackOption.stayedSugarFree) {
 			setBrokenStreakDays(priorStreak);
 		}
-		setDidBreakGoal(brokeActiveGoal || !selectedTrackOption.stayedSugarFree);
+		setDidBreakGoal(
+			brokeActiveGoal || !selectedTrackOption.stayedSugarFree,
+		);
 		setEarnedXpThisSubmit(alreadyCheckedInBefore ? 0 : 10);
 		setWasUpdatedSubmit(wasEditing || alreadyCheckedInBefore);
 		setShowBreakConfirmation(false);
 		setIsEditingToday(false);
 		setCompleted(true);
-		if (wasEditing) {
+		if (brokeActiveGoal && priorStreak > 0) {
+			showToast(
+				"Previous streak saved to your progress history!",
+				"fa6-solid:check",
+			);
+		} else if (wasEditing) {
 			showToast("Check-in updated!");
 		}
 	}
@@ -160,11 +172,7 @@ function CheckIn() {
 
 		return (
 			<PageLayout
-				title={
-					<>
-						Daily <span className="text-(--color-heading)">Check-In</span>
-					</>
-				}
+				title="Daily Check-In"
 				subtitle="One check-in per day keeps your log clean."
 			>
 				<LayoutSection
@@ -174,7 +182,11 @@ function CheckIn() {
 				>
 					<div className="flex items-center gap-3">
 						<img
-							src={hadDifficultDay ? "/images/sad.png" : "/images/happy_waving.png"}
+							src={
+								hadDifficultDay
+									? "/images/sad.png"
+									: "/images/happy_waving.png"
+							}
 							alt={
 								hadDifficultDay
 									? "Sugar comforting you"
@@ -240,13 +252,7 @@ function CheckIn() {
 	}
 
 	return (
-		<PageLayout
-			title={
-				<>
-					Daily <span className="text-(--color-heading)">Check-In</span>
-				</>
-			}
-		>
+		<PageLayout title="Daily Check-In">
 			<div className="flex items-center gap-3">
 				{step === 1 ? (
 					<Button
@@ -318,7 +324,7 @@ function CheckIn() {
 						Did you stay on track today?
 					</h2>
 
-					<div className="mt-4 grid grid-cols-3 gap-2.5">
+					<div className="mt-4 grid grid-cols-2 gap-3">
 						{TRACK_OPTIONS.map((opt) => (
 							<ChoiceCard
 								key={opt.value}

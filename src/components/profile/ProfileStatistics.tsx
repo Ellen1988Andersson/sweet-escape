@@ -36,7 +36,7 @@ function ProfileStatistics({
 				/>
 
 				<StatTile
-					icon="solar:check-circle-bold"
+					icon="fa6-solid:check"
 					value={totalCheckInsCount}
 					label="Total check-ins"
 					variant="cream"

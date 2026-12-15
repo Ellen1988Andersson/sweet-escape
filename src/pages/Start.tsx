@@ -89,11 +89,7 @@ function Start() {
 
 	if (activeGoal) {
 		return (
-			<PageLayout
-				title={
-					<span className="text-(--color-heading)">Goal already active</span>
-				}
-			>
+			<PageLayout title="Goal already active">
 				<Card
 					variant="emeraldInk"
 					badge="In progress"
@@ -126,32 +122,19 @@ function Start() {
 
 	const pageTitle =
 		step === 1 ? (
-			<>
-				Start your <span className="text-(--color-heading)">Sweet Escape</span>
-			</>
+			<>Start your Sweet Escape</>
 		) : step === 2 ? (
-			<>
-				What's your <span className="text-(--color-heading)">GOAL?</span>
-			</>
+			<>What's your goal?</>
 		) : (
-			<>
-				When do we <span className="text-(--color-heading)">START?</span>
-			</>
+			<>When do we START?</>
 		);
 
-	const pageSubtitle =
-		step === 1
-			? "Build healthier habits, stay motivated, and track your progress — one sugar-free day at a time."
-			: step === 2
-				? "Enter your name and choose a goal length that feels right for you."
-				: "Let us know if you've already had sugar today so your start time is accurate.";
-
 	return (
-		<PageLayout title={pageTitle} subtitle={pageSubtitle}>
+		<PageLayout title={pageTitle}>
 			<div
 				ref={stepFocusRef}
 				tabIndex={-1}
-				className="flex items-center justify-between gap-3 outline-none"
+				className="flex items-center gap-3 outline-none"
 			>
 				<Button
 					type="button"
@@ -167,12 +150,8 @@ function Start() {
 					/>
 				</Button>
 
-				<span className="text-xs font-semibold tracking-wide text-(--color-heading) uppercase">
-					Step {step} of 3
-				</span>
+				<StepProgressBar currentStep={step} className="flex-1" />
 			</div>
-
-			<StepProgressBar currentStep={step} />
 
 			{step === 1 && (
 				<StartIntro onContinue={() => changeStep(2)} />

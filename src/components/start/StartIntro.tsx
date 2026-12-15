@@ -30,7 +30,7 @@ function StartIntro({ onContinue }: StartIntroProps) {
 							Track your streak
 						</h2>
 						<p className="mt-0.5 text-sm leading-5 text-(--color-badge)/80">
-							Every completed day past midnight counts toward your streak.
+							Your streak increases each day at midnight, as long as you stay sugar-free.
 						</p>
 					</div>
 				</Card>
@@ -39,7 +39,7 @@ function StartIntro({ onContinue }: StartIntroProps) {
 					variant="emeraldInk"
 					className="flex items-center gap-4 px-5 py-4"
 				>
-					<AppIcon icon="solar:check-circle-bold" size={26} />
+					<AppIcon icon="fa6-solid:check" size={18} />
 
 					<div>
 						<h2 className="text-sm font-bold text-(--color-badge)">
@@ -62,7 +62,7 @@ function StartIntro({ onContinue }: StartIntroProps) {
 							Earn XP as you go
 						</h2>
 						<p className="mt-0.5 text-sm leading-5 text-(--color-badge)/80">
-							Get rewarded for completing your daily check-ins.
+							XP are points you earn every time you complete a daily check-in. Collect points to track your progress and reach new levels!
 						</p>
 					</div>
 				</Card>
@@ -74,7 +74,7 @@ function StartIntro({ onContinue }: StartIntroProps) {
 					variant="primary"
 					onClick={onContinue}
 				>
-					CONTINUE
+					LET&apos;S GO
 				</Button>
 			</div>
 		</div>

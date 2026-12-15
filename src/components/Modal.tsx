@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import type { ReactNode } from "react";
+import { AppIcon } from "./AppIcon";
 import Card from "./Card";
 
 interface ModalProps {
@@ -35,8 +36,21 @@ function Modal({ onClose, labelledBy, className = "", children }: ModalProps) {
 		>
 			<Card
 				variant="emeraldInk"
-				className={`w-full max-w-sm text-(--color-badge) shadow-[inset_0_2px_0_var(--color-badge),0_16px_32px_var(--color-shadow)] ${className}`.trim()}
+				className={`relative w-full max-w-sm text-(--color-badge) shadow-[inset_0_2px_0_var(--color-badge),0_16px_32px_var(--color-shadow)] ${className}`.trim()}
 			>
+				<button
+					type="button"
+					onClick={onClose}
+					aria-label="Close dialog"
+					className="absolute right-3 top-3 p-1 text-(--color-badge) transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-focus)"
+				>
+					<AppIcon
+						icon="solar:close-linear"
+						size={22}
+						className="text-(--color-badge)! drop-shadow-none!"
+					/>
+				</button>
+
 				{children}
 			</Card>
 		</div>

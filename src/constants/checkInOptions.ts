@@ -1,6 +1,6 @@
 import type { CravingLevel, MoodLevel } from "../types/tracker";
 
-export type TrackStatusChoice = "on-track" | "a-little" | "not-today";
+export type TrackStatusChoice = "on-track" | "had-sugar";
 
 export const MOOD_OPTIONS: Array<{
 	value: MoodLevel;
@@ -26,16 +26,10 @@ export const TRACK_OPTIONS: Array<{
 		image: "/images/determined.png",
 	},
 	{
-		value: "a-little",
-		label: "Had a little",
+		value: "had-sugar",
+		label: "Had sugar today",
 		stayedSugarFree: false,
 		image: "/images/grumpy.png",
-	},
-	{
-		value: "not-today",
-		label: "Not today",
-		stayedSugarFree: false,
-		image: "/images/sleepy.png",
 	},
 ];
 

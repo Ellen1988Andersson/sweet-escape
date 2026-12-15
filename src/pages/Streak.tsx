@@ -4,7 +4,6 @@ import BestStreak from "../components/streak/BestStreak";
 import StreakMilestones from "../components/streak/StreakMilestones";
 import PreviousStreaks from "../components/streak/PreviousStreaks";
 
-import { MILESTONES } from "../constants/streakOptions";
 import { useProgress } from "../hooks/useProgress";
 import { formatDays } from "../utils/formatPlural";
 
@@ -20,7 +19,6 @@ function Streak() {
 	const hasActiveGoal = activeGoal !== null;
 
 	const streakLabel = formatDays(currentStreakDays);
-
 	const bestStreakLabel = formatDays(effectiveBestStreak);
 
 	const isMatchingRecord =
@@ -33,45 +31,38 @@ function Streak() {
 		effectiveBestStreak + 1 - currentStreakDays,
 	);
 
-	const nextMilestone =
-		MILESTONES.find((m) => effectiveBestStreak < m.days) ?? null;
-
-	const daysToNextMilestone = nextMilestone
-		? Math.max(1, nextMilestone.days - effectiveBestStreak)
-		: 0;
-
 	const sugarMessage = !hasActiveGoal
 		? {
 				image: "/images/excited.png",
 				alt: "Sugar excited about starting a new streak",
-				title: "Ready for a fresh streak?",
-				body: "Start a new sugar-free goal whenever you're ready and build momentum one day at a time.",
+				title: "Ready to start again?",
+				body: "Set a new sugar-free goal whenever you're ready. Every fresh start is a chance to make a change.",
 			}
 		: currentStreakDays === 0
 			? {
 					image: "/images/determined.png",
 					alt: "Sugar looking determined",
-					title: "Day one energy!",
+					title: "Your first day starts now!",
 					body: hasCheckedInToday
-						? "You checked in today. Keep going past midnight to lock in your first streak day!"
-						: "Complete today's check-in to stay on track and kick off your streak.",
+						? "You've checked in for today. Stay on track and your first streak day will soon be added!"
+						: "Complete today's check-in and take the first step towards your goal.",
 				}
 			: isMatchingRecord
 				? {
 						image: "/images/celebrating.png",
 						alt: "Sugar celebrating your personal record",
-						title: "New personal record!",
-						body: `You're at ${streakLabel} — your longest sugar-free run yet. Keep it rolling!`,
+						title: "A new personal best!",
+						body: `You've reached ${streakLabel}. That's your longest sugar-free streak so far!`,
 					}
 				: {
 						image: "/images/confident.png",
 						alt: "Sugar looking confident about your streak",
-						title: `${streakLabel} strong!`,
-						body: "Consistency beats perfection. Every day past midnight adds to your streak.",
+						title: `${streakLabel} sugar-free`,
+						body: "You're building consistency one day at a time. Keep your goal in sight and focus on today.",
 					};
 
 	return (
-		<PageLayout title={<span className="text-(--color-heading)">My Streak</span>}>
+		<PageLayout title="My Streak">
 			<CurrentStreak
 				currentStreakDays={currentStreakDays}
 				streakLabel={streakLabel}
@@ -89,11 +80,7 @@ function Streak() {
 				hasActiveGoal={hasActiveGoal}
 			/>
 
-			<StreakMilestones
-				effectiveBestStreak={effectiveBestStreak}
-				nextMilestone={nextMilestone}
-				daysToNextMilestone={daysToNextMilestone}
-			/>
+			<StreakMilestones effectiveBestStreak={effectiveBestStreak} />
 
 			<PreviousStreaks pastGoals={progress.pastGoals} />
 		</PageLayout>

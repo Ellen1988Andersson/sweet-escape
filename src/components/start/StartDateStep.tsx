@@ -1,9 +1,9 @@
 import { motion, useReducedMotion } from "motion/react";
 
-import Card from "../Card";
+import { LayoutSection } from "../PageLayout";
 import Button from "../Button";
+import ChoiceCard from "../check-in/ChoiceCard";
 import SpeechBubble from "../SpeechBubble";
-import AppIcon from "../AppIcon";
 
 interface StartDateStepProps {
 	hadSugarToday: boolean;
@@ -23,64 +23,40 @@ function StartDateStep({
 	const shouldReduceMotion = useReducedMotion();
 
 	return (
-		<div className="space-y-6">
+		<LayoutSection
+			label="Step 3 · Start date"
+			badgeVariant="champagne"
+			variant="emeraldInk"
+		>
 			<motion.div
 				initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
 				animate={{ opacity: 1, y: 0 }}
 				transition={{ duration: 0.3 }}
 				className="space-y-5"
 			>
-				<Card variant="emeraldInk" className="space-y-3 p-4">
-					<span className="block text-sm font-bold text-(--color-badge)">
+				<div>
+					<h2 className="text-lg font-black text-(--color-badge)">
 						Have you had any sugar or snacks today?
-					</span>
+					</h2>
 
-					<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-						<button
-							type="button"
+					<div
+						className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2"
+						role="group"
+						aria-label="Choose your goal start date"
+					>
+						<ChoiceCard
+							label="No, start today"
+							selected={!hadSugarToday}
 							onClick={() => onHadSugarTodayChange(false)}
-							aria-pressed={!hadSugarToday}
-							className={`flex cursor-pointer items-center justify-between gap-2 rounded-2xl border-2 border-b-4 border-(--color-primary-dark) px-4 py-3.5 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) ${
-								!hadSugarToday
-									? "bg-(--color-accent-hover) text-(--color-badge-text) shadow-(--color-shadow)"
-									: "bg-(--color-badge) text-(--color-badge-text) shadow-(--color-shadow)"
-							}`}
-						>
-							<span className="text-sm font-bold">No, start today</span>
+						/>
 
-							{!hadSugarToday && (
-								<AppIcon
-									icon="solar:check-circle-bold"
-									size={20}
-									className="shrink-0 text-(--color-badge-text)! drop-shadow-none!"
-								/>
-							)}
-						</button>
-
-						<button
-							type="button"
+						<ChoiceCard
+							label="Yes, start tomorrow"
+							selected={hadSugarToday}
 							onClick={() => onHadSugarTodayChange(true)}
-							aria-pressed={hadSugarToday}
-							className={`flex cursor-pointer items-center justify-between gap-2 rounded-2xl border-2 border-b-4 border-(--color-primary-dark) px-4 py-3.5 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) ${
-								hadSugarToday
-									? "bg-(--color-accent-hover) text-(--color-badge-text) shadow-(--color-shadow)"
-									: "bg-(--color-badge) text-(--color-badge-text) shadow-(--color-shadow)"
-							}`}
-						>
-							<span className="text-sm font-bold">
-								Yes, start tomorrow
-							</span>
-
-							{hadSugarToday && (
-								<AppIcon
-									icon="solar:check-circle-bold"
-									size={20}
-									className="shrink-0 text-(--color-badge-text)! drop-shadow-none!"
-								/>
-							)}
-						</button>
+						/>
 					</div>
-				</Card>
+				</div>
 
 				<div className="flex items-center gap-3">
 					<img
@@ -109,28 +85,28 @@ function StartDateStep({
 						</p>
 					</SpeechBubble>
 				</div>
+
+				{errorMessage && (
+					<p
+						role="alert"
+						className="rounded-xl border-2 border-(--color-primary-dark) bg-(--color-primary) px-4 py-3 text-sm font-bold text-(--color-badge)"
+					>
+						{errorMessage}
+					</p>
+				)}
+
+				<div className="flex justify-end pt-1">
+					<Button
+						type="button"
+						variant="primary"
+						disabled={!canStart}
+						onClick={onStart}
+					>
+						START GOAL
+					</Button>
+				</div>
 			</motion.div>
-
-			{errorMessage && (
-				<p
-					role="alert"
-					className="rounded-xl border-2 border-(--color-primary-dark) bg-(--color-primary) px-4 py-3 text-sm font-bold text-(--color-badge)"
-				>
-					{errorMessage}
-				</p>
-			)}
-
-			<div className="flex justify-end pt-1">
-				<Button
-					type="button"
-					variant="primary"
-					disabled={!canStart}
-					onClick={onStart}
-				>
-					START GOAL
-				</Button>
-			</div>
-		</div>
+		</LayoutSection>
 	);
 }
 

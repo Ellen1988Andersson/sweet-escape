@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 
 import PageLayout, { LayoutSection } from "../PageLayout";
@@ -23,29 +24,54 @@ function CheckInComplete({
 	totalXp,
 }: CheckInCompleteProps) {
 	const isAlreadyClaimed = xpEarned === 0;
+	const shouldAnimateXp = xpEarned > 0 && !isAlreadyClaimed && !wasUpdated;
+
+	const [animatedXp, setAnimatedXp] = useState(() =>
+		shouldAnimateXp ? Math.max(0, totalXp - xpEarned) : totalXp,
+	);
+
+	const displayedXp = shouldAnimateXp ? animatedXp : totalXp;
+
+	// Count up the total XP after the reward animation starts.
+	useEffect(() => {
+		if (!shouldAnimateXp) return;
+
+		const startXp = Math.max(0, totalXp - xpEarned);
+		const difference = totalXp - startXp;
+
+		let countTimer: number | undefined;
+
+		const startTimer = window.setTimeout(() => {
+			let currentXp = startXp;
+
+			countTimer = window.setInterval(() => {
+				currentXp += 1;
+				setAnimatedXp(currentXp);
+
+				if (currentXp >= totalXp && countTimer !== undefined) {
+					window.clearInterval(countTimer);
+				}
+			}, Math.max(25, 350 / difference));
+		}, 420);
+
+		return () => {
+			window.clearTimeout(startTimer);
+
+			if (countTimer !== undefined) {
+				window.clearInterval(countTimer);
+			}
+		};
+	}, [shouldAnimateXp, totalXp, xpEarned]);
 
 	return (
 		<motion.div
-			initial={{ opacity: 0, y: 12 }}
-			animate={{ opacity: 1, y: 0 }}
-			transition={{ duration: 0.35 }}
+			initial={{ opacity: 0 }}
+			animate={{ opacity: 1 }}
+			transition={{ duration: 0.2 }}
 		>
 			<PageLayout
 				title={
-					wasUpdated ? (
-						<>
-							Check-In <span className="text-(--color-heading)">Updated!</span>
-						</>
-					) : (
-						<>
-							Check-In <span className="text-(--color-heading)">Complete!</span>
-						</>
-					)
-				}
-				subtitle={
-					wasBroken
-						? "Your previous streak has been saved in your progress history."
-						: undefined
+					wasUpdated ? "Check-In Updated!" : "Check-In Complete!"
 				}
 			>
 				<LayoutSection
@@ -54,6 +80,7 @@ function CheckInComplete({
 					variant="emeraldInk"
 				>
 					<div className="grid grid-cols-2 gap-3">
+						{/* Streak card */}
 						<div className="rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-(--color-shadow)">
 							<p className="text-[11px] font-black uppercase tracking-wider text-(--color-badge-text)/75">
 								{wasBroken ? "Previous streak" : "Current streak"}
@@ -66,16 +93,48 @@ function CheckInComplete({
 							</p>
 						</div>
 
-						<div className="rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-(--color-shadow)">
+						{/* XP reward card */}
+						<div className="relative rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-(--color-shadow)">
 							<p className="text-[11px] font-black uppercase tracking-wider text-(--color-badge-text)/75">
-								{isAlreadyClaimed
-									? "Total XP"
-									: wasBroken
-										? "Check-in logged"
-										: "Today's reward"}
+								{isAlreadyClaimed ? "Total XP" : "Your XP"}
 							</p>
-							<p className="mt-1.5 text-3xl font-black leading-none text-(--color-badge-text)">
-								{isAlreadyClaimed ? `${totalXp} XP` : `+${xpEarned} XP`}
+
+							{shouldAnimateXp && (
+								<motion.div
+									initial={{
+										opacity: 0,
+										y: 24,
+										scale: 0.7,
+									}}
+									animate={{
+										opacity: [0, 1, 1, 0],
+										y: [24, 8, -15, -32],
+										scale: [0.7, 1.1, 1, 0.25],
+									}}
+									transition={{
+										duration: 0.85,
+										times: [0, 0.2, 0.65, 1],
+										ease: "easeInOut",
+									}}
+									className="pointer-events-none absolute left-1/2 top-12 z-10 -translate-x-1/2 whitespace-nowrap text-xl font-black text-(--color-primary) drop-shadow-sm"
+								>
+									+{xpEarned} XP
+									<motion.span
+										animate={{ rotate: [0, -12, 12, 0] }}
+										transition={{ duration: 0.5 }}
+										className="ml-1 inline-block"
+									>
+										✦
+									</motion.span>
+								</motion.div>
+							)}
+
+							<p
+								className="mt-1.5 text-3xl font-black leading-none tabular-nums"
+								aria-live="polite"
+								aria-atomic="true"
+							>
+								{displayedXp} XP
 							</p>
 							<p className="mt-1.5 text-xs font-semibold text-(--color-badge-text)/80">
 								{isAlreadyClaimed
@@ -85,22 +144,22 @@ function CheckInComplete({
 						</div>
 					</div>
 
+					{/* Sugar celebration */}
 					<div className="mt-6 flex flex-col items-center text-center">
 						<SpeechBubble
-							variant="champagne"
 							tail="bottom"
 							className="w-full max-w-md text-center"
 						>
 							<p className="font-extrabold">
 								{wasBroken
-									? "One tough day doesn't erase your progress."
+									? "One slip doesn't erase your progress."
 									: wasUpdated
 										? "Today's check-in has been updated!"
 										: "Woohoo! Nice work showing up for yourself today."}
 							</p>
 							<p className="mt-1">
 								{wasBroken
-									? "Every reset is a fresh start, not a failure. Start a new period whenever you're ready!"
+									? "A setback isn't a failure. It's your chance to come back stronger. Reset, refocus and start fresh when you're ready!"
 									: wasUpdated
 										? "Your log is up to date. Keep going one day at a time!"
 										: "You're doing great. Keep it up! One day at a time."}
@@ -110,9 +169,9 @@ function CheckInComplete({
 						<motion.img
 							src={wasBroken ? "/images/sad.png" : "/images/celebrating.png"}
 							alt={wasBroken ? "Sugar comforting you" : "Sugar celebrating"}
-							initial={{ scale: 0.85, opacity: 0 }}
-							animate={{ scale: 1, opacity: 1 }}
-							transition={{ type: "spring", stiffness: 220, damping: 16 }}
+							initial={{ opacity: 0 }}
+							animate={{ opacity: 1 }}
+							transition={{ duration: 0.3 }}
 							className="mt-3 h-28 w-28 object-contain sm:h-32 sm:w-32"
 						/>
 					</div>

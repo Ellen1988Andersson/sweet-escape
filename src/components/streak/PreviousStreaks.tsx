@@ -63,7 +63,7 @@ function PreviousStreaks({ pastGoals }: PreviousStreaksProps) {
 									icon={
 										isCompleted
 											? "fa6-solid:check"
-											: "solar:history-bold"
+											: "fa6-solid:minus"
 									}
 									size={26}
 								/>
