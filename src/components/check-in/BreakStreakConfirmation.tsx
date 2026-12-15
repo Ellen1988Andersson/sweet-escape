@@ -30,8 +30,8 @@ function BreakStreakConfirmation({
 					tail="right"
 					className="text-left"
 				>
-					Your current streak will end, but your progress will be saved.
-					You can start a new goal whenever you&apos;re ready.
+					Sugar wins a round. Not the war.
+					Your current streak will end, but all your previous progress will be saved. Whenever you're ready, we'll start a new goal
 				</SpeechBubble>
 
 				<img

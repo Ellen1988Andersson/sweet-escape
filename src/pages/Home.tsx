@@ -24,20 +24,20 @@ const Home: React.FC = () => {
 				image: "/images/sugar-coach.webp",
 				alt: "Sugar, your Sweet Escape cat coach",
 				heading: "Hi, I'm Sugar!",
-				body: "I'll be here to cheer you on, help you through cravings and celebrate every sugar-free day. Let's do this together!",
+				body: "I'm here for the wins, the cravings and the tough days. We'll crush those sugar urges, stack up victories and make sugar regret showing up. Let's go!",
 			}
 		: !hasCheckedInToday
 			? {
 					image: "/images/determined.png",
 					alt: "Sugar cheering you on",
-					heading: "How are your cravings today?",
-					body: "Don't forget to do your daily check-in!",
+					heading: "Hey! Don't ghost your goals!",
+					body: "Sugar won't defeat itself. Log today's check-in, claim your +10 XP and show those cravings who's boss!",
 				}
 			: {
 					image: "/images/celebrating.png",
 					alt: "Sugar celebrating your progress",
-					heading: "You showed up today!",
-					body: "Enjoy the rest of your sugar-free day. I'll be right here if a craving sneaks up!",
+					heading: "Look at you, making moves!",
+					body: "Check-in done, promise kept! Now go enjoy your sugar-free day. And if cravings come knocking, you know where to find me!",
 				};
 
 	return (
@@ -86,7 +86,7 @@ const Home: React.FC = () => {
 							Today&apos;s check-in is complete!
 						</h2>
 						<p className="mt-1.5 text-sm leading-6 text-(--color-badge)/80">
-							Great work showing up today. Need to adjust something? You can
+							Need to adjust something? You can
 							update today&apos;s check-in anytime before midnight.
 						</p>
 

@@ -17,6 +17,7 @@ import {
 } from "../constants/checkInOptions";
 import type { TrackStatusChoice } from "../constants/checkInOptions";
 import type { CravingLevel, MoodLevel } from "../types/tracker";
+import { toLocalDateKey } from "../utils/date";
 
 function BackArrowIcon() {
 	return (
@@ -170,6 +171,34 @@ function CheckIn() {
 	if (!completed && !isEditingToday && hasCheckedInToday && todaysCheckIn) {
 		const hadDifficultDay = !todaysCheckIn.stayedSugarFree;
 
+		const hasStartedNewGoalToday =
+			hadDifficultDay &&
+			progress.activeGoal !== null &&
+			progress.activeGoal.id !== todaysCheckIn.goalId &&
+			toLocalDateKey(new Date(progress.activeGoal.startDate)) ===
+				todaysCheckIn.date;
+
+		const sugarMessage = hasStartedNewGoalToday
+			? {
+					image: "/images/confident.png",
+					alt: "Sugar looking confident",
+					heading: "Well, well... you said you had sugar today!",
+					body: "I'll let it slide this time. But now that you've started a new goal, let's make it count. No more sneaky sugar, troublemaker!",
+				}
+			: hadDifficultDay
+				? {
+						image: "/images/love.png",
+						alt: "Sugar showing love and support",
+						heading: "Today's check-in is logged.",
+						body: "One rough day doesn't erase your progress. Take a breath and start a new goal whenever you're ready. I'll be right here!",
+					}
+				: {
+						image: "/images/happy_waving.png",
+						alt: "Sugar waving happily",
+						heading: "You're all checked in today!",
+						body: `Come back tomorrow for your next check-in and +${todaysCheckIn.xpEarned} XP, or update today's log if anything changed.`,
+					};
+
 		return (
 			<PageLayout
 				title="Daily Check-In"
@@ -182,16 +211,8 @@ function CheckIn() {
 				>
 					<div className="flex items-center gap-3">
 						<img
-							src={
-								hadDifficultDay
-									? "/images/sad.png"
-									: "/images/happy_waving.png"
-							}
-							alt={
-								hadDifficultDay
-									? "Sugar comforting you"
-									: "Sugar waving happily"
-							}
+							src={sugarMessage.image}
+							alt={sugarMessage.alt}
 							className="h-24 w-24 shrink-0 object-contain"
 						/>
 						<SpeechBubble
@@ -200,15 +221,9 @@ function CheckIn() {
 							className="max-w-md flex-1"
 						>
 							<p className="font-extrabold">
-								{hadDifficultDay
-									? "Today's check-in is logged."
-									: "You're all checked in today!"}
+								{sugarMessage.heading}
 							</p>
-							<p className="mt-1">
-								{hadDifficultDay
-									? "Every reset is a fresh start, not a failure. Start a new period whenever you're ready, or update today's log if anything changed."
-									: `Come back tomorrow for your next check-in and +${todaysCheckIn.xpEarned} XP, or update today's log if anything changed.`}
-							</p>
+							<p className="mt-1">{sugarMessage.body}</p>
 						</SpeechBubble>
 					</div>
 
@@ -220,7 +235,7 @@ function CheckIn() {
 						>
 							UPDATE CHECK-IN
 						</Button>
-						{hadDifficultDay ? (
+						{!progress.activeGoal ? (
 							<Button to="/start" variant="primary">
 								START NEW GOAL
 							</Button>

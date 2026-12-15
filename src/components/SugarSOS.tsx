@@ -20,7 +20,7 @@ const SUGAR_IMAGES = [
 	"/images/confident.png",
 ];
 
-// Pick a random image without repeating the previous one
+// Pick a random image without repeating the previous one.
 function getRandomSugarImage(previousImage?: string) {
 	const availableImages = SUGAR_IMAGES.filter(
 		(image) => image !== previousImage,
@@ -31,6 +31,15 @@ function getRandomSugarImage(previousImage?: string) {
 	);
 
 	return availableImages[randomIndex];
+}
+
+// Use the sleepy image for the sleep-related message.
+function getMessageImage(message: SugarMessage, previousImage?: string) {
+	if (message.id === 41) {
+		return "/images/sleepy.png";
+	}
+
+	return getRandomSugarImage(previousImage);
 }
 
 function SugarSOS() {
@@ -48,41 +57,48 @@ function SugarSOS() {
 	const bubbleVariant =
 		theme === "violet" ? "dragonfruit" : "champagne";
 
-	// Open SOS with shuffled messages and a random expression
+	// Open SOS with shuffled messages and a matching expression.
 	const handleOpen = () => {
-		setMessages(shuffleSugarMessages());
+		const shuffled = shuffleSugarMessages();
+		const firstMessage = shuffled[0];
+
+		setMessages(shuffled);
 		setCurrentIndex(0);
-		setCurrentImage((previousImage) =>
-			getRandomSugarImage(previousImage),
+		setCurrentImage(
+			getMessageImage(firstMessage, currentImage),
 		);
 		setIsOpen(true);
 	};
 
-	// Show the next message and a new random expression
+	// Show the next message and a new random expression.
 	const handleNextMessage = () => {
-		if (currentIndex < messages.length - 1) {
-			setCurrentIndex((previousIndex) => previousIndex + 1);
-		} else {
-			// Shuffle again when all messages have been shown
-			const shuffled = shuffleSugarMessages();
+		let nextMessages = messages;
+		let nextIndex = currentIndex + 1;
 
-			// Avoid showing the last message again immediately
+		if (currentIndex >= messages.length - 1) {
+			nextMessages = shuffleSugarMessages();
+			nextIndex = 0;
+
+			// Avoid showing the last message again immediately.
 			if (
-				shuffled.length > 1 &&
-				shuffled[0].id === currentMessage?.id
+				nextMessages.length > 1 &&
+				nextMessages[0].id === currentMessage?.id
 			) {
-				[shuffled[0], shuffled[1]] = [
-					shuffled[1],
-					shuffled[0],
+				[nextMessages[0], nextMessages[1]] = [
+					nextMessages[1],
+					nextMessages[0],
 				];
 			}
 
-			setMessages(shuffled);
-			setCurrentIndex(0);
+			setMessages(nextMessages);
 		}
 
+		setCurrentIndex(nextIndex);
+
+		const nextMessage = nextMessages[nextIndex];
+
 		setCurrentImage((previousImage) =>
-			getRandomSugarImage(previousImage),
+			getMessageImage(nextMessage, previousImage),
 		);
 	};
 
@@ -116,7 +132,7 @@ function SugarSOS() {
 					</h2>
 
 					<p className="mt-1 text-sm text-(--color-badge)/80">
-						Think twice before reaching for sugar.
+						You better think twice...
 					</p>
 
 					<div className="mt-5 flex items-center gap-3">
@@ -138,7 +154,6 @@ function SugarSOS() {
 					</div>
 
 					<div className="mt-6 flex items-center justify-end gap-2.5">
-
 						<Button
 							type="button"
 							variant="primary"
@@ -148,7 +163,6 @@ function SugarSOS() {
 							TELL ME MORE!
 						</Button>
 					</div>
-
 				</Modal>
 			)}
 		</>

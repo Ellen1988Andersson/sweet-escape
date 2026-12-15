@@ -14,8 +14,7 @@ function ProfileNoActiveGoal() {
 				<SpeechBubble variant="champagne" tail="left">
 					<p className="font-extrabold">No active goal right now</p>
 					<p className="mt-1">
-						Whenever you&apos;re ready, pick a new target length and
-						continue building your streak.
+						Ready when you are, troublemaker. Pick your next goal. I'll bring the sass, you bring the discipline.
 					</p>
 				</SpeechBubble>
 			</div>

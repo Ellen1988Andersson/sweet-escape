@@ -152,17 +152,17 @@ function CheckInComplete({
 						>
 							<p className="font-extrabold">
 								{wasBroken
-									? "One slip doesn't erase your progress."
+									? "Well, that happened. Shake it off!"
 									: wasUpdated
-										? "Today's check-in has been updated!"
-										: "Woohoo! Nice work showing up for yourself today."}
+										? "Plot twist! We've got an update."
+										: "BOOM! Another day, another win!"}
 							</p>
 							<p className="mt-1">
 								{wasBroken
-									? "A setback isn't a failure. It's your chance to come back stronger. Reset, refocus and start fresh when you're ready!"
+									? "One slip doesn't make you a quitter. No drama, no guilt. Get back up, pick your next goal and show sugar it hasn't won!"
 									: wasUpdated
-										? "Your log is up to date. Keep going one day at a time!"
-										: "You're doing great. Keep it up! One day at a time."}
+										? "Your check-in is officially updated. Crisis? Nope. Just keeping things real. Now let's get back to business!"
+										: "You showed up, kept your promise and gave sugar the cold shoulder. That's what I call main character energy. Keep stacking those wins!"}
 							</p>
 						</SpeechBubble>
 

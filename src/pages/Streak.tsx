@@ -35,30 +35,30 @@ function Streak() {
 		? {
 				image: "/images/excited.png",
 				alt: "Sugar excited about starting a new streak",
-				title: "Ready to start again?",
-				body: "Set a new sugar-free goal whenever you're ready. Every fresh start is a chance to make a change.",
+				title: "No streak? Let's fix that.",
+				body: "Sugar thinks it won. How embarrassing. Pick a new goal and let's prove it wrong!",
 			}
 		: currentStreakDays === 0
 			? {
-					image: "/images/determined.png",
-					alt: "Sugar looking determined",
-					title: "Your first day starts now!",
+					image: "/images/love.png",
+					alt: "Sugar shows loving hearts",
+					title: "Your comeback starts NOW!",
 					body: hasCheckedInToday
-						? "You've checked in for today. Stay on track and your first streak day will soon be added!"
-						: "Complete today's check-in and take the first step towards your goal.",
+						? "You've checked in! That's your first move. Keep showing up and let's build something worth bragging about."
+						: "Your first move is waiting. Complete today's check-in and let's get this streak rolling!",
 				}
 			: isMatchingRecord
 				? {
 						image: "/images/celebrating.png",
 						alt: "Sugar celebrating your personal record",
-						title: "A new personal best!",
-						body: `You've reached ${streakLabel}. That's your longest sugar-free streak so far!`,
+						title: "DAMN! A NEW RECORD!",
+						body: `You've hit ${streakLabel}! That's your longest streak yet. Look at you making sugar nervous!`,
 					}
 				: {
 						image: "/images/confident.png",
 						alt: "Sugar looking confident about your streak",
-						title: `${streakLabel} sugar-free`,
-						body: "You're building consistency one day at a time. Keep your goal in sight and focus on today.",
+						title: "You're on a roll!",
+						body: `${streakLabel} and counting! Sugar doesn't stand a chance when you're this determined. Keep that energy going!`,
 					};
 
 	return (

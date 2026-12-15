@@ -17,10 +17,9 @@ function NoActiveGoal() {
 				/>
 
 				<SpeechBubble variant="champagne" tail="left">
-					<p className="font-extrabold">Ready for a fresh start?</p>
+					<p className="font-extrabold">Ready to break up with sugar?</p>
 					<p className="mt-1">
-						Pick a goal length and we&apos;ll track every day and check-in
-						together.
+						Pick your challenge, own your progress and let me keep score. Trust me, we're going to make sugar jealous.
 					</p>
 				</SpeechBubble>
 			</div>
