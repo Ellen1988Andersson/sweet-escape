@@ -1,80 +1,88 @@
 .app {
-  // Shared colors
-  --color-accent: #6EF21D;
-  --color-accent-hover: #34C712;
-  --color-accent-dark: #1FA306;
-  --color-icon: #FFB35C;
-  --color-dragonfruit: #FF4696;
+	// Shared colors
+	--color-accent: #6EF21D;
+	--color-accent-hover: #34C712;
+	--color-accent-dark: #1FA306;
+	--color-icon: #FFB35C;
+	--color-dragonfruit: #FF4696;
 
-  min-height: 100vh;
-  background-color: var(--app-background);
-  color: var(--app-text);
+	min-height: 100vh;
+	background-color: var(--app-background);
+	color: var(--app-text);
 
-  transition:
-    background-color 200ms ease,
-    color 200ms ease;
+	transition:
+		background-color 200ms ease,
+		color 200ms ease;
 }
 
 .app.emerald {
-  color-scheme: light;
+	color-scheme: light;
 
-  // App background (Champagne with EmeraldInk text)
-  --app-background: #F8E7C9;
-  --app-text: #064E3B;
+	// App background
+	--app-background: #F8E7C9;
+	--app-text: #064E3B;
 
-  // Primary colors (EmeraldInk)
-  --color-primary: #064E3B;
-  --color-primary-dark: #032E23;
-  --color-primary-light: #92B196;
-  --color-on-primary: #F8E7C9;
+	// Primary colors
+	--color-primary: #064E3B;
+	--color-primary-dark: #032E23;
+	--color-primary-light: #92B196;
+	--color-on-primary: #F8E7C9;
 
-  // Headings & text
-  --color-heading: #064E3B;
-  --color-heading-shadow: rgba(6, 78, 59, 0.2);
-  --color-text-secondary: #064E3B;
+	// Headings & text
+	--color-heading: #064E3B;
+	--color-heading-shadow: rgba(6, 78, 59, 0.2);
+	--color-text-secondary: #064E3B;
 
-  // Badges (Champagne with EmeraldInk text)
-  --color-badge: #F8E7C9;
-  --color-badge-text: #064E3B;
+	// Badges
+	--color-badge: #F8E7C9;
+	--color-badge-text: #064E3B;
 
-  // Speech bubbles (Champagne with EmeraldInk text)
-  --color-speech-bubble: #F8E7C9;
-  --color-speech-bubble-text: #064E3B;
-  --color-speech-bubble-border: #032E23;
-  --color-speech-bubble-shadow: rgba(6, 78, 59, 0.2);
+	// Speech bubbles
+	--color-speech-bubble: #F8E7C9;
+	--color-speech-bubble-text: #064E3B;
+	--color-speech-bubble-border: #032E23;
+	--color-speech-bubble-shadow: rgba(6, 78, 59, 0.2);
 
-  // Shadows
-  --color-shadow: rgba(6, 78, 59, 0.12);
+	// Theme switcher
+	--color-switch-track: #064E3B;
+	--color-switch-knob: #F8E7C9;
+
+	// Shadows
+	--color-shadow: rgba(6, 78, 59, 0.12);
 }
 
 .app.violet {
-  color-scheme: dark;
+	color-scheme: dark;
 
-  // App background (NightViolet-deep with Dragonfruit text)
-  --app-background: #130922;
-  --app-text: #FF4696;
+	// App background
+	--app-background: #130922;
+	--app-text: #FF4696;
 
-  // Primary colors (NightViolet)
-  --color-primary: #1E1033;
-  --color-primary-dark: #130922;
-  --color-primary-light: #49345F;
-  --color-on-primary: #FF4696;
+	// Primary colors
+	--color-primary: #1E1033;
+	--color-primary-dark: #130922;
+	--color-primary-light: #49345F;
+	--color-on-primary: #FF4696;
 
-  // Headings & text
-  --color-heading: #FF4696;
-  --color-heading-shadow: rgba(0, 0, 0, 0.45);
-  --color-text-secondary: #FF4696;
+	// Headings & text
+	--color-heading: #FF4696;
+	--color-heading-shadow: rgba(0, 0, 0, 0.45);
+	--color-text-secondary: #FF4696;
 
-  // Badges (Dragonfruit with NightViolet text)
-  --color-badge: #FF4696;
-  --color-badge-text: #1E1033;
+	// Badges
+	--color-badge: #FF4696;
+	--color-badge-text: #1E1033;
 
-  // Speech bubbles (Dragonfruit with NightViolet text)
-  --color-speech-bubble: #FF4696;
-  --color-speech-bubble-text: #1E1033;
-  --color-speech-bubble-border: #130922;
-  --color-speech-bubble-shadow: rgba(30, 16, 51, 0.24);
+	// Speech bubbles
+	--color-speech-bubble: #FF4696;
+	--color-speech-bubble-text: #1E1033;
+	--color-speech-bubble-border: #130922;
+	--color-speech-bubble-shadow: rgba(30, 16, 51, 0.24);
 
-  // Shadows
-  --color-shadow: rgba(0, 0, 0, 0.3);
+	// Theme switcher
+	--color-switch-track: #FF4696;
+	--color-switch-knob: #1E1033;
+
+	// Shadows
+	--color-shadow: rgba(0, 0, 0, 0.3);
 }
