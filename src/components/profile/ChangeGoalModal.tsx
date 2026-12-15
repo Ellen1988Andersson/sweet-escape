@@ -1,7 +1,8 @@
+
 import Modal from "../Modal";
 import Button from "../Button";
-import AppIcon from "../AppIcon";
 import SpeechBubble from "../SpeechBubble";
+import ChoiceCard from "../../ChoiceCard";
 import { GOAL_OPTIONS } from "../../constants/goalOptions";
 import { formatDays } from "../../utils/formatPlural";
 
@@ -63,35 +64,14 @@ function ChangeGoalModal({
 						aria-label="Select new goal length"
 						className="mt-4 grid grid-cols-3 grid-rows-2 gap-2.5"
 					>
-						{GOAL_OPTIONS.map((days) => {
-							const isSelected = selectedTargetDays === days;
-
-							return (
-								<button
-									key={days}
-									type="button"
-									onClick={() => onSelectTargetDays(days)}
-									aria-pressed={isSelected}
-									className={`flex h-14 w-full min-w-0 cursor-pointer items-center justify-between gap-1 rounded-2xl border-2 border-b-4 border-(--color-primary-dark) px-3 py-2 text-left transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-badge) ${
-										isSelected
-											? "bg-(--color-badge) text-(--color-badge-text) shadow-(--color-shadow)"
-											: "bg-(--color-primary-light) text-(--color-badge) shadow-(--color-shadow) hover:bg-(--color-primary)"
-									}`}
-								>
-									<span className="text-lg font-black leading-none">
-										{days}d
-									</span>
-
-									{isSelected && (
-										<AppIcon
-											icon="fa6-solid:check"
-											size={18}
-											className="shrink-0 text-(--color-badge-text)! drop-shadow-none!"
-										/>
-									)}
-								</button>
-							);
-						})}
+						{GOAL_OPTIONS.map((days) => (
+							<ChoiceCard
+								key={days}
+								label={`${days}d`}
+								selected={selectedTargetDays === days}
+								onClick={() => onSelectTargetDays(days)}
+							/>
+						))}
 					</div>
 
 					<div className="mt-5 flex items-center justify-end gap-2.5">
@@ -132,6 +112,7 @@ function ChangeGoalModal({
 					>
 						End your current goal?
 					</h3>
+
 					<div className="mt-4 flex items-center gap-3">
 						<SpeechBubble
 							variant="champagne"

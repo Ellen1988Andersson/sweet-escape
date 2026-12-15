@@ -81,7 +81,7 @@ function WeeklyInsights({
 				<InsightCard
 					imageSrc={mostCommonMoodImage}
 					imageAlt={`Sugar looking ${mostCommonMood.toLowerCase()}`}
-					fallbackIcon="solar:smile-circle-bold"
+					fallbackIcon="fa6-solid:minus"
 					value={mostCommonMood}
 					label="Most common mood"
 					hasData={hasMoodData}
@@ -90,7 +90,7 @@ function WeeklyInsights({
 				<InsightCard
 					imageSrc={mostCommonCravingImage}
 					imageAlt={`Sugar for ${mostCommonCravings.toLowerCase()} cravings`}
-					fallbackIcon="solar:bolt-bold"
+					fallbackIcon="fa6-solid:minus"
 					value={mostCommonCravings}
 					label="Most common craving"
 					hasData={hasCravingData}

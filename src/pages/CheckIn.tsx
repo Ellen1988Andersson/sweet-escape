@@ -6,7 +6,7 @@ import Button from "../components/Button";
 import SpeechBubble from "../components/SpeechBubble";
 import AppIcon from "../components/AppIcon";
 import StepProgressBar from "../components/StepProgressBar";
-import ChoiceCard from "../components/check-in/ChoiceCard";
+import ChoiceCard from "../ChoiceCard";
 import CheckInComplete from "../components/check-in/CheckInComplete";
 import BreakStreakConfirmation from "../components/check-in/BreakStreakConfirmation";
 import { useProgress } from "../hooks/useProgress";
