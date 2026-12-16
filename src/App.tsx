@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ProgressProvider } from "./context/ProgressContext";
 import ThemeContextProvider from "./context/ThemeContextProvider";
 import useTheme from "./hooks/useTheme";
+import { useProgress } from "./hooks/useProgress";
 
 import Home from "./pages/Home";
 import Progress from "./pages/Progress";
@@ -11,9 +12,11 @@ import CheckIn from "./pages/CheckIn";
 import Start from "./pages/Start";
 import Navbar from "./components/Navbar";
 import ThemeSwitcher from "./components/ThemeSwitcher";
+import StorageError from "./components/StorageError";
 
 function AppContent() {
 	const { theme } = useTheme();
+	const { storageError, clearStorageError } = useProgress();
 
 	return (
 		<div className={`app ${theme} min-h-screen`}>
@@ -31,6 +34,10 @@ function AppContent() {
 			</main>
 
 			<Navbar />
+
+			{storageError && (
+				<StorageError onDismiss={clearStorageError} />
+			)}
 		</div>
 	);
 }

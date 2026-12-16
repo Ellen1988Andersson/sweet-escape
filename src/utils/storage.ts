@@ -35,7 +35,6 @@ function getStorageErrorMessage(error: unknown): string {
 export function loadProgress(): StorageResult<UserProgress> {
 	let raw: string | null;
 
-	// Read from localStorage separately from JSON parsing.
 	try {
 		raw = localStorage.getItem(STORAGE_KEY);
 	} catch (error) {
@@ -71,6 +70,7 @@ export function loadProgress(): StorageResult<UserProgress> {
 		} catch {
 			// Ignore secondary removal errors.
 		}
+
 		return {
 			success: false,
 			data: DEFAULT_PROGRESS,
@@ -100,7 +100,13 @@ export function startNewGoal(
 	newGoal: SugarFreeGoal,
 	profileName?: string,
 ): StorageResult<UserProgress> {
-	const { data: current } = loadProgress();
+	const loaded = loadProgress();
+
+	if (!loaded.success) {
+		return loaded;
+	}
+
+	const current = loaded.data;
 
 	const updatedPastGoals = current.activeGoal
 		? [
@@ -130,7 +136,14 @@ export function startNewGoal(
 
 // Marks the active goal as completed and updates bestStreak
 export function completeActiveGoal(): StorageResult<UserProgress> {
-	const { data: current } = loadProgress();
+	const loaded = loadProgress();
+
+	if (!loaded.success) {
+		return loaded;
+	}
+
+	const current = loaded.data;
+
 	if (!current.activeGoal) {
 		return { success: true, data: current };
 	}
@@ -162,7 +175,13 @@ export function completeActiveGoal(): StorageResult<UserProgress> {
 export function updateActiveGoalDuration(
 	newTargetDays: number,
 ): StorageResult<UserProgress> {
-	const { data: current } = loadProgress();
+	const loaded = loadProgress();
+
+	if (!loaded.success) {
+		return loaded;
+	}
+
+	const current = loaded.data;
 	const activeGoal = current.activeGoal;
 
 	if (!activeGoal || !Number.isFinite(newTargetDays) || newTargetDays <= 0) {
@@ -211,7 +230,14 @@ export function updateActiveGoalDuration(
 
 // Ends/breaks the active goal and updates bestStreak if a new record was reached
 export function endActiveGoal(): StorageResult<UserProgress> {
-	const { data: current } = loadProgress();
+	const loaded = loadProgress();
+
+	if (!loaded.success) {
+		return loaded;
+	}
+
+	const current = loaded.data;
+
 	if (!current.activeGoal) {
 		return { success: true, data: current };
 	}
@@ -241,7 +267,13 @@ export function endActiveGoal(): StorageResult<UserProgress> {
 export function saveCheckIn(
 	checkIn: DailyCheckIn,
 ): StorageResult<UserProgress> {
-	const { data: current } = loadProgress();
+	const loaded = loadProgress();
+
+	if (!loaded.success) {
+		return loaded;
+	}
+
+	const current = loaded.data;
 
 	const existingIndex = current.checkIns.findIndex(
 		(item) => item.date === checkIn.date,
@@ -285,9 +317,14 @@ export function saveCheckIn(
 export function updateSavedProfileName(
 	name: string,
 ): StorageResult<UserProgress> {
-	const { data: current } = loadProgress();
+	const loaded = loadProgress();
+
+	if (!loaded.success) {
+		return loaded;
+	}
+
 	return saveProgress({
-		...current,
+		...loaded.data,
 		profileName: name.trim(),
 	});
 }

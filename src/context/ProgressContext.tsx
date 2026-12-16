@@ -35,20 +35,24 @@ interface ToastState {
 
 function getInitialProgressState() {
 	const loaded = loadProgress();
+
 	if (loaded.data.activeGoal) {
 		const journey = calculateJourneyProgress(
 			loaded.data.activeGoal.startDate,
 			loaded.data.activeGoal.targetDays,
 			Date.now(),
 		);
+
 		if (journey.isGoalCompleted) {
 			const completed = completeActiveGoal();
+
 			return {
 				data: completed.data,
 				error: completed.success ? null : (completed.error ?? null),
 			};
 		}
 	}
+
 	return {
 		data: loaded.data,
 		error: loaded.error ?? null,
@@ -79,18 +83,23 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
 			setProgress((prev) => {
 				if (!prev.activeGoal) return prev;
+
 				const journey = calculateJourneyProgress(
 					prev.activeGoal.startDate,
 					prev.activeGoal.targetDays,
 					currentMs,
 				);
+
 				if (journey.isGoalCompleted) {
 					const result = completeActiveGoal();
+
 					if (!result.success && result.error) {
 						setStorageError(result.error);
 					}
+
 					return result.data;
 				}
+
 				return prev;
 			});
 		}, 60 * 1000);
@@ -108,6 +117,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
 	const currentStreakDays = useMemo(() => {
 		if (!progress.activeGoal) return 0;
+
 		return calculateJourneyProgress(
 			progress.activeGoal.startDate,
 			progress.activeGoal.targetDays,
@@ -115,7 +125,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 		).completedDays;
 	}, [progress.activeGoal, now]);
 
-	const effectiveBestStreak = Math.max(progress.bestStreak, currentStreakDays);
+	const effectiveBestStreak = Math.max(
+		progress.bestStreak,
+		currentStreakDays,
+	);
 
 	const startGoal = useCallback(
 		(
@@ -151,6 +164,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 			setProgress(result.data);
 			setStorageError(result.success ? null : (result.error ?? null));
 			setNow(Date.now());
+
 			return result.success;
 		},
 		[],
@@ -173,20 +187,26 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 			};
 
 			const checkInResult = saveCheckIn(checkIn);
+
 			if (!checkInResult.success) {
-				setStorageError(checkInResult.error ?? "Could not save check-in.");
+				setStorageError(
+					checkInResult.error ?? "Could not save check-in.",
+				);
 				return false;
 			}
 
 			if (!input.stayedSugarFree && progress.activeGoal) {
 				const endResult = endActiveGoal();
 				setProgress(endResult.data);
-				setStorageError(endResult.success ? null : (endResult.error ?? null));
+				setStorageError(
+					endResult.success ? null : (endResult.error ?? null),
+				);
 				return endResult.success;
 			}
 
 			setProgress(checkInResult.data);
 			setStorageError(null);
+
 			return true;
 		},
 		[progress.activeGoal],
@@ -197,6 +217,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 		setProgress(result.data);
 		setStorageError(result.success ? null : (result.error ?? null));
 		setNow(Date.now());
+
 		return result.success;
 	}, []);
 
@@ -204,6 +225,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 		const result = endActiveGoal();
 		setProgress(result.data);
 		setStorageError(result.success ? null : (result.error ?? null));
+
 		return result.success;
 	}, []);
 
@@ -211,6 +233,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 		const result = updateSavedProfileName(name);
 		setProgress(result.data);
 		setStorageError(result.success ? null : (result.error ?? null));
+
 		return result.success;
 	}, []);
 
@@ -218,6 +241,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 		const result = resetAllProgress();
 		setProgress(result.data);
 		setStorageError(result.success ? null : (result.error ?? null));
+
 		return result.success;
 	}, []);
 
@@ -262,6 +286,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 	return (
 		<ProgressContext.Provider value={value}>
 			{children}
+
 			<Toast
 				key={toast?.id ?? 0}
 				open={toast !== null}
