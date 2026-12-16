@@ -84,13 +84,16 @@ function Profile() {
 		const willCompleteImmediately =
 			selectedTargetDays <= activeJourney.completedDays;
 
-		if (updateGoalDuration(selectedTargetDays)) {
-			showToast(
-				willCompleteImmediately
-					? `${selectedTargetDays}-day goal completed!`
-					: `Goal updated to ${selectedTargetDays} days!`,
-			);
+		if (!updateGoalDuration(selectedTargetDays)) {
+			return;
 		}
+
+		showToast(
+			willCompleteImmediately
+				? `${selectedTargetDays}-day goal completed!`
+				: `Goal updated to ${selectedTargetDays} days!`,
+		);
+
 		setShowChangeGoalModal(false);
 		setConfirmingEndGoal(false);
 	}
@@ -103,26 +106,30 @@ function Profile() {
 			return;
 		}
 
-		setNameError(null);
 		if (updateProfileName(trimmedInput)) {
+			setNameError(null);
 			showToast("Name updated!");
 		}
 	}
 
 	function handleConfirmEndGoal() {
-		if (breakActiveGoal()) {
-			showToast("Goal ended · streak saved");
+		if (!breakActiveGoal()) {
+			return;
 		}
+
+		showToast("Goal ended · streak saved");
 		setShowChangeGoalModal(false);
 		setConfirmingEndGoal(false);
 	}
 
 	function handleConfirmResetAll() {
-		if (resetProgress()) {
-			setShowResetModal(false);
-			setNameError(null);
-			navigate("/");
+		if (!resetProgress()) {
+			return;
 		}
+
+		setShowResetModal(false);
+		setNameError(null);
+		navigate("/");
 	}
 
 	return (

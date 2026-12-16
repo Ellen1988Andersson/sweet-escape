@@ -36,7 +36,10 @@ function AppContent() {
 			<Navbar />
 
 			{storageError && (
-				<StorageError onDismiss={clearStorageError} />
+				<StorageError
+					error={storageError}
+					onDismiss={clearStorageError}
+				/>
 			)}
 		</div>
 	);

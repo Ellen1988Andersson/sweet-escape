@@ -36,6 +36,13 @@ interface ToastState {
 function getInitialProgressState() {
 	const loaded = loadProgress();
 
+	if (!loaded.success) {
+		return {
+			data: loaded.data,
+			error: loaded.error ?? null,
+		};
+	}
+
 	if (loaded.data.activeGoal) {
 		const journey = calculateJourneyProgress(
 			loaded.data.activeGoal.startDate,
@@ -47,15 +54,17 @@ function getInitialProgressState() {
 			const completed = completeActiveGoal();
 
 			return {
-				data: completed.data,
-				error: completed.success ? null : (completed.error ?? null),
+				data: completed.success ? completed.data : loaded.data,
+				error: completed.success
+					? null
+					: (completed.error ?? null),
 			};
 		}
 	}
 
 	return {
 		data: loaded.data,
-		error: loaded.error ?? null,
+		error: null,
 	};
 }
 
@@ -93,10 +102,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 				if (journey.isGoalCompleted) {
 					const result = completeActiveGoal();
 
-					if (!result.success && result.error) {
-						setStorageError(result.error);
+					if (!result.success) {
+						setStorageError(
+							result.error ?? "Could not complete your goal.",
+						);
+						return prev;
 					}
 
+					setStorageError(null);
 					return result.data;
 				}
 
@@ -161,18 +174,25 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 			};
 
 			const result = startNewGoal(newGoal, profileName);
+
+			if (!result.success) {
+				setStorageError(
+					result.error ?? "Could not save your new goal.",
+				);
+				return false;
+			}
+
 			setProgress(result.data);
-			setStorageError(result.success ? null : (result.error ?? null));
+			setStorageError(null);
 			setNow(Date.now());
 
-			return result.success;
+			return true;
 		},
 		[],
 	);
 
 	const submitCheckIn = useCallback(
 		(input: CheckInInput): boolean => {
-			// Check-ins require an active goal.
 			if (!progress.activeGoal) {
 				return false;
 			}
@@ -202,11 +222,18 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
 			if (!input.stayedSugarFree) {
 				const endResult = endActiveGoal();
+
+				if (!endResult.success) {
+					setProgress(checkInResult.data);
+					setStorageError(
+						endResult.error ?? "Could not end your goal.",
+					);
+					return false;
+				}
+
 				setProgress(endResult.data);
-				setStorageError(
-					endResult.success ? null : (endResult.error ?? null),
-				);
-				return endResult.success;
+				setStorageError(null);
+				return true;
 			}
 
 			setProgress(checkInResult.data);
@@ -219,35 +246,67 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
 	const updateGoalDuration = useCallback((newTargetDays: number): boolean => {
 		const result = updateActiveGoalDuration(newTargetDays);
+
+		if (!result.success) {
+			setStorageError(
+				result.error ?? "Could not update your goal.",
+			);
+			return false;
+		}
+
 		setProgress(result.data);
-		setStorageError(result.success ? null : (result.error ?? null));
+		setStorageError(null);
 		setNow(Date.now());
 
-		return result.success;
+		return true;
 	}, []);
 
 	const breakActiveGoal = useCallback((): boolean => {
 		const result = endActiveGoal();
-		setProgress(result.data);
-		setStorageError(result.success ? null : (result.error ?? null));
 
-		return result.success;
+		if (!result.success) {
+			setStorageError(
+				result.error ?? "Could not end your goal.",
+			);
+			return false;
+		}
+
+		setProgress(result.data);
+		setStorageError(null);
+
+		return true;
 	}, []);
 
 	const updateProfileName = useCallback((name: string): boolean => {
 		const result = updateSavedProfileName(name);
-		setProgress(result.data);
-		setStorageError(result.success ? null : (result.error ?? null));
 
-		return result.success;
+		if (!result.success) {
+			setStorageError(
+				result.error ?? "Could not update your profile name.",
+			);
+			return false;
+		}
+
+		setProgress(result.data);
+		setStorageError(null);
+
+		return true;
 	}, []);
 
 	const resetProgress = useCallback((): boolean => {
 		const result = resetAllProgress();
-		setProgress(result.data);
-		setStorageError(result.success ? null : (result.error ?? null));
 
-		return result.success;
+		if (!result.success) {
+			setStorageError(
+				result.error ?? "Could not reset your progress.",
+			);
+			return false;
+		}
+
+		setProgress(result.data);
+		setStorageError(null);
+
+		return true;
 	}, []);
 
 	const clearStorageError = useCallback(() => {
