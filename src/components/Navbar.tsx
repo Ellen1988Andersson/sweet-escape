@@ -14,7 +14,7 @@ const getLinkClass = ({ isActive }: { isActive: boolean }) =>
 	`focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus) sm:flex-row sm:gap-2 sm:py-2.5 sm:text-xs md:text-sm ` +
 	(isActive
 		? "text-(--color-text-dark)"
-		: "text-(--color-bg-light)/80 hover:bg-(--color-bg-light)/15 hover:text-(--color-bg-light)");
+		: "text-(--color-bg-light) hover:bg-(--color-bg-light)/15 hover:text-(--color-bg-light)");
 
 function Navbar() {
 	return (

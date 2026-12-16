@@ -60,7 +60,7 @@ function GoalSetupStep({
 						onBlur={onNameBlur}
 						placeholder="What's your name?"
 						maxLength={40}
-						className={`w-full cursor-text rounded-xl border-2 bg-(--color-bg-light) px-3.5 py-2.5 text-sm font-semibold text-(--color-text-dark) shadow-[inset_0_2px_0_var(--color-shadow)] placeholder:font-normal placeholder:text-(--color-text-dark)/60 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus) ${
+						className={`w-full cursor-text rounded-xl border-2 bg-(--color-bg-light) px-3.5 py-2.5 text-sm font-semibold text-(--color-text-dark) shadow-[inset_0_2px_0_var(--color-shadow)] placeholder:font-normal placeholder:text-(--color-text-dark)/80 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus) ${
 							isNameInvalid
 								? "border-(--color-danger)"
 								: "border-(--color-border-dark)"

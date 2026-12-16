@@ -46,12 +46,12 @@ function InsightCard({
 					<p className="mt-2 text-lg font-black text-(--color-text-dark)">
 						{value}
 					</p>
-					<p className="mt-0.5 text-xs font-bold text-(--color-text-dark)/80">
+					<p className="mt-0.5 text-xs font-bold text-(--color-text-dark)">
 						{label}
 					</p>
 				</>
 			) : (
-				<p className="mt-2 text-xs font-bold text-(--color-text-dark)/75">
+				<p className="mt-2 text-xs font-bold text-(--color-text-dark)">
 					None logged yet
 				</p>
 			)}

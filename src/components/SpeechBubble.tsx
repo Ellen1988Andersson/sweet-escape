@@ -22,17 +22,17 @@ const variantStyles: Record<
 > = {
 	champagne: {
 		bubble:
-			"border-(--color-speech-bubble-border) bg-(--color-speech-bubble) shadow-(--color-speech-bubble-shadow)",
-		text: "text-(--color-speech-bubble-text) font-semibold",
-		tailBorder: "var(--color-speech-bubble-border)",
-		tailFill: "var(--color-speech-bubble)",
+			"border-(--color-border-dark) bg-(--color-bg-light) shadow-(--color-bg-light-shadow)",
+		text: "text-(--color-text-dark) font-semibold",
+		tailBorder: "var(--color-border-dark)",
+		tailFill: "var(--color-bg-light)",
 	},
 	dragonfruit: {
 		bubble:
-			"border-(--color-speech-bubble-border) bg-(--color-speech-bubble) shadow-(--color-speech-bubble-shadow)",
-		text: "text-(--color-speech-bubble-text) font-semibold",
-		tailBorder: "var(--color-speech-bubble-border)",
-		tailFill: "var(--color-speech-bubble)",
+			"border-(--color-border-dark) bg-(--color-bg-light) shadow-(--color-bg-light-shadow)",
+		text: "text-(--color-text-dark) font-semibold",
+		tailBorder: "var(--color-border-dark)",
+		tailFill: "var(--color-bg-light)",
 	},
 };
 

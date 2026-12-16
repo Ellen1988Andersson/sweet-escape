@@ -100,7 +100,7 @@ function Start() {
 						{activeGoal.targetDays}-day sugar-free goal
 					</h2>
 
-					<p className="text-sm leading-relaxed text-(--color-bg-light)/80">
+					<p className="text-sm leading-relaxed text-(--color-bg-light)">
 						You can only have one active goal at a time. Complete your
 						current goal or adjust it on your Profile page. You can end it
 						under Change Goal to start a new one.

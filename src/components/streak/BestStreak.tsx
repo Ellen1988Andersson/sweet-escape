@@ -28,7 +28,7 @@ function BestStreak({
 					<h2 className="text-3xl font-black tracking-tight text-(--color-bg-light)">
 						{bestStreakLabel}
 					</h2>
-					<p className="mt-1 text-sm font-semibold text-(--color-bg-light)/80">
+					<p className="mt-1 text-sm font-semibold text-(--color-bg-light)">
 						{effectiveBestStreak === 0
 							? "Complete your first day to set a record."
 							: isMatchingRecord

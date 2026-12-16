@@ -29,7 +29,7 @@ function PreviousStreaks({ pastGoals }: PreviousStreaksProps) {
 			{pastGoals.length === 0 ? (
 				<div className="rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) px-4 py-4 text-center text-(--color-text-dark) shadow-(--color-shadow)">
 					<p className="text-sm font-black">No previous goals yet</p>
-					<p className="mt-1 text-xs font-semibold text-(--color-text-dark)/85">
+					<p className="mt-1 text-xs font-semibold text-(--color-text-dark)">
 						Completed or ended goals will appear here with their streak length.
 					</p>
 				</div>
@@ -53,7 +53,7 @@ function PreviousStreaks({ pastGoals }: PreviousStreaksProps) {
 											{isCompleted ? "Completed" : "Ended"}
 										</span>
 									</div>
-									<p className="mt-1 text-xs font-semibold text-(--color-text-dark)/85">
+									<p className="mt-1 text-xs font-semibold text-(--color-text-dark)">
 										Target: {goal.targetDays} days · Started{" "}
 										{formatDisplayDate(goal.startDate)}
 									</p>

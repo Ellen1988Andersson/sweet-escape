@@ -29,7 +29,7 @@ function StreakMilestones({
 							className={`flex h-full flex-col items-center justify-between rounded-2xl border-2 border-b-4 px-3 py-4 text-center transition-all ${
 								unlocked
 									? "border-(--color-border-dark) bg-(--color-bg-light) text-(--color-text-dark) shadow-(--color-shadow)"
-									: "border-(--color-bg-light)/15 bg-(--color-bg-muted)/50 text-(--color-bg-light)/45"
+									: "border-(--color-bg-light)/40 bg-(--color-bg-muted) text-(--color-bg-light) opacity-50"
 							}`}
 						>
 							<AppIcon
@@ -42,7 +42,7 @@ function StreakMilestones({
 								className={
 									unlocked
 										? "text-(--color-icon)!"
-										: "text-(--color-bg-light)/40!"
+										: "text-(--color-bg-light)!"
 								}
 								strongShadow={unlocked}
 							/>
@@ -54,8 +54,8 @@ function StreakMilestones({
 								<p
 									className={`mt-1 text-xs font-bold ${
 										unlocked
-											? "text-(--color-text-dark)/80"
-											: "text-(--color-bg-light)/45"
+											? "text-(--color-text-dark)"
+											: "text-(--color-bg-light)"
 									}`}
 								>
 									{milestone.label}
@@ -73,7 +73,7 @@ function StreakMilestones({
 										Unlocked
 									</span>
 								) : (
-									<span className="text-[10px] font-bold uppercase tracking-wider text-(--color-bg-light)/35">
+									<span className="text-[10px] font-bold uppercase tracking-wider text-(--color-bg-light)">
 										Locked
 									</span>
 								)}

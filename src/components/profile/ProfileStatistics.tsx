@@ -25,28 +25,28 @@ function ProfileStatistics({
 					icon="solar:cup-star-bold"
 					value={effectiveBestStreak}
 					label="Best streak (days)"
-					variant="cream"
+					
 				/>
 
 				<StatTile
 					icon="solar:fire-bold"
 					value={currentStreakDays}
 					label="Current streak"
-					variant="cream"
+					
 				/>
 
 				<StatTile
 					icon="fa6-solid:check"
 					value={totalCheckInsCount}
 					label="Total check-ins"
-					variant="cream"
+					
 				/>
 
 				<StatTile
 					icon="solar:medal-ribbons-star-bold"
 					value={completedGoalsCount}
 					label="Completed goals"
-					variant="cream"
+					
 				/>
 			</div>
 		</LayoutSection>

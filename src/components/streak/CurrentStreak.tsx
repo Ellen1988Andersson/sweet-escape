@@ -36,7 +36,7 @@ function CurrentStreak({
 				<AppIcon icon="solar:fire-bold" size={38} strongShadow />
 			</div>
 
-			<div className="mt-5 flex items-center gap-3 border-t-2 border-(--color-bg-light)/15 pt-4">
+			<div className="mt-5 flex items-center gap-3 border-t-2 border-(--color-bg-light)/20 pt-4">
 				<img
 					src={sugarMessage.image}
 					alt={sugarMessage.alt}

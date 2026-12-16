@@ -131,7 +131,7 @@ function SugarSOS() {
 						Sugar SOS!
 					</h2>
 
-					<p className="mt-1 text-sm text-(--color-bg-light)/80">
+					<p className="mt-1 text-sm text-(--color-bg-light)">
 						You better think twice...
 					</p>
 

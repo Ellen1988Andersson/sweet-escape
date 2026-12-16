@@ -53,7 +53,7 @@ const Home: React.FC = () => {
 						<h2 className="text-lg font-bold text-(--color-bg-light)">
 							Ready to begin?
 						</h2>
-						<p className="mt-1.5 text-sm leading-6 text-(--color-bg-light)/80">
+						<p className="mt-1.5 text-sm leading-6 text-(--color-bg-light)">
 							Choose a sugar-free goal to start tracking your progress
 							and earning XP.
 						</p>
@@ -69,7 +69,7 @@ const Home: React.FC = () => {
 						<h2 className="text-lg font-bold text-(--color-bg-light)">
 							How did today go?
 						</h2>
-						<p className="mt-1.5 text-sm leading-6 text-(--color-bg-light)/80">
+						<p className="mt-1.5 text-sm leading-6 text-(--color-bg-light)">
 							Log your mood and cravings for today to earn +10 XP and keep
 							your momentum going.
 						</p>
@@ -85,7 +85,7 @@ const Home: React.FC = () => {
 						<h2 className="text-lg font-bold text-(--color-bg-light)">
 							Today&apos;s check-in is complete!
 						</h2>
-						<p className="mt-1.5 text-sm leading-6 text-(--color-bg-light)/80">
+						<p className="mt-1.5 text-sm leading-6 text-(--color-bg-light)">
 							Need to adjust something? You can
 							update today&apos;s check-in anytime before midnight.
 						</p>
@@ -115,19 +115,19 @@ const Home: React.FC = () => {
 							}
 							value={hasCheckedInToday ? "Done" : "Pending"}
 							label="Check-in"
-							variant="cream"
+							
 						/>
 						<StatTile
 							icon="solar:fire-bold"
 							value={currentStreakDays}
 							label="Streak days"
-							variant="cream"
+							
 						/>
 						<StatTile
 							icon="solar:stars-bold"
 							value={progress.totalXp}
 							label="Total XP"
-							variant="cream"
+							
 						/>
 					</div>
 				</LayoutSection>

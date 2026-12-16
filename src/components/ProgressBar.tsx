@@ -27,7 +27,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
 
 	const labelStyles = "text-(--color-bg-light)";
 
-	const sublabelStyles = "text-(--color-bg-light)/80";
+	const sublabelStyles = "text-(--color-bg-light)";
 
 	const heightStyles = size === "sm" ? "h-3.5" : "h-4.5";
 

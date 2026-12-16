@@ -33,7 +33,7 @@ function ProfileOverview({
 		>
 			<div className="flex items-center justify-between gap-4 rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) p-4 text-(--color-text-dark) shadow-(--color-shadow)">
 				<div>
-					<p className="text-xs font-black uppercase tracking-wider text-(--color-text-dark)/75">
+					<p className="text-xs font-black uppercase tracking-wider text-(--color-text-dark)">
 						Level {level} · {levelTitle}
 					</p>
 					<p className="mt-1 text-3xl font-black leading-none">
@@ -61,7 +61,7 @@ function ProfileOverview({
 					maxLength={40}
 					aria-invalid={Boolean(nameError)}
 					aria-describedby={nameError ? "profile-name-err" : undefined}
-					className="w-full cursor-text rounded-xl border-2 border-(--color-border-dark) bg-(--color-bg-light) px-3.5 py-2.5 text-sm font-semibold text-(--color-text-dark) shadow-[inset_0_2px_4px_var(--color-shadow)] placeholder:font-normal placeholder:text-(--color-text-dark)/60 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus)"
+					className="w-full cursor-text rounded-xl border-2 border-(--color-border-dark) bg-(--color-bg-light) px-3.5 py-2.5 text-sm font-semibold text-(--color-text-dark) shadow-[inset_0_2px_4px_var(--color-shadow)] placeholder:font-normal placeholder:text-(--color-text-dark)/80 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus)"
 				/>
 
 				{nameError && (
