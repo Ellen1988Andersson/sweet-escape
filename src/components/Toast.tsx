@@ -15,7 +15,7 @@ function Toast({
 	open,
 	message,
 	icon = "fa6-solid:check",
-	duration = 2500,
+	duration = 4000,
 	onClose,
 }: ToastProps) {
 	const { theme } = useTheme();

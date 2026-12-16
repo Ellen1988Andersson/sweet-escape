@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { AppIcon } from "./AppIcon";
 import Card from "./Card";
@@ -10,23 +10,91 @@ interface ModalProps {
 	children: ReactNode;
 }
 
-function Modal({ onClose, labelledBy, className = "", children }: ModalProps) {
+function Modal({
+	onClose,
+	labelledBy,
+	className = "",
+	children,
+}: ModalProps) {
+	const dialogRef = useRef<HTMLDivElement>(null);
+
 	useEffect(() => {
+		const dialog = dialogRef.current;
+		if (!dialog) return;
+
+		const previouslyFocusedElement = document.activeElement as HTMLElement;
+
+		const getFocusableElements = () => {
+			return Array.from(
+				dialog.querySelectorAll<HTMLElement>(
+					'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+				),
+			).filter(
+				(element) =>
+					element.getAttribute("aria-hidden") !== "true" &&
+					element.offsetParent !== null,
+			);
+		};
+
+		const focusableElements = getFocusableElements();
+		focusableElements[0]?.focus();
+
 		function handleKeyDown(event: KeyboardEvent) {
 			if (event.key === "Escape") {
+				event.preventDefault();
 				onClose();
+				return;
+			}
+
+			if (event.key !== "Tab") return;
+
+			const elements = getFocusableElements();
+
+			if (elements.length === 0) {
+				event.preventDefault();
+				dialog?.focus();
+				return;
+			}
+
+			const firstElement = elements[0];
+			const lastElement = elements[elements.length - 1];
+			const activeElement = document.activeElement;
+
+			if (event.shiftKey) {
+				if (
+					activeElement === firstElement ||
+					!dialog?.contains(activeElement)
+				) {
+					event.preventDefault();
+					lastElement.focus();
+				}
+			} else if (
+				activeElement === lastElement ||
+				!dialog?.contains(activeElement)
+			) {
+				event.preventDefault();
+				firstElement.focus();
 			}
 		}
 
-		window.addEventListener("keydown", handleKeyDown);
-		return () => window.removeEventListener("keydown", handleKeyDown);
+		document.addEventListener("keydown", handleKeyDown);
+
+		return () => {
+			document.removeEventListener("keydown", handleKeyDown);
+
+			if (previouslyFocusedElement?.isConnected) {
+				previouslyFocusedElement.focus();
+			}
+		};
 	}, [onClose]);
 
 	return (
 		<div
+			ref={dialogRef}
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby={labelledBy}
+			tabIndex={-1}
 			onClick={(event) => {
 				if (event.target === event.currentTarget) {
 					onClose();
