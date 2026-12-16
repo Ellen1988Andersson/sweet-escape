@@ -1,6 +1,7 @@
 import {
-	MS_PER_DAY,
 	MS_PER_MINUTE,
+	addDays,
+	diffCalendarDays,
 	parseToLocalStartOfDay,
 	toLocalDateKey,
 } from "./date";
@@ -30,12 +31,9 @@ export function calculateJourneyProgress(
 	goalDays: number,
 	now: number = Date.now(),
 ): JourneyProgress {
-	const periodStartMidnight = parseToLocalStartOfDay(startDate);
-	const periodStartMidnightMs = periodStartMidnight
-		? periodStartMidnight.getTime()
-		: Number.NaN;
+	const periodStart = parseToLocalStartOfDay(startDate);
 
-	if (Number.isNaN(periodStartMidnightMs) || goalDays <= 0) {
+	if (!periodStart || goalDays <= 0 || !Number.isFinite(goalDays)) {
 		return {
 			completedDays: 0,
 			goalDays: Math.max(0, goalDays),
@@ -50,13 +48,11 @@ export function calculateJourneyProgress(
 		};
 	}
 
-	if (now < periodStartMidnightMs) {
-		const remainingUntilStartMs = Math.max(0, periodStartMidnightMs - now);
+	if (now < periodStart.getTime()) {
+		const remainingUntilStartMs = periodStart.getTime() - now;
 		const totalMinutesUntilStart = Math.ceil(
 			remainingUntilStartMs / MS_PER_MINUTE,
 		);
-		const startsInHours = Math.floor(totalMinutesUntilStart / 60);
-		const startsInMinutes = totalMinutesUntilStart % 60;
 
 		return {
 			completedDays: 0,
@@ -67,29 +63,25 @@ export function calculateJourneyProgress(
 			minutesLeft: 0,
 			isGoalCompleted: false,
 			hasStarted: false,
-			startsInHours,
-			startsInMinutes,
+			startsInHours: Math.floor(totalMinutesUntilStart / 60),
+			startsInMinutes: totalMinutesUntilStart % 60,
 		};
 	}
 
 	const nowDate = new Date(now);
-	const startOfCurrentDayMs = new Date(
+	const startOfCurrentDay = new Date(
 		nowDate.getFullYear(),
 		nowDate.getMonth(),
 		nowDate.getDate(),
-		0,
-		0,
-		0,
-		0,
-	).getTime();
-	const nextMidnightMs = startOfCurrentDayMs + MS_PER_DAY;
-
-	const elapsedCalendarDays = Math.max(
-		0,
-		Math.floor((startOfCurrentDayMs - periodStartMidnightMs) / MS_PER_DAY),
 	);
 
-	if (elapsedCalendarDays >= goalDays) {
+	// Use calendar days instead of fixed 24-hour periods.
+	const completedDays = Math.max(
+		0,
+		diffCalendarDays(periodStart, startOfCurrentDay),
+	);
+
+	if (completedDays >= goalDays) {
 		return {
 			completedDays: goalDays,
 			goalDays,
@@ -104,30 +96,34 @@ export function calculateJourneyProgress(
 		};
 	}
 
-	const completedDays = elapsedCalendarDays;
+	const nextMidnight = addDays(startOfCurrentDay, 1);
+	const dayDurationMs =
+		nextMidnight.getTime() - startOfCurrentDay.getTime();
+	const elapsedInCurrentDay = now - startOfCurrentDay.getTime();
+
 	const goalPercentage = Math.min(
 		100,
 		Math.round((completedDays / goalDays) * 100),
 	);
 
-	const elapsedInCurrentDay = Math.max(0, now - startOfCurrentDayMs);
 	const dailyPercentage = Math.min(
 		100,
-		Math.max(0, Math.floor((elapsedInCurrentDay / MS_PER_DAY) * 100)),
+		Math.max(
+			0,
+			Math.floor((elapsedInCurrentDay / dayDurationMs) * 100),
+		),
 	);
 
-	const remainingMs = Math.max(0, nextMidnightMs - now);
+	const remainingMs = Math.max(0, nextMidnight.getTime() - now);
 	const totalRemainingMinutes = Math.ceil(remainingMs / MS_PER_MINUTE);
-	const hoursLeft = Math.floor(totalRemainingMinutes / 60);
-	const minutesLeft = totalRemainingMinutes % 60;
 
 	return {
 		completedDays,
 		goalDays,
 		goalPercentage,
 		dailyPercentage,
-		hoursLeft,
-		minutesLeft,
+		hoursLeft: Math.floor(totalRemainingMinutes / 60),
+		minutesLeft: totalRemainingMinutes % 60,
 		isGoalCompleted: false,
 		hasStarted: true,
 		startsInHours: 0,
@@ -173,12 +169,10 @@ export function getCurrentWeekCalendar(
 			periodStartMs <= dayStart.getTime() &&
 			endMs >= nextDayMidnight.getTime();
 
-		const isCompleted = hasMidnightPassed && wasActiveDuringDay;
-
 		return {
 			label,
 			dateKey: toLocalDateKey(dayStart),
-			isCompleted,
+			isCompleted: hasMidnightPassed && wasActiveDuringDay,
 			isToday,
 		};
 	});

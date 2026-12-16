@@ -17,7 +17,7 @@ import {
 	updateSavedProfileName,
 } from "../utils/storage";
 import { calculateJourneyProgress } from "../utils/progress";
-import { MS_PER_DAY, toLocalDateKey } from "../utils/date";
+import { addDays, toLocalDateKey } from "../utils/date";
 import Toast from "../components/Toast";
 import {
 	ProgressContext,
@@ -137,7 +137,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 				0,
 				0,
 			);
-			const endDate = new Date(startDate.getTime() + targetDays * MS_PER_DAY);
+			const endDate = addDays(startDate, targetDays);
 
 			const newGoal: SugarFreeGoal = {
 				id: crypto.randomUUID(),
