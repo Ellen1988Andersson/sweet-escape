@@ -6,6 +6,7 @@ import type {
 } from "../types/tracker";
 import { addDays } from "./date";
 import { calculateJourneyProgress } from "./progress";
+import { normalizeProgress } from "./validation";
 
 const STORAGE_KEY = "sweet_escape_progress_v1";
 
@@ -31,7 +32,7 @@ function getStorageErrorMessage(error: unknown): string {
 	return "An unexpected storage error occurred.";
 }
 
-// Loads user progress from localStorage with safe fallbacks
+// Loads and validates user progress from localStorage
 export function loadProgress(): StorageResult<UserProgress> {
 	let raw: string | null;
 
@@ -50,20 +51,20 @@ export function loadProgress(): StorageResult<UserProgress> {
 	}
 
 	try {
-		const parsed = JSON.parse(raw) as Partial<UserProgress>;
+		const parsed: unknown = JSON.parse(raw);
 
-		const normalized: UserProgress = {
-			...DEFAULT_PROGRESS,
-			...parsed,
-			profileName:
-				typeof parsed.profileName === "string" ? parsed.profileName : "",
-			pastGoals: Array.isArray(parsed.pastGoals) ? parsed.pastGoals : [],
-			checkIns: Array.isArray(parsed.checkIns) ? parsed.checkIns : [],
-			totalXp: typeof parsed.totalXp === "number" ? parsed.totalXp : 0,
-			bestStreak: typeof parsed.bestStreak === "number" ? parsed.bestStreak : 0,
+		if (
+			typeof parsed !== "object" ||
+			parsed === null ||
+			Array.isArray(parsed)
+		) {
+			throw new Error("Invalid saved data structure");
+		}
+
+		return {
+			success: true,
+			data: normalizeProgress(parsed),
 		};
-
-		return { success: true, data: normalized };
 	} catch {
 		try {
 			localStorage.removeItem(STORAGE_KEY);

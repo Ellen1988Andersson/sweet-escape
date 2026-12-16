@@ -51,7 +51,7 @@ function CheckInComplete({
 				if (currentXp >= totalXp && countTimer !== undefined) {
 					window.clearInterval(countTimer);
 				}
-			}, Math.max(25, 350 / difference));
+			}, Math.max(50, 800 / difference));
 		}, 420);
 
 		return () => {
@@ -82,21 +82,21 @@ function CheckInComplete({
 					<div className="grid grid-cols-2 gap-3">
 						{/* Streak card */}
 						<div className="rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-(--color-shadow)">
-							<p className="text-[11px] font-black uppercase tracking-wider text-(--color-badge-text)/75">
+							<p className="text-[11px] font-black uppercase tracking-wider text-(--color-badge-text)">
 								{wasBroken ? "Previous streak" : "Current streak"}
 							</p>
 							<p className="mt-1.5 text-3xl font-black leading-none">
 								{formatDays(displayedStreak)}
 							</p>
-							<p className="mt-1.5 text-xs font-semibold text-(--color-badge-text)/80">
+							<p className="mt-1.5 text-xs font-semibold text-(--color-badge-text)">
 								Best streak: {formatDays(effectiveBestStreak)}
 							</p>
 						</div>
 
 						{/* XP reward card */}
 						<div className="relative rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-(--color-shadow)">
-							<p className="text-[11px] font-black uppercase tracking-wider text-(--color-badge-text)/75">
-								{isAlreadyClaimed ? "Total XP" : "Your XP"}
+							<p className="text-[11px] font-black uppercase tracking-wider text-(--color-badge-text)">
+								Total XP
 							</p>
 
 							{shouldAnimateXp && (
@@ -136,10 +136,12 @@ function CheckInComplete({
 							>
 								{displayedXp} XP
 							</p>
-							<p className="mt-1.5 text-xs font-semibold text-(--color-badge-text)/80">
+							<p className="mt-1.5 text-xs font-semibold text-(--color-badge-text)">
 								{isAlreadyClaimed
 									? "Today's +10 XP already added"
-									: `Total: ${totalXp} XP`}
+									: wasUpdated
+										? "Your check-in has been updated"
+										: `+${xpEarned} XP earned today`}
 							</p>
 						</div>
 					</div>
