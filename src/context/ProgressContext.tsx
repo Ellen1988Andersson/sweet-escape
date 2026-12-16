@@ -172,7 +172,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
 	const submitCheckIn = useCallback(
 		(input: CheckInInput): boolean => {
-			const goalId = progress.activeGoal?.id ?? "no-active-goal";
+			// Check-ins require an active goal.
+			if (!progress.activeGoal) {
+				return false;
+			}
+
+			const goalId = progress.activeGoal.id;
 
 			const checkIn: DailyCheckIn = {
 				id: crypto.randomUUID(),
@@ -195,7 +200,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 				return false;
 			}
 
-			if (!input.stayedSugarFree && progress.activeGoal) {
+			if (!input.stayedSugarFree) {
 				const endResult = endActiveGoal();
 				setProgress(endResult.data);
 				setStorageError(

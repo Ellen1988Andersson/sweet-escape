@@ -9,6 +9,7 @@ import StepProgressBar from "../components/StepProgressBar";
 import ChoiceCard from "../ChoiceCard";
 import CheckInComplete from "../components/check-in/CheckInComplete";
 import BreakStreakConfirmation from "../components/check-in/BreakStreakConfirmation";
+import NoActiveGoal from "../components/progress/NoActiveGoal";
 import { useProgress } from "../hooks/useProgress";
 import {
 	MOOD_OPTIONS,
@@ -84,6 +85,7 @@ function CheckIn() {
 
 	const selectedTrackOption =
 		TRACK_OPTIONS.find((opt) => opt.value === trackChoice) ?? null;
+
 	const isBreakingGoal =
 		selectedTrackOption !== null &&
 		!selectedTrackOption.stayedSugarFree &&
@@ -95,7 +97,7 @@ function CheckIn() {
 		(step === 3 && craving !== null);
 
 	function handleStartUpdateCheckIn() {
-		if (!todaysCheckIn) return;
+		if (!todaysCheckIn || !progress.activeGoal) return;
 
 		setMood(todaysCheckIn.mood);
 		setTrackChoice(
@@ -125,12 +127,10 @@ function CheckIn() {
 
 		if (!ok) return;
 
-		if (!selectedTrackOption.stayedSugarFree) {
+		if (brokeActiveGoal) {
 			setBrokenStreakDays(priorStreak);
 		}
-		setDidBreakGoal(
-			brokeActiveGoal || !selectedTrackOption.stayedSugarFree,
-		);
+		setDidBreakGoal(brokeActiveGoal);
 		setEarnedXpThisSubmit(alreadyCheckedInBefore ? 0 : 10);
 		setWasUpdatedSubmit(wasEditing || alreadyCheckedInBefore);
 		setShowBreakConfirmation(false);
@@ -228,13 +228,16 @@ function CheckIn() {
 					</div>
 
 					<div className="mt-6 flex flex-wrap items-center justify-end gap-2.5">
-						<Button
-							type="button"
-							variant="secondary"
-							onClick={handleStartUpdateCheckIn}
-						>
-							UPDATE CHECK-IN
-						</Button>
+						{progress.activeGoal && (
+							<Button
+								type="button"
+								variant="secondary"
+								onClick={handleStartUpdateCheckIn}
+							>
+								UPDATE CHECK-IN
+							</Button>
+						)}
+
 						{!progress.activeGoal ? (
 							<Button to="/start" variant="primary">
 								START NEW GOAL
@@ -252,7 +255,9 @@ function CheckIn() {
 
 	if (completed && selectedTrackOption) {
 		const wasBroken = didBreakGoal;
-		const displayedStreak = wasBroken ? brokenStreakDays : currentStreakDays;
+		const displayedStreak = wasBroken
+			? brokenStreakDays
+			: currentStreakDays;
 
 		return (
 			<CheckInComplete
@@ -263,6 +268,18 @@ function CheckIn() {
 				effectiveBestStreak={effectiveBestStreak}
 				totalXp={progress.totalXp}
 			/>
+		);
+	}
+
+	// Check-ins require an active goal.
+	if (!progress.activeGoal) {
+		return (
+			<PageLayout
+				title="Daily Check-In"
+				subtitle="Check-ins are available while you have an active goal."
+			>
+				<NoActiveGoal />
+			</PageLayout>
 		);
 	}
 
