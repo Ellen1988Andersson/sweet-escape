@@ -10,8 +10,8 @@ const navItems = [
 ];
 
 const getLinkClass = ({ isActive }: { isActive: boolean }) =>
-	`group relative flex flex-1 flex-col items-center justify-center gap-1 rounded-full py-2 text-[11px] font-extrabold tracking-wide transition-colors duration-200 ` +
-	`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-icon) sm:flex-row sm:gap-2 sm:py-2.5 sm:text-xs md:text-sm ` +
+	`group relative flex flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-full py-2 text-[11px] font-extrabold tracking-wide transition-colors duration-200 ` +
+	`focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus) sm:flex-row sm:gap-2 sm:py-2.5 sm:text-xs md:text-sm ` +
 	(isActive
 		? "text-(--color-badge-text)"
 		: "text-(--color-badge)/80 hover:bg-(--color-badge)/15 hover:text-(--color-badge)");

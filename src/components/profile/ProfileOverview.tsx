@@ -61,7 +61,7 @@ function ProfileOverview({
 					maxLength={40}
 					aria-invalid={Boolean(nameError)}
 					aria-describedby={nameError ? "profile-name-err" : undefined}
-					className="w-full rounded-xl border-2 border-(--color-primary-dark) bg-(--color-badge) px-3.5 py-2.5 text-sm font-semibold text-(--color-badge-text) shadow-[inset_0_2px_4px_var(--color-shadow)] placeholder:font-normal placeholder:text-(--color-badge-text)/60 focus:border-(--color-primary) focus:outline-none"
+					className="w-full cursor-text rounded-xl border-2 border-(--color-primary-dark) bg-(--color-badge) px-3.5 py-2.5 text-sm font-semibold text-(--color-badge-text) shadow-[inset_0_2px_4px_var(--color-shadow)] placeholder:font-normal placeholder:text-(--color-badge-text)/60 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus)"
 				/>
 
 				{nameError && (

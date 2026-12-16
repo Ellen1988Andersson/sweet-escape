@@ -1,4 +1,4 @@
-import AppIcon from "./components/AppIcon";
+import AppIcon from "./AppIcon";
 
 interface ChoiceCardProps {
 	imageSrc?: string;
@@ -20,7 +20,7 @@ function ChoiceCard({
 			type="button"
 			onClick={onClick}
 			aria-pressed={selected}
-			className={`relative flex h-full w-full cursor-pointer flex-col items-center justify-between gap-2.5 rounded-3xl border-2 border-b-[5px] p-3.5 text-center transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-icon) ${
+			className={`relative flex h-full w-full cursor-pointer flex-col items-center justify-between gap-2.5 rounded-3xl border-2 border-b-[5px] p-3.5 text-center transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus) ${
 				selected
 					? "border-(--color-icon) bg-(--color-icon) text-(--color-primary-dark) shadow-(--color-shadow)"
 					: "border-(--color-primary-dark) bg-(--color-badge) text-(--color-badge-text) shadow-(--color-shadow) hover:border-(--color-icon)"

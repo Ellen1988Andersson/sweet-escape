@@ -110,7 +110,7 @@ function Modal({
 					type="button"
 					onClick={onClose}
 					aria-label="Close dialog"
-					className="absolute right-3 top-3 p-1 text-(--color-badge) transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-focus)"
+					className="absolute right-3 top-3 cursor-pointer p-1 text-(--color-badge) transition-opacity hover:opacity-70 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus)"
 				>
 					<AppIcon
 						icon="solar:close-linear"

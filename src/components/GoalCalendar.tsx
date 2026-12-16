@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Icon } from "@iconify/react";
 import AppIcon from "./AppIcon";
+import Button from "./Button";
 import {
 	addDays,
 	diffCalendarDays,
@@ -146,38 +147,43 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
 		<div className="mt-4 rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-3.5 text-(--color-badge-text) shadow-(--color-shadow)">
 			{/* Month navigation header */}
 			<div className="flex items-center justify-between gap-2 pb-3">
-				<button
+				<Button
 					type="button"
+					size="icon"
+					variant="primary"
 					onClick={handlePrevMonth}
-					aria-label="Previous month"
-					className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-b-[3px] border-(--color-primary-dark) bg-(--color-primary) text-(--color-badge) transition active:translate-y-0.5 hover:opacity-90"
+					ariaLabel="Previous month"
+					className="h-9 w-9 shrink-0 rounded-xl border-2 border-b-[3px] border-(--color-primary-dark) bg-(--color-primary) text-(--color-badge) transition active:translate-y-0.5 hover:opacity-90"
 				>
 					<Icon icon="solar:alt-arrow-left-bold" width={18} height={18} />
-				</button>
+				</Button>
 
-				<div className="flex items-center gap-2">
-					<h3 className="text-sm font-black tracking-wide text-(--color-badge-text) sm:text-base">
+				<div className="flex min-w-0 flex-col items-center gap-1">
+					<h3 className="text-center text-sm font-black tracking-wide text-(--color-badge-text) sm:text-base">
 						{monthLabel}
 					</h3>
+
 					{!isViewingGoalMonth && (
 						<button
 							type="button"
 							onClick={handleJumpToGoalStart}
-							className="rounded-lg border-2 border-(--color-primary-dark) bg-(--color-primary) px-2 py-0.5 text-[11px] font-extrabold text-(--color-badge) hover:opacity-90"
+							className="cursor-pointer text-(--color-primary) underline underline-offset-2 transition-opacity hover:opacity-75 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-focus)"
 						>
-							Goal start
+							Back to goal start
 						</button>
 					)}
 				</div>
 
-				<button
+				<Button
 					type="button"
+					size="icon"
+					variant="primary"
 					onClick={handleNextMonth}
-					aria-label="Next month"
-					className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-b-[3px] border-(--color-primary-dark) bg-(--color-primary) text-(--color-badge) transition active:translate-y-0.5 hover:opacity-90"
+					ariaLabel="Next month"
+					className="h-9 w-9 shrink-0 rounded-xl border-2 border-b-[3px] border-(--color-primary-dark) bg-(--color-primary) text-(--color-badge) transition active:translate-y-0.5 hover:opacity-90"
 				>
 					<Icon icon="solar:alt-arrow-right-bold" width={18} height={18} />
-				</button>
+				</Button>
 			</div>
 
 			{/* Weekday headers */}

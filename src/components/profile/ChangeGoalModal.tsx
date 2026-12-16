@@ -1,8 +1,7 @@
-
 import Modal from "../Modal";
 import Button from "../Button";
 import SpeechBubble from "../SpeechBubble";
-import ChoiceCard from "../../ChoiceCard";
+import ChoiceCard from "../ChoiceCard";
 import { GOAL_OPTIONS } from "../../constants/goalOptions";
 import { formatDays } from "../../utils/formatPlural";
 
@@ -98,7 +97,7 @@ function ChangeGoalModal({
 						<button
 							type="button"
 							onClick={onStartConfirmEndGoal}
-							className="cursor-pointer text-xs font-extrabold text-(--color-badge) underline underline-offset-4 hover:opacity-80"
+							className="cursor-pointer text-xs font-extrabold text-(--color-badge) underline underline-offset-4 hover:opacity-80 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus)"
 						>
 							Or end current goal
 						</button>

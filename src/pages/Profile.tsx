@@ -180,7 +180,7 @@ function Profile() {
 					<button
 						type="button"
 						onClick={() => setShowResetModal(true)}
-						className="cursor-pointer text-xs font-extrabold text-(--color-badge) underline underline-offset-4 hover:text-(--color-badge)/80"
+						className="cursor-pointer text-xs font-extrabold text-(--color-badge) underline underline-offset-4 hover:text-(--color-badge)/80 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus)"
 					>
 						Reset all progress
 					</button>

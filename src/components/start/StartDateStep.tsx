@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from "motion/react";
 
 import { LayoutSection } from "../PageLayout";
 import Button from "../Button";
-import ChoiceCard from "../../ChoiceCard";
+import ChoiceCard from "../ChoiceCard";
 import SpeechBubble from "../SpeechBubble";
 
 interface StartDateStepProps {
