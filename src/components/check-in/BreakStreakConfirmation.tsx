@@ -15,11 +15,11 @@ function BreakStreakConfirmation({
 		<Modal
 			onClose={onCancel}
 			labelledBy="break-streak-modal-title"
-			className="text-center shadow-[inset_0_2px_0_var(--color-badge),0_16px_32px_var(--color-shadow)]"
+			className="text-center shadow-[inset_0_2px_0_var(--color-bg-light),0_16px_32px_var(--color-shadow)]"
 		>
 			<h3
 				id="break-streak-modal-title"
-				className="text-xl font-black text-(--color-badge)"
+				className="text-xl font-black text-(--color-bg-light)"
 			>
 				End your current streak?
 			</h3>

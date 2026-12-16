@@ -14,8 +14,8 @@ export function AppIcon({
 	strongShadow = false,
 }: AppIconProps) {
 	const shadowClass = strongShadow
-		? "drop-shadow-[0_2px_0_var(--color-primary-dark)]"
-		: "drop-shadow-[0_1.5px_0_var(--color-primary-dark)]";
+		? "drop-shadow-[0_2px_0_var(--color-border-dark)]"
+		: "drop-shadow-[0_1.5px_0_var(--color-border-dark)]";
 
 	return (
 		<Icon

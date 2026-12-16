@@ -27,14 +27,6 @@ export interface DailyCheckIn {
   createdAt: string; // ISO timestamp
 }
 
-export interface StreakRecord {
-  goalId: string;
-  days: number;
-  startDate: string;
-  endDate: string;
-  isCompleted: boolean;
-}
-
 export interface UserProgress {
   profileName: string;
   activeGoal: SugarFreeGoal | null;

@@ -31,9 +31,9 @@ function ProfileOverview({
 			badgeVariant="champagne"
 			variant="emeraldInk"
 		>
-			<div className="flex items-center justify-between gap-4 rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-(--color-shadow)">
+			<div className="flex items-center justify-between gap-4 rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) p-4 text-(--color-text-dark) shadow-(--color-shadow)">
 				<div>
-					<p className="text-xs font-black uppercase tracking-wider text-(--color-badge-text)/75">
+					<p className="text-xs font-black uppercase tracking-wider text-(--color-text-dark)/75">
 						Level {level} · {levelTitle}
 					</p>
 					<p className="mt-1 text-3xl font-black leading-none">
@@ -47,7 +47,7 @@ function ProfileOverview({
 			<form onSubmit={onSaveName} className="mt-5 space-y-2.5">
 				<label
 					htmlFor="profile-display-name"
-					className="block text-sm font-bold text-(--color-badge)"
+					className="block text-sm font-bold text-(--color-bg-light)"
 				>
 					Name
 				</label>
@@ -57,18 +57,18 @@ function ProfileOverview({
 					type="text"
 					value={nameInput}
 					onChange={(e) => onNameChange(e.target.value)}
-					placeholder="Your name"
+					placeholder="What's your name?"
 					maxLength={40}
 					aria-invalid={Boolean(nameError)}
 					aria-describedby={nameError ? "profile-name-err" : undefined}
-					className="w-full cursor-text rounded-xl border-2 border-(--color-primary-dark) bg-(--color-badge) px-3.5 py-2.5 text-sm font-semibold text-(--color-badge-text) shadow-[inset_0_2px_4px_var(--color-shadow)] placeholder:font-normal placeholder:text-(--color-badge-text)/60 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus)"
+					className="w-full cursor-text rounded-xl border-2 border-(--color-border-dark) bg-(--color-bg-light) px-3.5 py-2.5 text-sm font-semibold text-(--color-text-dark) shadow-[inset_0_2px_4px_var(--color-shadow)] placeholder:font-normal placeholder:text-(--color-text-dark)/60 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus)"
 				/>
 
 				{nameError && (
 					<p
 						id="profile-name-err"
 						role="alert"
-						className="text-xs font-bold text-(--color-badge)"
+						className="text-xs font-bold text-(--color-bg-light)"
 					>
 						{nameError}
 					</p>

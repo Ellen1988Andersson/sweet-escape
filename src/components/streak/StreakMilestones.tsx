@@ -15,7 +15,7 @@ function StreakMilestones({
 			badgeVariant="champagne"
 			variant="emeraldInk"
 		>
-			<h2 className="text-lg font-black text-(--color-badge)">
+			<h2 className="text-lg font-black text-(--color-bg-light)">
 				Streak milestones
 			</h2>
 
@@ -28,8 +28,8 @@ function StreakMilestones({
 							key={milestone.days}
 							className={`flex h-full flex-col items-center justify-between rounded-2xl border-2 border-b-4 px-3 py-4 text-center transition-all ${
 								unlocked
-									? "border-(--color-primary-dark) bg-(--color-badge) text-(--color-badge-text) shadow-(--color-shadow)"
-									: "border-(--color-badge)/15 bg-(--color-primary-light)/50 text-(--color-badge)/45"
+									? "border-(--color-border-dark) bg-(--color-bg-light) text-(--color-text-dark) shadow-(--color-shadow)"
+									: "border-(--color-bg-light)/15 bg-(--color-bg-muted)/50 text-(--color-bg-light)/45"
 							}`}
 						>
 							<AppIcon
@@ -42,7 +42,7 @@ function StreakMilestones({
 								className={
 									unlocked
 										? "text-(--color-icon)!"
-										: "text-(--color-badge)/40!"
+										: "text-(--color-bg-light)/40!"
 								}
 								strongShadow={unlocked}
 							/>
@@ -54,8 +54,8 @@ function StreakMilestones({
 								<p
 									className={`mt-1 text-xs font-bold ${
 										unlocked
-											? "text-(--color-badge-text)/80"
-											: "text-(--color-badge)/45"
+											? "text-(--color-text-dark)/80"
+											: "text-(--color-bg-light)/45"
 									}`}
 								>
 									{milestone.label}
@@ -64,7 +64,7 @@ function StreakMilestones({
 
 							<div className="mt-2.5 flex min-h-5 items-center justify-center">
 								{unlocked ? (
-									<span className="inline-flex items-center gap-1 rounded-full bg-(--color-primary) px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-(--color-badge)">
+									<span className="inline-flex items-center gap-1 rounded-full bg-(--color-bg-dark) px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-(--color-bg-light)">
 										<AppIcon
 											icon="fa6-solid:check"
 											size={11}
@@ -73,7 +73,7 @@ function StreakMilestones({
 										Unlocked
 									</span>
 								) : (
-									<span className="text-[10px] font-bold uppercase tracking-wider text-(--color-badge)/35">
+									<span className="text-[10px] font-bold uppercase tracking-wider text-(--color-bg-light)/35">
 										Locked
 									</span>
 								)}

@@ -35,7 +35,7 @@ function StartDateStep({
 				className="space-y-5"
 			>
 				<div>
-					<h2 className="text-lg font-black text-(--color-badge)">
+					<h2 className="text-lg font-black text-(--color-bg-light)">
 						Have you had any sugar or snacks today?
 					</h2>
 
@@ -89,7 +89,7 @@ function StartDateStep({
 				{errorMessage && (
 					<p
 						role="alert"
-						className="rounded-xl border-2 border-(--color-primary-dark) bg-(--color-primary) px-4 py-3 text-sm font-bold text-(--color-badge)"
+						className="rounded-xl border-2 border-(--color-border-dark) bg-(--color-bg-dark) px-4 py-3 text-sm font-bold text-(--color-bg-light)"
 					>
 						{errorMessage}
 					</p>

@@ -18,13 +18,13 @@ function ProfileCurrentGoal({
 }: ProfileCurrentGoalProps) {
 	return (
 		<div className="space-y-4">
-			<div className="rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]">
+			<div className="rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) p-4 text-(--color-text-dark) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]">
 				<div className="flex items-start justify-between gap-3">
 					<div>
 						<h2 className="mt-1 text-xl font-black">
 							{targetDays}-day sugar-free goal
 						</h2>
-						<p className="mt-1 text-xs font-semibold text-(--color-badge-text)/80">
+						<p className="mt-1 text-xs font-semibold text-(--color-text-dark)/80">
 							Started {formattedStartDate} · {completedDays} / {goalDays} days
 							completed
 						</p>

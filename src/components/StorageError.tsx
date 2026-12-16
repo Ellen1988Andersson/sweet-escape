@@ -55,13 +55,13 @@ function StorageError({ error, onDismiss }: StorageErrorProps) {
 				/>
 				<h2
 					id="storage-error-title"
-					className="text-xl font-black text-(--color-badge)"
+					className="text-xl font-black text-(--color-bg-light)"
 				>
 					{title}
 				</h2>
 			</div>
 
-			<p className="mt-3 text-sm leading-relaxed text-(--color-badge)">
+			<p className="mt-3 text-sm leading-relaxed text-(--color-bg-light)">
 				{description}
 			</p>
 		</Modal>

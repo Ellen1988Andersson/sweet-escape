@@ -28,7 +28,7 @@ function InsightCard({
 	hasData,
 }: InsightCardProps) {
 	return (
-		<div className="flex flex-col items-center rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) px-3 py-4 text-center text-(--color-badge-text) shadow-(--color-shadow)">
+		<div className="flex flex-col items-center rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) px-3 py-4 text-center text-(--color-text-dark) shadow-(--color-shadow)">
 			<div className="flex h-14 w-14 items-center justify-center">
 				{imageSrc ? (
 					<img
@@ -43,15 +43,15 @@ function InsightCard({
 
 			{hasData ? (
 				<>
-					<p className="mt-2 text-lg font-black text-(--color-badge-text)">
+					<p className="mt-2 text-lg font-black text-(--color-text-dark)">
 						{value}
 					</p>
-					<p className="mt-0.5 text-xs font-bold text-(--color-badge-text)/80">
+					<p className="mt-0.5 text-xs font-bold text-(--color-text-dark)/80">
 						{label}
 					</p>
 				</>
 			) : (
-				<p className="mt-2 text-xs font-bold text-(--color-badge-text)/75">
+				<p className="mt-2 text-xs font-bold text-(--color-text-dark)/75">
 					None logged yet
 				</p>
 			)}
@@ -73,7 +73,7 @@ function WeeklyInsights({
 			badgeVariant="champagne"
 			variant="emeraldInk"
 		>
-			<h2 className="text-lg font-black text-(--color-badge)">
+			<h2 className="text-lg font-black text-(--color-bg-light)">
 				How you&apos;ve been feeling
 			</h2>
 

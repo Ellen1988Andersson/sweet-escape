@@ -19,7 +19,7 @@ function ResetProgressModal({
 		>
 			<h3
 				id="reset-all-modal-title"
-				className="text-xl font-black text-(--color-badge)"
+				className="text-xl font-black text-(--color-bg-light)"
 			>
 				Reset all progress?
 			</h3>

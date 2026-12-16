@@ -81,21 +81,21 @@ function CheckInComplete({
 				>
 					<div className="grid grid-cols-2 gap-3">
 						{/* Streak card */}
-						<div className="rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-(--color-shadow)">
-							<p className="text-[11px] font-black uppercase tracking-wider text-(--color-badge-text)">
+						<div className="rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) p-4 text-(--color-text-dark) shadow-(--color-shadow)">
+							<p className="text-[11px] font-black uppercase tracking-wider text-(--color-text-dark)">
 								{wasBroken ? "Previous streak" : "Current streak"}
 							</p>
 							<p className="mt-1.5 text-3xl font-black leading-none">
 								{formatDays(displayedStreak)}
 							</p>
-							<p className="mt-1.5 text-xs font-semibold text-(--color-badge-text)">
+							<p className="mt-1.5 text-xs font-semibold text-(--color-text-dark">
 								Best streak: {formatDays(effectiveBestStreak)}
 							</p>
 						</div>
 
 						{/* XP reward card */}
-						<div className="relative rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) p-4 text-(--color-badge-text) shadow-(--color-shadow)">
-							<p className="text-[11px] font-black uppercase tracking-wider text-(--color-badge-text)">
+						<div className="relative rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) p-4 text-(--color-text-dark) shadow-(--color-shadow)">
+							<p className="text-[11px] font-black uppercase tracking-wider text-(--color-text-dark)">
 								Total XP
 							</p>
 
@@ -116,7 +116,7 @@ function CheckInComplete({
 										times: [0, 0.2, 0.65, 1],
 										ease: "easeInOut",
 									}}
-									className="pointer-events-none absolute left-1/2 top-12 z-10 -translate-x-1/2 whitespace-nowrap text-xl font-black text-(--color-primary) drop-shadow-sm"
+									className="pointer-events-none absolute left-1/2 top-12 z-10 -translate-x-1/2 whitespace-nowrap text-xl font-black text-(--color-bg-dark) drop-shadow-sm"
 								>
 									+{xpEarned} XP
 									<motion.span
@@ -136,7 +136,7 @@ function CheckInComplete({
 							>
 								{displayedXp} XP
 							</p>
-							<p className="mt-1.5 text-xs font-semibold text-(--color-badge-text)">
+							<p className="mt-1.5 text-xs font-semibold text-(--color-text-dark)">
 								{isAlreadyClaimed
 									? "Today's +10 XP already added"
 									: wasUpdated

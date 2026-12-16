@@ -131,7 +131,7 @@ function Progress() {
 				badgeVariant="champagne"
 				variant="emeraldInk"
 			>
-				<h2 className="text-lg font-black text-(--color-badge)">
+				<h2 className="text-lg font-black text-(--color-bg-light)">
 					Completed days
 				</h2>
 

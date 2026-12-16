@@ -1,4 +1,4 @@
-export function formatPlural(
+function formatPlural(
 	count: number,
 	singular: string,
 	plural = `${singular}s`,

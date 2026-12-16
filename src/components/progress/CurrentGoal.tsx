@@ -50,7 +50,7 @@ function CurrentGoal({
 				/>
 			</div>
 
-			<div className="space-y-5 border-t-2 border-(--color-badge)/15 pt-5">
+			<div className="space-y-5 border-t-2 border-(--color-bg-light)/15 pt-5">
 				<ProgressBar
 					label="Goal progress"
 					sublabel={`${completedDays} / ${goalDays} days`}

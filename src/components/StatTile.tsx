@@ -13,7 +13,7 @@ interface StatTileProps {
 const StatTile: React.FC<StatTileProps> = ({
 	icon,
 	iconColor = "text-(--color-icon)",
-	iconShadow = "drop-shadow-[0_1.5px_0_var(--color-primary-dark)]",
+	iconShadow = "drop-shadow-[0_1.5px_0_var(--color-border-dark)]",
 	overlayIcon,
 	value,
 	label,
@@ -28,19 +28,19 @@ const StatTile: React.FC<StatTileProps> = ({
 		}
 	> = {
 		white: {
-			card: "bg-(--color-badge) border-2 border-b-4 border-(--color-primary-dark) text-(--color-badge-text) shadow-(--color-shadow)",
-			value: "text-(--color-badge-text)",
-			label: "text-(--color-badge-text)/80",
+			card: "bg-(--color-bg-light) border-2 border-b-4 border-(--color-border-dark) text-(--color-text-dark) shadow-(--color-shadow)",
+			value: "text-(--color-text-dark)",
+			label: "text-(--color-text-dark)/80",
 		},
 		cream: {
-			card: "bg-(--color-badge) border-2 border-b-4 border-(--color-primary-dark) text-(--color-badge-text) shadow-(--color-shadow)",
-			value: "text-(--color-badge-text)",
-			label: "text-(--color-badge-text)/80",
+			card: "bg-(--color-bg-light) border-2 border-b-4 border-(--color-border-dark) text-(--color-text-dark) shadow-(--color-shadow)",
+			value: "text-(--color-text-dark)",
+			label: "text-(--color-text-dark)/80",
 		},
 		teal: {
-			card: "bg-(--color-primary) border-2 border-b-4 border-(--color-primary-dark) text-(--color-badge) shadow-(--color-shadow)",
-			value: "text-(--color-badge)",
-			label: "text-(--color-badge)/80",
+			card: "bg-(--color-bg-dark) border-2 border-b-4 border-(--color-border-dark) text-(--color-bg-light) shadow-(--color-shadow)",
+			value: "text-(--color-bg-light)",
+			label: "text-(--color-bg-light)/80",
 		},
 	};
 
@@ -59,7 +59,7 @@ const StatTile: React.FC<StatTileProps> = ({
 						icon={overlayIcon}
 						width={22}
 						height={22}
-						className="absolute text-(--color-badge)"
+						className="absolute text-(--color-bg-light)"
 						aria-hidden="true"
 					/>
 				)}

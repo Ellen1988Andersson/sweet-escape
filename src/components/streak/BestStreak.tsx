@@ -25,10 +25,10 @@ function BestStreak({
 		>
 			<div className="flex items-center justify-between gap-4">
 				<div>
-					<h2 className="text-3xl font-black tracking-tight text-(--color-badge)">
+					<h2 className="text-3xl font-black tracking-tight text-(--color-bg-light)">
 						{bestStreakLabel}
 					</h2>
-					<p className="mt-1 text-sm font-semibold text-(--color-badge)/80">
+					<p className="mt-1 text-sm font-semibold text-(--color-bg-light)/80">
 						{effectiveBestStreak === 0
 							? "Complete your first day to set a record."
 							: isMatchingRecord

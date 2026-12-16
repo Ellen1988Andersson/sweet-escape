@@ -25,7 +25,7 @@ function BackArrowIcon() {
 		<AppIcon
 			icon="solar:alt-arrow-left-bold"
 			size={24}
-			className="text-(--color-badge-text)! drop-shadow-none!"
+			className="text-(--color-text-dark)! drop-shadow-none!"
 		/>
 	);
 }
@@ -316,7 +316,7 @@ function CheckIn() {
 					badgeVariant="champagne"
 					variant="emeraldInk"
 				>
-					<h2 className="text-lg font-black text-(--color-badge)">
+					<h2 className="text-lg font-black text-(--color-bg-light)">
 						How are you feeling today?
 					</h2>
 
@@ -352,7 +352,7 @@ function CheckIn() {
 					badgeVariant="champagne"
 					variant="emeraldInk"
 				>
-					<h2 className="text-lg font-black text-(--color-badge)">
+					<h2 className="text-lg font-black text-(--color-bg-light)">
 						Did you stay on track today?
 					</h2>
 
@@ -388,7 +388,7 @@ function CheckIn() {
 					badgeVariant="champagne"
 					variant="emeraldInk"
 				>
-					<h2 className="text-lg font-black text-(--color-badge)">
+					<h2 className="text-lg font-black text-(--color-bg-light)">
 						Any cravings today?
 					</h2>
 

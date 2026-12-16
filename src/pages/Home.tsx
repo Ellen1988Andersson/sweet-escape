@@ -50,10 +50,10 @@ const Home: React.FC = () => {
 			>
 				{!hasActiveGoal ? (
 					<>
-						<h2 className="text-lg font-bold text-(--color-badge)">
+						<h2 className="text-lg font-bold text-(--color-bg-light)">
 							Ready to begin?
 						</h2>
-						<p className="mt-1.5 text-sm leading-6 text-(--color-badge)/80">
+						<p className="mt-1.5 text-sm leading-6 text-(--color-bg-light)/80">
 							Choose a sugar-free goal to start tracking your progress
 							and earning XP.
 						</p>
@@ -66,10 +66,10 @@ const Home: React.FC = () => {
 					</>
 				) : !hasCheckedInToday ? (
 					<>
-						<h2 className="text-lg font-bold text-(--color-badge)">
+						<h2 className="text-lg font-bold text-(--color-bg-light)">
 							How did today go?
 						</h2>
-						<p className="mt-1.5 text-sm leading-6 text-(--color-badge)/80">
+						<p className="mt-1.5 text-sm leading-6 text-(--color-bg-light)/80">
 							Log your mood and cravings for today to earn +10 XP and keep
 							your momentum going.
 						</p>
@@ -82,10 +82,10 @@ const Home: React.FC = () => {
 					</>
 				) : (
 					<>
-						<h2 className="text-lg font-bold text-(--color-badge)">
+						<h2 className="text-lg font-bold text-(--color-bg-light)">
 							Today&apos;s check-in is complete!
 						</h2>
-						<p className="mt-1.5 text-sm leading-6 text-(--color-badge)/80">
+						<p className="mt-1.5 text-sm leading-6 text-(--color-bg-light)/80">
 							Need to adjust something? You can
 							update today&apos;s check-in anytime before midnight.
 						</p>

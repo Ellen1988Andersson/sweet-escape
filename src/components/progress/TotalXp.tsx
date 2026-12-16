@@ -12,7 +12,7 @@ function TotalXp({ totalXp }: TotalXpProps) {
 			variant="emeraldInk"
 		>
 			<div>
-				<p className="text-4xl font-black text-(--color-badge)">
+				<p className="text-4xl font-black text-(--color-bg-light)">
 					{totalXp} XP
 				</p>
 			</div>

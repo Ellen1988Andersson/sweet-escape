@@ -20,14 +20,14 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
 	const clampedPercentage = Math.min(100, Math.max(0, Math.round(percentage)));
 
 	const trackStyles =
-		"bg-(--color-primary-light) border-2 border-(--color-primary-dark) shadow-[inset_0_2px_4px_var(--color-shadow)]";
+		"bg-(--color-bg-muted) border-2 border-(--color-border-dark) shadow-[inset_0_2px_4px_var(--color-shadow)]";
 
 	const fillStyles =
 		"bg-linear-to-b from-(--color-accent) via-(--color-accent-hover) to-(--color-accent-dark) shadow-(--color-shadow)";
 
-	const labelStyles = "text-(--color-badge)";
+	const labelStyles = "text-(--color-bg-light)";
 
-	const sublabelStyles = "text-(--color-badge)/80";
+	const sublabelStyles = "text-(--color-bg-light)/80";
 
 	const heightStyles = size === "sm" ? "h-3.5" : "h-4.5";
 

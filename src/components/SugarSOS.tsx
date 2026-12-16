@@ -126,12 +126,12 @@ function SugarSOS() {
 				>
 					<h2
 						id="sugar-sos-title"
-						className="text-xl font-black text-(--color-badge)"
+						className="text-xl font-black text-(--color-bg-light)"
 					>
 						Sugar SOS!
 					</h2>
 
-					<p className="mt-1 text-sm text-(--color-badge)/80">
+					<p className="mt-1 text-sm text-(--color-bg-light)/80">
 						You better think twice...
 					</p>
 

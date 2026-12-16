@@ -27,9 +27,9 @@ function PreviousStreaks({ pastGoals }: PreviousStreaksProps) {
 			variant="emeraldInk"
 		>
 			{pastGoals.length === 0 ? (
-				<div className="rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) px-4 py-4 text-center text-(--color-badge-text) shadow-(--color-shadow)">
+				<div className="rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) px-4 py-4 text-center text-(--color-text-dark) shadow-(--color-shadow)">
 					<p className="text-sm font-black">No previous goals yet</p>
-					<p className="mt-1 text-xs font-semibold text-(--color-badge-text)/85">
+					<p className="mt-1 text-xs font-semibold text-(--color-text-dark)/85">
 						Completed or ended goals will appear here with their streak length.
 					</p>
 				</div>
@@ -42,18 +42,18 @@ function PreviousStreaks({ pastGoals }: PreviousStreaksProps) {
 						return (
 							<div
 								key={goal.id}
-								className="flex items-center justify-between gap-3 rounded-2xl border-2 border-b-4 border-(--color-primary-dark) bg-(--color-badge) px-4 py-3.5 text-(--color-badge-text) shadow-(--color-shadow)"
+								className="flex items-center justify-between gap-3 rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) px-4 py-3.5 text-(--color-text-dark) shadow-(--color-shadow)"
 							>
 								<div className="min-w-0">
 									<div className="flex flex-wrap items-center gap-2">
 										<p className="text-base font-black">
 											{formatDays(days)}
 										</p>
-										<span className="rounded-full border border-(--color-primary-dark) bg-(--color-primary) px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-(--color-badge)">
+										<span className="rounded-full border border-(--color-border-dark) bg-(--color-bg-dark) px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-(--color-bg-light)">
 											{isCompleted ? "Completed" : "Ended"}
 										</span>
 									</div>
-									<p className="mt-1 text-xs font-semibold text-(--color-badge-text)/85">
+									<p className="mt-1 text-xs font-semibold text-(--color-text-dark)/85">
 										Target: {goal.targetDays} days · Started{" "}
 										{formatDisplayDate(goal.startDate)}
 									</p>

@@ -64,9 +64,7 @@ function Streak() {
 	return (
 		<PageLayout title="My Streak">
 			<CurrentStreak
-				currentStreakDays={currentStreakDays}
 				streakLabel={streakLabel}
-				activeGoal={activeGoal}
 				hasActiveGoal={hasActiveGoal}
 				hasCheckedInToday={hasCheckedInToday}
 				sugarMessage={sugarMessage}

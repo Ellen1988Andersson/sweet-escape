@@ -104,18 +104,18 @@ function Modal({
 		>
 			<Card
 				variant="emeraldInk"
-				className={`relative w-full max-w-sm text-(--color-badge) shadow-[inset_0_2px_0_var(--color-badge),0_16px_32px_var(--color-shadow)] ${className}`.trim()}
+				className={`relative w-full max-w-sm text-(--color-bg-light) shadow-[inset_0_2px_0_var(--color-bg-light),0_16px_32px_var(--color-shadow)] ${className}`.trim()}
 			>
 				<button
 					type="button"
 					onClick={onClose}
 					aria-label="Close dialog"
-					className="absolute right-3 top-3 cursor-pointer p-1 text-(--color-badge) transition-opacity hover:opacity-70 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus)"
+					className="absolute right-3 top-3 cursor-pointer p-1 text-(--color-bg-light) transition-opacity hover:opacity-70 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus)"
 				>
 					<AppIcon
 						icon="solar:close-linear"
 						size={22}
-						className="text-(--color-badge)! drop-shadow-none!"
+						className="text-(--color-bg-light)! drop-shadow-none!"
 					/>
 				</button>
 

@@ -2,12 +2,9 @@ import { LayoutSection } from "../PageLayout";
 import SpeechBubble from "../SpeechBubble";
 import Button from "../Button";
 import AppIcon from "../AppIcon";
-import type { SugarFreeGoal } from "../../types/tracker";
 
 interface CurrentStreakProps {
-	currentStreakDays: number;
 	streakLabel: string;
-	activeGoal: SugarFreeGoal | null;
 	hasActiveGoal: boolean;
 	hasCheckedInToday: boolean;
 	sugarMessage: {
@@ -32,14 +29,14 @@ function CurrentStreak({
 		>
 			<div className="flex items-start justify-between gap-4">
 				<div>
-					<h2 className="text-3xl font-black tracking-tight text-(--color-badge)">
+					<h2 className="text-3xl font-black tracking-tight text-(--color-bg-light)">
 						{streakLabel}
 					</h2>
 				</div>
 				<AppIcon icon="solar:fire-bold" size={38} strongShadow />
 			</div>
 
-			<div className="mt-5 flex items-center gap-3 border-t-2 border-(--color-badge)/15 pt-4">
+			<div className="mt-5 flex items-center gap-3 border-t-2 border-(--color-bg-light)/15 pt-4">
 				<img
 					src={sugarMessage.image}
 					alt={sugarMessage.alt}

@@ -29,7 +29,7 @@ function StepProgressBar({
 						className={`h-2.5 flex-1 rounded-full transition-colors ${
 							isCompletedOrCurrent
 								? "bg-(--color-icon) shadow-(--color-shadow)"
-								: "bg-(--color-primary-light)"
+								: "bg-(--color-bg-muted)"
 						}`}
 					/>
 				);

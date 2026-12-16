@@ -36,7 +36,7 @@ function ChangeGoalModal({
 				<>
 					<h3
 						id="change-goal-modal-title"
-						className="text-center text-xl font-black text-(--color-badge)"
+						className="text-center text-xl font-black text-(--color-bg-light)"
 					>
 						Update your goal
 					</h3>
@@ -93,11 +93,11 @@ function ChangeGoalModal({
 						</Button>
 					</div>
 
-					<div className="mt-5 border-t-2 border-(--color-badge)/15 pt-3.5 text-center">
+					<div className="mt-5 border-t-2 border-(--color-bg-light)/15 pt-3.5 text-center">
 						<button
 							type="button"
 							onClick={onStartConfirmEndGoal}
-							className="cursor-pointer text-xs font-extrabold text-(--color-badge) underline underline-offset-4 hover:opacity-80 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus)"
+							className="cursor-pointer text-xs font-extrabold text-(--color-bg-light) underline underline-offset-4 hover:opacity-80 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus)"
 						>
 							Or end current goal
 						</button>
@@ -107,7 +107,7 @@ function ChangeGoalModal({
 				<>
 					<h3
 						id="change-goal-modal-title"
-						className="text-center text-xl font-black text-(--color-badge)"
+						className="text-center text-xl font-black text-(--color-bg-light)"
 					>
 						End your current goal?
 					</h3>

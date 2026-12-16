@@ -38,7 +38,7 @@ function GoalSetupStep({
 				<div className="space-y-2">
 					<label
 						htmlFor="profile-name"
-						className="block text-sm font-bold text-(--color-badge)"
+						className="block text-sm font-bold text-(--color-bg-light)"
 					>
 						Your name{" "}
 						<span aria-hidden="true">*</span>
@@ -58,12 +58,12 @@ function GoalSetupStep({
 							onProfileNameChange(event.target.value)
 						}
 						onBlur={onNameBlur}
-						placeholder="What&apos;s your name?"
+						placeholder="What's your name?"
 						maxLength={40}
-						className={`w-full cursor-text rounded-xl border-2 bg-(--color-badge) px-3.5 py-2.5 text-sm font-semibold text-(--color-badge-text) shadow-[inset_0_2px_0_var(--color-shadow)] placeholder:font-normal placeholder:text-(--color-badge-text)/60 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus) ${
+						className={`w-full cursor-text rounded-xl border-2 bg-(--color-bg-light) px-3.5 py-2.5 text-sm font-semibold text-(--color-text-dark) shadow-[inset_0_2px_0_var(--color-shadow)] placeholder:font-normal placeholder:text-(--color-text-dark)/60 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus) ${
 							isNameInvalid
 								? "border-(--color-danger)"
-								: "border-(--color-primary-dark)"
+								: "border-(--color-border-dark)"
 						}`}
 					/>
 
@@ -71,7 +71,7 @@ function GoalSetupStep({
 						<p
 							id="profile-name-error"
 							role="alert"
-							className="text-xs font-semibold text-(--color-badge)"
+							className="text-xs font-semibold text-(--color-bg-light)"
 						>
 							Please enter your name before starting your Sweet Escape!
 						</p>
@@ -79,7 +79,7 @@ function GoalSetupStep({
 				</div>
 
 				<div>
-					<h2 className="text-lg font-black text-(--color-badge)">
+					<h2 className="text-lg font-black text-(--color-bg-light)">
 						Choose your sugar-free goal
 					</h2>
 

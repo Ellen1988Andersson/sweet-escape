@@ -4,8 +4,8 @@
 	--color-accent-hover: #34C712;
 	--color-accent-dark: #1FA306;
 	--color-icon: #FFB35C;
-	--color-dragonfruit: #FF4696;
 	--color-focus: #FFB35C;
+	--color-danger: #E8255A;
 
 	min-height: 100vh;
 	background-color: var(--app-background);
@@ -24,10 +24,10 @@
 	--app-text: #064E3B;
 
 	// Primary colors
-	--color-primary: #064E3B;
-	--color-primary-dark: #032E23;
-	--color-primary-light: #92B196;
-	--color-on-primary: #F8E7C9;
+	--color-bg-dark: #064E3B;
+	--color-border-dark: #032E23;
+	--color-bg-muted: #92B196;
+	--color-text-light: #F8E7C9;
 
 	// Headings & text
 	--color-heading: #064E3B;
@@ -35,8 +35,8 @@
 	--color-text-secondary: #064E3B;
 
 	// Badges
-	--color-badge: #F8E7C9;
-	--color-badge-text: #064E3B;
+	--color-bg-light: #F8E7C9;
+	--color-text-dark: #064E3B;
 
 	// Speech bubbles
 	--color-speech-bubble: #F8E7C9;
@@ -60,10 +60,10 @@
 	--app-text: #FF4696;
 
 	// Primary colors
-	--color-primary: #1E1033;
-	--color-primary-dark: #130922;
-	--color-primary-light: #49345F;
-	--color-on-primary: #FF4696;
+	--color-bg-dark: #1E1033;
+	--color-border-dark: #130922;
+	--color-bg-muted: #49345F;
+	--color-text-light: #FF4696;
 
 	// Headings & text
 	--color-heading: #FF4696;
@@ -71,8 +71,8 @@
 	--color-text-secondary: #FF4696;
 
 	// Badges
-	--color-badge: #FF4696;
-	--color-badge-text: #1E1033;
+	--color-bg-light: #FF4696;
+	--color-text-dark: #1E1033;
 
 	// Speech bubbles
 	--color-speech-bubble: #FF4696;

@@ -96,11 +96,11 @@ function Start() {
 					badgeVariant="champagne"
 					className="space-y-4"
 				>
-					<h2 className="text-xl font-bold text-(--color-badge)">
+					<h2 className="text-xl font-bold text-(--color-bg-light)">
 						{activeGoal.targetDays}-day sugar-free goal
 					</h2>
 
-					<p className="text-sm leading-relaxed text-(--color-badge)/80">
+					<p className="text-sm leading-relaxed text-(--color-bg-light)/80">
 						You can only have one active goal at a time. Complete your
 						current goal or adjust it on your Profile page. You can end it
 						under Change Goal to start a new one.
@@ -146,7 +146,7 @@ function Start() {
 					<AppIcon
 						icon="solar:alt-arrow-left-bold"
 						size={24}
-						className="text-(--color-badge-text)! drop-shadow-none!"
+						className="text-(--color-text-dark)! drop-shadow-none!"
 					/>
 				</Button>
 
