@@ -120,7 +120,7 @@ function SugarSOS() {
             You better think twice...
           </p>
 
-          <div className="mt-5 flex items-center gap-3">
+          <div className="mt-4 flex items-center gap-3">
             <img
               src={currentImage}
               alt="Sugar the cat"

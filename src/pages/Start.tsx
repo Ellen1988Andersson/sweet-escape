@@ -89,18 +89,12 @@ function Start() {
   if (activeGoal) {
     return (
       <PageLayout title="Goal already active">
-        <LayoutSection label="In progress" className="space-y-4">
-          <h2 className="text-xl font-bold text-(--color-bg-light)">
-            {activeGoal.targetDays}-day sugar-free goal
-          </h2>
-
-          <p className="text-sm leading-relaxed text-(--color-bg-light)">
-            You can only have one active goal at a time. Complete your current
-            goal or adjust it on your Profile page. You can end it under Change
-            Goal to start a new one.
-          </p>
-
-          <div className="flex flex-wrap gap-3 pt-2">
+        <LayoutSection
+          label="In progress"
+          heading={`${activeGoal.targetDays}-day sugar-free goal`}
+          description="You can only have one active goal at a time. Complete your current goal or adjust it on your Profile page. You can end it under Change Goal to start a new one."
+        >
+          <div className="flex flex-wrap gap-3">
             <Button to="/" variant="primary">
               GO BACK
             </Button>

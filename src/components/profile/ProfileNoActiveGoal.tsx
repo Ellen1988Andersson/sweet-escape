@@ -3,7 +3,7 @@ import Button from "../Button";
 
 function ProfileNoActiveGoal() {
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <div className="flex items-center gap-3">
         <img
           src="/images/happy_waving.png"

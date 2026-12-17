@@ -14,6 +14,8 @@ interface PageLayoutProps {
 
 interface LayoutSectionProps {
   label?: string;
+  heading?: ReactNode;
+  description?: ReactNode;
   as?: "section" | "div";
   className?: string;
   children?: ReactNode;
@@ -21,6 +23,8 @@ interface LayoutSectionProps {
 
 export function LayoutSection({
   label,
+  heading,
+  description,
   as = "section",
   className = "",
   children,
@@ -30,15 +34,38 @@ export function LayoutSection({
   return (
     <Component
       aria-label={as === "section" ? label : undefined}
-      className={`rounded-3xl p-6 ${surfaceStyle} ${className}`}
+      className={`rounded-3xl p-5 sm:p-6 ${surfaceStyle} ${className}`}
     >
-      {label && (
-        <span
-          className={`mb-4 inline-flex items-center rounded-full px-4 py-1 text-xs font-black uppercase tracking-wider ${badgeStyle}`}
-        >
-          {label}
-        </span>
+      {(label || heading || description) && (
+        <div className="mb-4">
+          {label && (
+            <span
+              className={`flex w-fit items-center rounded-full px-4 py-1 text-xs font-black uppercase tracking-wider ${badgeStyle}`}
+            >
+              {label}
+            </span>
+          )}
+
+          {(heading || description) && (
+            <div className={label ? "mt-4" : ""}>
+              {heading && (
+                <h2 className="text-lg font-black text-(--color-bg-light)">
+                  {heading}
+                </h2>
+              )}
+
+              {description && (
+                <p
+                  className={`${heading ? "mt-1.5" : ""} text-sm leading-6 text-(--color-bg-light)`}
+                >
+                  {description}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
       )}
+
       {children}
     </Component>
   );
@@ -47,10 +74,11 @@ export function LayoutSection({
 function PageLayout({ title, subtitle, children }: PageLayoutProps) {
   return (
     <div className="mx-auto w-full max-w-md md:max-w-2xl">
-      <header className="mb-7">
+      <header className="mb-5">
         <h1 className="text-3xl font-black tracking-tight text-(--color-heading) [text-shadow:0_2px_0_var(--color-heading-shadow)]">
           {title}
         </h1>
+
         {subtitle && (
           <p className="mt-2 text-sm font-medium text-(--color-text-secondary)">
             {subtitle}
@@ -58,7 +86,7 @@ function PageLayout({ title, subtitle, children }: PageLayoutProps) {
         )}
       </header>
 
-      {children && <div className="space-y-5">{children}</div>}
+      {children && <div className="space-y-4">{children}</div>}
     </div>
   );
 }

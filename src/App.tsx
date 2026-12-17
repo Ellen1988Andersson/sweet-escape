@@ -23,7 +23,7 @@ function AppContent() {
     <div className={`app ${theme} min-h-screen`}>
       <ThemeSwitcher />
 
-      <main className="mx-auto min-h-screen max-w-md px-5 pb-32 pt-8 md:max-w-2xl">
+      <main className="mx-auto min-h-screen max-w-md px-5 pb-20 pt-0 md:max-w-2xl md:pb-24">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/progress" element={<Progress />} />

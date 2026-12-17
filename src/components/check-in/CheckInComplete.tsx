@@ -78,7 +78,7 @@ function CheckInComplete({
         <LayoutSection label="Today's check-in">
           <div className="grid grid-cols-2 gap-3">
             {/* Streak card */}
-            <div className="rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) p-4 text-(--color-text-dark) shadow-(--color-shadow)">
+            <div className="rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) p-3 text-(--color-text-dark) shadow-(--color-shadow)">
               <p className="text-[11px] font-black uppercase tracking-wider text-(--color-text-dark)">
                 {wasBroken ? "Previous streak" : "Current streak"}
               </p>
@@ -91,7 +91,7 @@ function CheckInComplete({
             </div>
 
             {/* XP reward card */}
-            <div className="relative rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) p-4 text-(--color-text-dark) shadow-(--color-shadow)">
+            <div className="relative rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) p-3 text-(--color-text-dark) shadow-(--color-shadow)">
               <p className="text-[11px] font-black uppercase tracking-wider text-(--color-text-dark)">
                 Total XP
               </p>
@@ -150,7 +150,7 @@ function CheckInComplete({
           </div>
 
           {/* Sugar celebration */}
-          <div className="mt-6 flex flex-col items-center text-center">
+          <div className="mt-4 flex flex-col items-center text-center">
             <SpeechBubble tail="bottom" className="w-full max-w-md text-center">
               <p className="font-extrabold">
                 {wasBroken
@@ -178,7 +178,7 @@ function CheckInComplete({
             />
           </div>
 
-          <div className="mt-6 flex justify-end">
+          <div className="mt-4 flex justify-end">
             {wasBroken ? (
               <Button to="/start" variant="primary">
                 START NEW GOAL

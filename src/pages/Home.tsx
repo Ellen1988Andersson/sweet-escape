@@ -41,62 +41,42 @@ const Home: React.FC = () => {
       {/* Section 1: Daily check-in / Start CTA */}
       <LayoutSection
         label={hasActiveGoal ? "Daily check-in" : "Your fresh start"}
+        heading={
+          !hasActiveGoal
+            ? "Ready to begin?"
+            : !hasCheckedInToday
+              ? "How did today go?"
+              : "Today's check-in is complete!"
+        }
+        description={
+          !hasActiveGoal
+            ? "Choose a sugar-free goal to start tracking your progress and earning XP."
+            : !hasCheckedInToday
+              ? "Log your mood and cravings for today to earn +10 XP and keep your momentum going."
+              : "Need to adjust something? You can update today's check-in anytime before midnight."
+        }
       >
-        {!hasActiveGoal ? (
-          <>
-            <h2 className="text-lg font-bold text-(--color-bg-light)">
-              Ready to begin?
-            </h2>
-            <p className="mt-1.5 text-sm leading-6 text-(--color-bg-light)">
-              Choose a sugar-free goal to start tracking your progress and
-              earning XP.
-            </p>
-
-            <div className="mt-5 flex justify-end">
-              <Button to="/start" variant="primary">
-                START
-              </Button>
-            </div>
-          </>
-        ) : !hasCheckedInToday ? (
-          <>
-            <h2 className="text-lg font-bold text-(--color-bg-light)">
-              How did today go?
-            </h2>
-            <p className="mt-1.5 text-sm leading-6 text-(--color-bg-light)">
-              Log your mood and cravings for today to earn +10 XP and keep your
-              momentum going.
-            </p>
-
-            <div className="mt-5 flex justify-end">
-              <Button to="/check-in" variant="primary">
-                CHECK IN
-              </Button>
-            </div>
-          </>
-        ) : (
-          <>
-            <h2 className="text-lg font-bold text-(--color-bg-light)">
-              Today&apos;s check-in is complete!
-            </h2>
-            <p className="mt-1.5 text-sm leading-6 text-(--color-bg-light)">
-              Need to adjust something? You can update today&apos;s check-in
-              anytime before midnight.
-            </p>
-
-            <div className="mt-5 flex justify-end">
-              <Button to="/check-in?edit=true" variant="primary">
-                UPDATE CHECK-IN
-              </Button>
-            </div>
-          </>
-        )}
+        <div className="flex justify-end">
+          {!hasActiveGoal ? (
+            <Button to="/start" variant="primary">
+              START
+            </Button>
+          ) : !hasCheckedInToday ? (
+            <Button to="/check-in" variant="primary">
+              CHECK IN
+            </Button>
+          ) : (
+            <Button to="/check-in?edit=true" variant="primary">
+              UPDATE CHECK-IN
+            </Button>
+          )}
+        </div>
       </LayoutSection>
 
       {/* Section 2: Today's progress */}
       {hasActiveGoal && (
         <LayoutSection label="Today's progress">
-          <div className="mt-5 grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-3 gap-3">
             <StatTile
               icon={
                 hasCheckedInToday
@@ -126,7 +106,7 @@ const Home: React.FC = () => {
           <img
             src={coachContent.image}
             alt={coachContent.alt}
-            className="h-28 w-28 shrink-0 object-contain sm:h-32 sm:w-32"
+            className="h-24 w-24 shrink-0 object-contain sm:h-32 sm:w-32"
           />
 
           <SpeechBubble tail="left" className="max-w-md flex-1">

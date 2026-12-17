@@ -18,7 +18,7 @@ const StatTile: React.FC<StatTileProps> = ({
   label,
 }) => {
   return (
-    <div className="flex flex-col items-center rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) px-3 py-4 text-center text-(--color-text-dark) shadow-(--color-shadow)">
+    <div className="flex flex-col items-center rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) px-3 py-3 text-center text-(--color-text-dark) shadow-(--color-shadow)">
       <div className="relative flex h-11 w-11 items-center justify-center">
         <AppIcon
           icon={icon}

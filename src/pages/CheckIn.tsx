@@ -212,7 +212,7 @@ function CheckIn() {
             </SpeechBubble>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-end gap-2.5">
+          <div className="mt-4 flex flex-wrap items-center justify-end gap-2.5">
             {progress.activeGoal && (
               <Button
                 type="button"
@@ -294,12 +294,11 @@ function CheckIn() {
       </div>
 
       {step === 1 && (
-        <LayoutSection label="Step 1 · Mood">
-          <h2 className="text-lg font-black text-(--color-bg-light)">
-            How are you feeling today?
-          </h2>
-
-          <div className="mt-4 grid grid-cols-2 gap-3">
+        <LayoutSection
+          label="Step 1 · Mood"
+          heading="How are you feeling today?"
+        >
+          <div className="grid grid-cols-2 gap-3">
             {MOOD_OPTIONS.map((opt) => (
               <ChoiceCard
                 key={opt.value}
@@ -312,7 +311,7 @@ function CheckIn() {
             ))}
           </div>
 
-          <div className="mt-6 flex justify-end">
+          <div className="mt-4 flex justify-end">
             <Button
               type="button"
               variant="primary"
@@ -326,12 +325,11 @@ function CheckIn() {
       )}
 
       {step === 2 && (
-        <LayoutSection label="Step 2 · Sugar goal">
-          <h2 className="text-lg font-black text-(--color-bg-light)">
-            Did you stay on track today?
-          </h2>
-
-          <div className="mt-4 grid grid-cols-2 gap-3">
+        <LayoutSection
+          label="Step 2 · Sugar goal"
+          heading="Did you stay on track today?"
+        >
+          <div className="grid grid-cols-2 gap-3">
             {TRACK_OPTIONS.map((opt) => (
               <ChoiceCard
                 key={opt.value}
@@ -344,7 +342,7 @@ function CheckIn() {
             ))}
           </div>
 
-          <div className="mt-6 flex justify-end">
+          <div className="mt-4 flex justify-end">
             <Button
               type="button"
               variant="primary"
@@ -358,12 +356,8 @@ function CheckIn() {
       )}
 
       {step === 3 && (
-        <LayoutSection label="Step 3 · Cravings">
-          <h2 className="text-lg font-black text-(--color-bg-light)">
-            Any cravings today?
-          </h2>
-
-          <div className="mt-4 grid grid-cols-3 gap-2.5">
+        <LayoutSection label="Step 3 · Cravings" heading="Any cravings today?">
+          <div className="grid grid-cols-3 gap-2.5">
             {CRAVING_OPTIONS.map((opt) => (
               <ChoiceCard
                 key={opt.value}
@@ -376,7 +370,7 @@ function CheckIn() {
             ))}
           </div>
 
-          <div className="mt-6 flex justify-end">
+          <div className="mt-4 flex justify-end">
             <Button
               type="button"
               variant="primary"

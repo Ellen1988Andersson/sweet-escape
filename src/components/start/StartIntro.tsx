@@ -12,14 +12,14 @@ function StartIntro({ onContinue }: StartIntroProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
         className="space-y-3"
       >
-        <LayoutSection as="div" className="flex items-center gap-4 px-5 py-4">
+        <LayoutSection as="div" className="flex items-center gap-4 px-5 py-3">
           <AppIcon icon="solar:fire-bold" size={26} />
 
           <div>
@@ -33,7 +33,7 @@ function StartIntro({ onContinue }: StartIntroProps) {
           </div>
         </LayoutSection>
 
-        <LayoutSection as="div" className="flex items-center gap-4 px-5 py-4">
+        <LayoutSection as="div" className="flex items-center gap-4 px-5 py-3">
           <AppIcon icon="fa6-solid:check" size={18} />
 
           <div>
@@ -46,7 +46,7 @@ function StartIntro({ onContinue }: StartIntroProps) {
           </div>
         </LayoutSection>
 
-        <LayoutSection as="div" className="flex items-center gap-4 px-5 py-4">
+        <LayoutSection as="div" className="flex items-center gap-4 px-5 py-3">
           <AppIcon icon="solar:stars-bold" size={26} />
 
           <div>
@@ -61,7 +61,7 @@ function StartIntro({ onContinue }: StartIntroProps) {
         </LayoutSection>
       </motion.div>
 
-      <div className="flex justify-end pt-1">
+      <div className="flex justify-end pt-3">
         <Button type="button" variant="primary" onClick={onContinue}>
           LET&apos;S GO
         </Button>

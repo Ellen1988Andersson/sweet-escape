@@ -21,7 +21,7 @@ function NoActiveGoal() {
         </SpeechBubble>
       </div>
 
-      <div className="mt-6 flex justify-end">
+      <div className="mt-4 flex justify-end">
         <Button to="/start" variant="primary">
           Let&apos;s go!
         </Button>

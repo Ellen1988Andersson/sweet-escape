@@ -9,18 +9,15 @@ interface StreakMilestonesProps {
 function StreakMilestones({ effectiveBestStreak }: StreakMilestonesProps) {
   return (
     <LayoutSection label="Your milestones">
-      <h2 className="text-lg font-black text-(--color-bg-light)">
-        Streak milestones
-      </h2>
 
-      <div className="mt-4 grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-3">
         {MILESTONES.map((milestone) => {
           const unlocked = effectiveBestStreak >= milestone.days;
 
           return (
             <div
               key={milestone.days}
-              className={`flex h-full flex-col items-center justify-between rounded-2xl border-2 border-b-4 px-3 py-4 text-center transition-all ${
+              className={`flex h-full flex-col items-center justify-between rounded-2xl border-2 border-b-4 px-3 py-3 text-center transition-all ${
                 unlocked
                   ? "border-(--color-border-dark) bg-(--color-bg-light) text-(--color-text-dark) shadow-(--color-shadow)"
                   : "border-(--color-locked)/30 bg-(--color-bg-muted) text-(--color-locked)!"

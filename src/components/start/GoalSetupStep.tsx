@@ -30,7 +30,7 @@ function GoalSetupStep({
 
   return (
     <LayoutSection label="Step 2 · Your goal">
-      <div className="space-y-5">
+      <div className="space-y-3">
         <div className="space-y-2">
           <label
             htmlFor="profile-name"
@@ -70,7 +70,7 @@ function GoalSetupStep({
         </div>
 
         <div>
-          <h2 className="text-lg font-black text-(--color-bg-light)">
+          <h2 className="mt-4 text-lg font-black text-(--color-bg-light)">
             Choose your sugar-free goal
           </h2>
 
@@ -78,7 +78,7 @@ function GoalSetupStep({
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3"
+            className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3"
             role="group"
             aria-label="Choose your sugar-free goal"
           >
@@ -93,7 +93,7 @@ function GoalSetupStep({
           </motion.div>
         </div>
 
-        <div className="flex justify-end pt-1">
+        <div className="flex justify-end pt-3">
           <Button
             type="button"
             variant="primary"

@@ -28,7 +28,7 @@ function InsightCard({
   hasData,
 }: InsightCardProps) {
   return (
-    <div className="flex flex-col items-center rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) px-3 py-4 text-center text-(--color-text-dark) shadow-(--color-shadow)">
+    <div className="flex flex-col items-center rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) px-3 py-3 text-center text-(--color-text-dark) shadow-(--color-shadow)">
       <div className="flex h-14 w-14 items-center justify-center">
         {imageSrc ? (
           <img
@@ -68,12 +68,8 @@ function WeeklyInsights({
   hasCravingData,
 }: WeeklyInsightsProps) {
   return (
-    <LayoutSection label="Weekly insights">
-      <h2 className="text-lg font-black text-(--color-bg-light)">
-        How you&apos;ve been feeling
-      </h2>
-
-      <div className="mt-4 grid grid-cols-2 gap-3">
+    <LayoutSection label="Weekly insights" heading="How you've been feeling">
+      <div className="grid grid-cols-2 gap-3">
         <InsightCard
           imageSrc={mostCommonMoodImage}
           imageAlt={`Sugar looking ${mostCommonMood.toLowerCase()}`}

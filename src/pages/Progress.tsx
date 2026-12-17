@@ -19,7 +19,6 @@ import {
   calculateJourneyProgress,
   getCurrentWeekCalendar,
 } from "../utils/progress";
-import { formatDays } from "../utils/formatPlural";
 
 function getMostFrequentValue<T extends string>(items: T[]): T | null {
   if (items.length === 0) return null;
@@ -104,20 +103,12 @@ function Progress() {
     hasCravingData,
   } = getWeeklyInsights(progress.checkIns, weekDateKeys);
 
-  const remainingDays = Math.max(0, journey.goalDays - journey.completedDays);
-  const progressMessage = !journey.hasStarted
-    ? `Starts at midnight (${journey.startsInHours}h ${journey.startsInMinutes}m left)!`
-    : journey.isGoalCompleted
-      ? "You reached your Sweet Escape goal!"
-      : `${formatDays(remainingDays)} to go. Keep going!`;
-
   return (
     <PageLayout title={pageTitle}>
       {/* 1. Current goal & dual progress bars */}
       <CurrentGoal
         completedDays={journey.completedDays}
         goalDays={journey.goalDays}
-        progressMessage={progressMessage}
         hasStarted={journey.hasStarted}
         startsInHours={journey.startsInHours}
         startsInMinutes={journey.startsInMinutes}
@@ -128,12 +119,8 @@ function Progress() {
         dailyPercentage={journey.dailyPercentage}
       />
 
-      {/* 2. Calendar & completed days */}
+      {/* 2. Calendar */}
       <LayoutSection label="Calendar">
-        <h2 className="text-lg font-black text-(--color-bg-light)">
-          Completed days
-        </h2>
-
         <GoalCalendar
           startDate={activeGoal.startDate}
           targetDays={activeGoal.targetDays}

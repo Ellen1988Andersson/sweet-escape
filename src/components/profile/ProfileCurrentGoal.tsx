@@ -21,7 +21,7 @@ function ProfileCurrentGoal({
       <div className="rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) p-4 text-(--color-text-dark) shadow-[inset_0_2px_0_rgba(255,255,255,0.45)]">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="mt-1 text-xl font-black">
+            <h2 className="text-xl font-black">
               {targetDays}-day sugar-free goal
             </h2>
             <p className="mt-1 text-xs font-semibold text-(--color-text-dark)">
@@ -34,7 +34,7 @@ function ProfileCurrentGoal({
         </div>
       </div>
 
-      <div className="flex justify-end pt-1">
+      <div className="flex justify-end">
         <Button type="button" variant="secondary" onClick={onChangeGoal}>
           CHANGE GOAL
         </Button>

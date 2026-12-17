@@ -38,12 +38,12 @@ function ProfileOverview({
         <AppIcon icon="solar:stars-bold" size={40} strongShadow />
       </div>
 
-      <form onSubmit={onSaveName} className="mt-5 space-y-2.5">
+      <form onSubmit={onSaveName} className="mt-4">
         <label
           htmlFor="profile-display-name"
-          className="block text-sm font-bold text-(--color-bg-light)"
+          className="mb-1.5 block text-sm font-bold text-(--color-bg-light)"
         >
-          Name
+         My name:
         </label>
 
         <input
@@ -68,7 +68,7 @@ function ProfileOverview({
           </p>
         )}
 
-        <div className="flex justify-end pt-1">
+        <div className="flex justify-end pt-3">
           <Button
             type="submit"
             variant="secondary"

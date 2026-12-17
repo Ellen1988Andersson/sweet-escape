@@ -142,9 +142,9 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
     viewYear === goalStart.getFullYear() && viewMonth === goalStart.getMonth();
 
   return (
-    <div className="mt-4 rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) p-3.5 text-(--color-text-dark) shadow-(--color-shadow)">
+    <div className="rounded-2xl border-2 border-b-4 border-(--color-border-dark) bg-(--color-bg-light) p-3.5 text-(--color-text-dark) shadow-(--color-shadow)">
       {/* Month navigation header */}
-      <div className="flex items-center justify-between gap-2 pb-3">
+      <div className="flex items-center justify-between gap-2 pb-2">
         <Button
           type="button"
           size="icon"

@@ -17,7 +17,7 @@ function SpeechBubble({
   className = "",
 }: SpeechBubbleProps) {
   const layoutClass =
-    tail === "bottom" || tail === "top" ? "w-full max-w-md" : "max-w-md flex-1";
+    tail === "bottom" || tail === "top" ? "w-full max-w-md" : "w-fit max-w-md";
 
   return (
     <div

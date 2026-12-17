@@ -169,7 +169,7 @@ function Profile() {
           <ProfileNoActiveGoal />
         )}
 
-        <div className="mt-6 flex items-center justify-between gap-3 border-t-2 border-(--color-bg-light)/20 pt-4">
+        <div className="mt-4 flex items-center justify-between gap-3 border-t-2 border-(--color-bg-light)/20 pt-4">
           <p className="text-xs text-(--color-bg-light)">
             Want to clear all saved data on this device?
           </p>

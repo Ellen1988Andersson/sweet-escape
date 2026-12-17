@@ -32,7 +32,7 @@ function CurrentStreak({
         <AppIcon icon="solar:fire-bold" size={38} strongShadow />
       </div>
 
-      <div className="mt-5 flex items-center gap-3 border-t-2 border-(--color-bg-light)/20 pt-4">
+      <div className="mt-3 flex items-center gap-3 border-t-2 border-(--color-bg-light)/20 pt-4">
         <img
           src={sugarMessage.image}
           alt={sugarMessage.alt}
@@ -46,7 +46,7 @@ function CurrentStreak({
         </SpeechBubble>
       </div>
 
-      <div className="mt-5 flex justify-end">
+      <div className="mt-3 flex justify-end">
         {hasActiveGoal ? (
           <Button to="/check-in" variant="primary">
             {hasCheckedInToday ? "VIEW CHECK-IN" : "DAILY CHECK-IN"}

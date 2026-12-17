@@ -69,7 +69,7 @@ function ChangeGoalModal({
             ))}
           </div>
 
-          <div className="mt-5 flex items-center justify-end gap-2.5">
+          <div className="mt-4 flex items-center justify-end gap-2.5">
             <Button
               type="button"
               variant="secondary"
@@ -89,7 +89,7 @@ function ChangeGoalModal({
             </Button>
           </div>
 
-          <div className="mt-5 border-t-2 border-(--color-bg-light)/15 pt-3.5 text-center">
+          <div className="mt-4 border-t-2 border-(--color-bg-light)/15 pt-3.5 text-center">
             <button
               type="button"
               onClick={onStartConfirmEndGoal}

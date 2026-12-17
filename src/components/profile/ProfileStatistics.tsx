@@ -16,7 +16,7 @@ function ProfileStatistics({
 }: ProfileStatisticsProps) {
   return (
     <LayoutSection label="Statistics">
-      <div className="mt-4 grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3">
         <StatTile
           icon="solar:cup-star-bold"
           value={effectiveBestStreak}
