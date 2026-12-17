@@ -23,7 +23,7 @@ function StreakMilestones({ effectiveBestStreak }: StreakMilestonesProps) {
               className={`flex h-full flex-col items-center justify-between rounded-2xl border-2 border-b-4 px-3 py-4 text-center transition-all ${
                 unlocked
                   ? "border-(--color-border-dark) bg-(--color-bg-light) text-(--color-text-dark) shadow-(--color-shadow)"
-                  : "border-purple-200/30 bg-(--color-bg-muted) text-purple-200!"
+                  : "border-(--color-locked)/30 bg-(--color-bg-muted) text-(--color-locked)!"
               }`}
             >
               <AppIcon
@@ -34,7 +34,7 @@ function StreakMilestones({ effectiveBestStreak }: StreakMilestonesProps) {
                 }
                 size={30}
                 className={
-                  unlocked ? "text-(--color-icon)!" : "text-purple-200!"
+                  unlocked ? "text-(--color-icon)!" : "text-(--color-locked)!"
                 }
                 strongShadow={unlocked}
               />
@@ -42,14 +42,18 @@ function StreakMilestones({ effectiveBestStreak }: StreakMilestonesProps) {
               <div className="mt-2">
                 <p
                   className={`text-lg font-black leading-none ${
-                    unlocked ? "text-(--color-text-dark)" : "text-purple-200!"
+                    unlocked
+                      ? "text-(--color-text-dark)"
+                      : "text-(--color-locked)!"
                   }`}
                 >
                   {milestone.days}d
                 </p>
                 <p
                   className={`mt-1 text-xs font-bold ${
-                    unlocked ? "text-(--color-text-dark)" : "text-purple-200!"
+                    unlocked
+                      ? "text-(--color-text-dark)"
+                      : "text-(--color-locked)!"
                   }`}
                 >
                   {milestone.label}
@@ -67,7 +71,7 @@ function StreakMilestones({ effectiveBestStreak }: StreakMilestonesProps) {
                     Unlocked
                   </span>
                 ) : (
-                  <span className="text-xs font-bold uppercase tracking-wider text-purple-200!">
+                  <span className="text-xs font-bold uppercase tracking-wider text-(--color-locked)!">
                     Locked
                   </span>
                 )}
