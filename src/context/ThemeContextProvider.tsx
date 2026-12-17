@@ -23,9 +23,7 @@ function getInitialTheme(): Theme {
   return "emerald";
 }
 
-function ThemeContextProvider({
-  children,
-}: ThemeContextProviderProps) {
+function ThemeContextProvider({ children }: ThemeContextProviderProps) {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
   useLayoutEffect(() => {

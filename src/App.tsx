@@ -15,46 +15,43 @@ import ThemeSwitcher from "./components/ThemeSwitcher";
 import StorageError from "./components/StorageError";
 
 function AppContent() {
-	const { theme } = useTheme();
-	const { storageError, clearStorageError } = useProgress();
+  const { theme } = useTheme();
+  const { storageError, clearStorageError } = useProgress();
 
-	return (
-		<div className={`app ${theme} min-h-screen`}>
-			<ThemeSwitcher />
+  return (
+    <div className={`app ${theme} min-h-screen`}>
+      <ThemeSwitcher />
 
-			<main className="mx-auto min-h-screen max-w-md px-5 pb-32 pt-8 md:max-w-2xl">
-				<Routes>
-					<Route path="/" element={<Home />} />
-					<Route path="/progress" element={<Progress />} />
-					<Route path="/streak" element={<Streak />} />
-					<Route path="/profile" element={<Profile />} />
-					<Route path="/check-in" element={<CheckIn />} />
-					<Route path="/start" element={<Start />} />
-				</Routes>
-			</main>
+      <main className="mx-auto min-h-screen max-w-md px-5 pb-32 pt-8 md:max-w-2xl">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/progress" element={<Progress />} />
+          <Route path="/streak" element={<Streak />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/check-in" element={<CheckIn />} />
+          <Route path="/start" element={<Start />} />
+        </Routes>
+      </main>
 
-			<Navbar />
+      <Navbar />
 
-			{storageError && (
-				<StorageError
-					error={storageError}
-					onDismiss={clearStorageError}
-				/>
-			)}
-		</div>
-	);
+      {storageError && (
+        <StorageError error={storageError} onDismiss={clearStorageError} />
+      )}
+    </div>
+  );
 }
 
 function App() {
-	return (
-		<ThemeContextProvider>
-			<ProgressProvider>
-				<BrowserRouter>
-					<AppContent />
-				</BrowserRouter>
-			</ProgressProvider>
-		</ThemeContextProvider>
-	);
+  return (
+    <ThemeContextProvider>
+      <ProgressProvider>
+        <BrowserRouter>
+          <AppContent />
+        </BrowserRouter>
+      </ProgressProvider>
+    </ThemeContextProvider>
+  );
 }
 
 export default App;

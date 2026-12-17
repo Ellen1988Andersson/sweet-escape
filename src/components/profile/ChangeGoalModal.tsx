@@ -6,151 +6,143 @@ import { GOAL_OPTIONS } from "../../constants/goalOptions";
 import { formatDays } from "../../utils/formatPlural";
 
 interface ChangeGoalModalProps {
-	confirmingEndGoal: boolean;
-	selectedTargetDays: number;
-	currentTargetDays: number;
-	completedDays: number;
-	onSelectTargetDays: (days: number) => void;
-	onClose: () => void;
-	onSaveGoalLength: () => void;
-	onStartConfirmEndGoal: () => void;
-	onCancelConfirmEndGoal: () => void;
-	onConfirmEndGoal: () => void;
+  confirmingEndGoal: boolean;
+  selectedTargetDays: number;
+  currentTargetDays: number;
+  completedDays: number;
+  onSelectTargetDays: (days: number) => void;
+  onClose: () => void;
+  onSaveGoalLength: () => void;
+  onStartConfirmEndGoal: () => void;
+  onCancelConfirmEndGoal: () => void;
+  onConfirmEndGoal: () => void;
 }
 
 function ChangeGoalModal({
-	confirmingEndGoal,
-	selectedTargetDays,
-	currentTargetDays,
-	completedDays,
-	onSelectTargetDays,
-	onClose,
-	onSaveGoalLength,
-	onStartConfirmEndGoal,
-	onCancelConfirmEndGoal,
-	onConfirmEndGoal,
+  confirmingEndGoal,
+  selectedTargetDays,
+  currentTargetDays,
+  completedDays,
+  onSelectTargetDays,
+  onClose,
+  onSaveGoalLength,
+  onStartConfirmEndGoal,
+  onCancelConfirmEndGoal,
+  onConfirmEndGoal,
 }: ChangeGoalModalProps) {
-	return (
-		<Modal onClose={onClose} labelledBy="change-goal-modal-title">
-			{!confirmingEndGoal ? (
-				<>
-					<h3
-						id="change-goal-modal-title"
-						className="text-center text-xl font-black text-(--color-bg-light)"
-					>
-						Update your goal
-					</h3>
+  return (
+    <Modal onClose={onClose} labelledBy="change-goal-modal-title">
+      {!confirmingEndGoal ? (
+        <>
+          <h3
+            id="change-goal-modal-title"
+            className="text-center text-xl font-black text-(--color-bg-light)"
+          >
+            Update your goal
+          </h3>
 
-					<div className="mt-4 flex items-center gap-3">
-						<SpeechBubble
-							variant="champagne"
-							tail="right"
-							className="text-left"
-						>
-							You&apos;ve completed {formatDays(completedDays)} so far.
-							Extend or shorten your challenge below!
-						</SpeechBubble>
+          <div className="mt-4 flex items-center gap-3">
+            <SpeechBubble tail="right" className="text-left">
+              You&apos;ve completed {formatDays(completedDays)} so far. Extend
+              or shorten your challenge below!
+            </SpeechBubble>
 
-						<img
-							src="/images/determined.png"
-							alt="Sugar helping adjust your goal"
-							className="h-20 w-20 shrink-0 object-contain"
-						/>
-					</div>
+            <img
+              src="/images/determined.png"
+              alt="Sugar helping adjust your goal"
+              className="h-20 w-20 shrink-0 object-contain"
+            />
+          </div>
 
-					<div
-						role="group"
-						aria-label="Select new goal length"
-						className="mt-4 grid grid-cols-3 grid-rows-2 gap-2.5"
-					>
-						{GOAL_OPTIONS.map((days) => (
-							<ChoiceCard
-								key={days}
-								label={`${days}d`}
-								selected={selectedTargetDays === days}
-								onClick={() => onSelectTargetDays(days)}
-							/>
-						))}
-					</div>
+          <div
+            role="group"
+            aria-label="Select new goal length"
+            className="mt-4 grid grid-cols-3 grid-rows-2 gap-2.5"
+          >
+            {GOAL_OPTIONS.map((days) => (
+              <ChoiceCard
+                key={days}
+                label={`${days}d`}
+                selected={selectedTargetDays === days}
+                onClick={() => onSelectTargetDays(days)}
+              />
+            ))}
+          </div>
 
-					<div className="mt-5 flex items-center justify-end gap-2.5">
-						<Button
-							type="button"
-							variant="secondary"
-							size="sm"
-							onClick={onClose}
-						>
-							CANCEL
-						</Button>
-						<Button
-							type="button"
-							variant="primary"
-							size="sm"
-							disabled={selectedTargetDays === currentTargetDays}
-							onClick={onSaveGoalLength}
-						>
-							SAVE GOAL
-						</Button>
-					</div>
+          <div className="mt-5 flex items-center justify-end gap-2.5">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={onClose}
+            >
+              CANCEL
+            </Button>
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              disabled={selectedTargetDays === currentTargetDays}
+              onClick={onSaveGoalLength}
+            >
+              SAVE GOAL
+            </Button>
+          </div>
 
-					<div className="mt-5 border-t-2 border-(--color-bg-light)/15 pt-3.5 text-center">
-						<button
-							type="button"
-							onClick={onStartConfirmEndGoal}
-							className="cursor-pointer text-xs font-extrabold text-(--color-bg-light) underline underline-offset-4 hover:opacity-80 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus)"
-						>
-							Or end current goal
-						</button>
-					</div>
-				</>
-			) : (
-				<>
-					<h3
-						id="change-goal-modal-title"
-						className="text-center text-xl font-black text-(--color-bg-light)"
-					>
-						End your current goal?
-					</h3>
+          <div className="mt-5 border-t-2 border-(--color-bg-light)/15 pt-3.5 text-center">
+            <button
+              type="button"
+              onClick={onStartConfirmEndGoal}
+              className="cursor-pointer text-xs font-extrabold text-(--color-bg-light) underline underline-offset-4 hover:opacity-80 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus)"
+            >
+              Or end current goal
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <h3
+            id="change-goal-modal-title"
+            className="text-center text-xl font-black text-(--color-bg-light)"
+          >
+            End your current goal?
+          </h3>
 
-					<div className="mt-4 flex items-center gap-3">
-						<SpeechBubble
-							variant="champagne"
-							tail="right"
-							className="text-left"
-						>
-							Your current streak will end and move to your Streak
-							history, but your XP and check-ins will stay saved.
-						</SpeechBubble>
+          <div className="mt-4 flex items-center gap-3">
+            <SpeechBubble tail="right" className="text-left">
+              Your current streak will end and move to your Streak history, but
+              your XP and check-ins will stay saved.
+            </SpeechBubble>
 
-						<img
-							src="/images/sad.png"
-							alt="Sugar with a caring expression"
-							className="h-20 w-20 shrink-0 object-contain"
-						/>
-					</div>
+            <img
+              src="/images/sad.png"
+              alt="Sugar with a caring expression"
+              className="h-20 w-20 shrink-0 object-contain"
+            />
+          </div>
 
-					<div className="mt-6 flex items-center justify-end gap-2.5">
-						<Button
-							type="button"
-							variant="secondary"
-							size="sm"
-							onClick={onCancelConfirmEndGoal}
-						>
-							CANCEL
-						</Button>
-						<Button
-							type="button"
-							variant="danger"
-							size="sm"
-							onClick={onConfirmEndGoal}
-						>
-							END GOAL
-						</Button>
-					</div>
-				</>
-			)}
-		</Modal>
-	);
+          <div className="mt-6 flex items-center justify-end gap-2.5">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={onCancelConfirmEndGoal}
+            >
+              CANCEL
+            </Button>
+            <Button
+              type="button"
+              variant="danger"
+              size="sm"
+              onClick={onConfirmEndGoal}
+            >
+              END GOAL
+            </Button>
+          </div>
+        </>
+      )}
+    </Modal>
+  );
 }
 
 export default ChangeGoalModal;

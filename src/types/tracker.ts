@@ -10,7 +10,7 @@ export interface SugarFreeGoal {
   id: string;
   targetDays: GoalDuration;
   startDate: string; // Full ISO timestamp for accurate 24h cycle tracking
-  endDate: string;   // Full ISO timestamp (target end or actual end)
+  endDate: string; // Full ISO timestamp (target end or actual end)
   status: GoalStatus;
   completedAt?: string;
 }

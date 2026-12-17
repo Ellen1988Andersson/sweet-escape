@@ -5,168 +5,149 @@ import Modal from "./Modal";
 import SpeechBubble from "./SpeechBubble";
 import AppIcon from "./AppIcon";
 
-import useTheme from "../hooks/useTheme";
 import {
-	shuffleSugarMessages,
-	type SugarMessage,
+  shuffleSugarMessages,
+  type SugarMessage,
 } from "../utils/sugarMessages";
 
 const SUGAR_IMAGES = [
-	"/images/determined.png",
-	"/images/happy_waving.png",
-	"/images/sad.png",
-	"/images/grumpy.png",
-	"/images/peekaboo.png",
-	"/images/confident.png",
+  "/images/determined.png",
+  "/images/happy_waving.png",
+  "/images/sad.png",
+  "/images/grumpy.png",
+  "/images/peekaboo.png",
+  "/images/confident.png",
 ];
 
 // Pick a random image without repeating the previous one.
 function getRandomSugarImage(previousImage?: string) {
-	const availableImages = SUGAR_IMAGES.filter(
-		(image) => image !== previousImage,
-	);
+  const availableImages = SUGAR_IMAGES.filter(
+    (image) => image !== previousImage,
+  );
 
-	const randomIndex = Math.floor(
-		Math.random() * availableImages.length,
-	);
+  const randomIndex = Math.floor(Math.random() * availableImages.length);
 
-	return availableImages[randomIndex];
+  return availableImages[randomIndex];
 }
 
 // Use the sleepy image for the sleep-related message.
 function getMessageImage(message: SugarMessage, previousImage?: string) {
-	if (message.id === 41) {
-		return "/images/sleepy.png";
-	}
+  if (message.id === 41) {
+    return "/images/sleepy.png";
+  }
 
-	return getRandomSugarImage(previousImage);
+  return getRandomSugarImage(previousImage);
 }
 
 function SugarSOS() {
-	const { theme } = useTheme();
+  const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState<SugarMessage[]>([]);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentImage, setCurrentImage] = useState(() => getRandomSugarImage());
 
-	const [isOpen, setIsOpen] = useState(false);
-	const [messages, setMessages] = useState<SugarMessage[]>([]);
-	const [currentIndex, setCurrentIndex] = useState(0);
-	const [currentImage, setCurrentImage] = useState(
-		() => getRandomSugarImage(),
-	);
+  const currentMessage = messages[currentIndex];
 
-	const currentMessage = messages[currentIndex];
+  // Open SOS with shuffled messages and a matching expression.
+  const handleOpen = () => {
+    const shuffled = shuffleSugarMessages();
+    const firstMessage = shuffled[0];
 
-	const bubbleVariant =
-		theme === "violet" ? "dragonfruit" : "champagne";
+    setMessages(shuffled);
+    setCurrentIndex(0);
+    setCurrentImage(getMessageImage(firstMessage, currentImage));
+    setIsOpen(true);
+  };
 
-	// Open SOS with shuffled messages and a matching expression.
-	const handleOpen = () => {
-		const shuffled = shuffleSugarMessages();
-		const firstMessage = shuffled[0];
+  // Show the next message and a new random expression.
+  const handleNextMessage = () => {
+    let nextMessages = messages;
+    let nextIndex = currentIndex + 1;
 
-		setMessages(shuffled);
-		setCurrentIndex(0);
-		setCurrentImage(
-			getMessageImage(firstMessage, currentImage),
-		);
-		setIsOpen(true);
-	};
+    if (currentIndex >= messages.length - 1) {
+      nextMessages = shuffleSugarMessages();
+      nextIndex = 0;
 
-	// Show the next message and a new random expression.
-	const handleNextMessage = () => {
-		let nextMessages = messages;
-		let nextIndex = currentIndex + 1;
+      // Avoid showing the last message again immediately.
+      if (
+        nextMessages.length > 1 &&
+        nextMessages[0].id === currentMessage?.id
+      ) {
+        [nextMessages[0], nextMessages[1]] = [nextMessages[1], nextMessages[0]];
+      }
 
-		if (currentIndex >= messages.length - 1) {
-			nextMessages = shuffleSugarMessages();
-			nextIndex = 0;
+      setMessages(nextMessages);
+    }
 
-			// Avoid showing the last message again immediately.
-			if (
-				nextMessages.length > 1 &&
-				nextMessages[0].id === currentMessage?.id
-			) {
-				[nextMessages[0], nextMessages[1]] = [
-					nextMessages[1],
-					nextMessages[0],
-				];
-			}
+    setCurrentIndex(nextIndex);
 
-			setMessages(nextMessages);
-		}
+    const nextMessage = nextMessages[nextIndex];
 
-		setCurrentIndex(nextIndex);
+    setCurrentImage((previousImage) =>
+      getMessageImage(nextMessage, previousImage),
+    );
+  };
 
-		const nextMessage = nextMessages[nextIndex];
+  const handleClose = () => {
+    setIsOpen(false);
+  };
 
-		setCurrentImage((previousImage) =>
-			getMessageImage(nextMessage, previousImage),
-		);
-	};
+  return (
+    <>
+      <Button
+        type="button"
+        variant="danger"
+        onClick={handleOpen}
+        ariaLabel="Open Sugar SOS for help with sugar cravings"
+      >
+        <AppIcon icon="solar:danger-triangle-bold" size={20} />
+        PANIC BUTTON
+      </Button>
 
-	const handleClose = () => {
-		setIsOpen(false);
-	};
+      {isOpen && currentMessage && (
+        <Modal
+          onClose={handleClose}
+          labelledBy="sugar-sos-title"
+          className="text-center"
+        >
+          <h2
+            id="sugar-sos-title"
+            className="text-xl font-black text-(--color-bg-light)"
+          >
+            Sugar SOS!
+          </h2>
 
-	return (
-		<>
-			<Button
-				type="button"
-				variant="danger"
-				onClick={handleOpen}
-				ariaLabel="Open Sugar SOS for help with sugar cravings"
-			>
-				<AppIcon icon="solar:danger-triangle-bold" size={20} />
-				PANIC BUTTON
-			</Button>
+          <p className="mt-1 text-sm text-(--color-bg-light)">
+            You better think twice...
+          </p>
 
-			{isOpen && currentMessage && (
-				<Modal
-					onClose={handleClose}
-					labelledBy="sugar-sos-title"
-					className="text-center"
-				>
-					<h2
-						id="sugar-sos-title"
-						className="text-xl font-black text-(--color-bg-light)"
-					>
-						Sugar SOS!
-					</h2>
+          <div className="mt-5 flex items-center gap-3">
+            <img
+              src={currentImage}
+              alt="Sugar the cat"
+              className="h-24 w-24 shrink-0 object-contain"
+            />
 
-					<p className="mt-1 text-sm text-(--color-bg-light)">
-						You better think twice...
-					</p>
+            <SpeechBubble tail="left" className="flex-1">
+              <p aria-live="polite" aria-atomic="true">
+                {currentMessage.message}
+              </p>
+            </SpeechBubble>
+          </div>
 
-					<div className="mt-5 flex items-center gap-3">
-						<img
-							src={currentImage}
-							alt="Sugar the cat"
-							className="h-24 w-24 shrink-0 object-contain"
-						/>
-
-						<SpeechBubble
-							variant={bubbleVariant}
-							tail="left"
-							className="flex-1"
-						>
-							<p aria-live="polite" aria-atomic="true">
-								{currentMessage.message}
-							</p>
-						</SpeechBubble>
-					</div>
-
-					<div className="mt-6 flex items-center justify-end gap-2.5">
-						<Button
-							type="button"
-							variant="primary"
-							size="sm"
-							onClick={handleNextMessage}
-						>
-							TELL ME MORE!
-						</Button>
-					</div>
-				</Modal>
-			)}
-		</>
-	);
+          <div className="mt-6 flex items-center justify-end gap-2.5">
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              onClick={handleNextMessage}
+            >
+              TELL ME MORE!
+            </Button>
+          </div>
+        </Modal>
+      )}
+    </>
+  );
 }
 
 export default SugarSOS;
