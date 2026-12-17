@@ -6,17 +6,17 @@
 
 [Try Sweet Escape](https://my-sweet-escape.netlify.app/)
 
-## Preview
-
-| Emerald Theme | Violet Theme |
-|:---:|:---:|
-| ![Sweet Escape – Emerald theme](./screenshots/emerald-start.png) | ![Sweet Escape – Violet theme](./screenshots/violet-start.png) |
-
 ## About the project
 
 Sweet Escape is a responsive, mobile-first web application designed primarily for mobile use. It helps users work towards a sugar-free lifestyle by combining goal setting, daily reflections and progress tracking with a friendly virtual coach called Sugar.
 
 The aim is to make it easier to stay motivated, build healthier habits and celebrate progress along the way.
+
+## Preview
+
+|                          Emerald Theme                           |                          Violet Theme                          |
+| :--------------------------------------------------------------: | :------------------------------------------------------------: |
+| ![Sweet Escape – Emerald theme](./screenshots/emerald-start.png) | ![Sweet Escape – Violet theme](./screenshots/violet-start.png) |
 
 ## Features
 
@@ -30,6 +30,15 @@ The aim is to make it easier to stay motivated, build healthier habits and celeb
 - **Weekly insights** – Get an overview of your check-ins, moods and cravings.
 - **Profile management** – View statistics, update your goal and manage your progress.
 - **Theme switcher** – Choose between two colour themes: Emerald and Violet.
+
+## Themes
+
+The application includes two visual themes:
+
+- **Emerald** – A green-based colour palette.
+- **Violet** – A dark purple-based colour palette with pink accents.
+
+Users can switch between the themes in the application.
 
 ## Built with
 
@@ -55,17 +64,8 @@ The aim is to make it easier to stay motivated, build healthier habits and celeb
 
 Sweet Escape uses the browser's `localStorage` to save user progress and preferences locally. This means that progress is stored in the user's browser rather than in a remote database.
 
-## Themes
-
-The application includes two visual themes:
-
-- **Emerald** – A green-based colour palette.
-- **Violet** – A dark purple-based colour palette with pink accents.
-
-Users can switch between the themes in the application.
-
 ## Project purpose
 
 Sweet Escape was developed as a final project as part of the Frontend Developer programme at Medieinstitutet.
 
-The project focuses on creating a user-friendly mobile-first experience with responsive layouts, reusable React components, structured TypeScript code and an engaging user experience.
+The project was developed to explore how a supportive and engaging web application can help users work towards a sugar-free lifestyle. It combines personal goal setting, daily check-ins, encouragement and visual progress tracking to help users stay motivated and build healthier habits.
