@@ -160,8 +160,15 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
           />
         </Button>
 
-        <div className="flex min-w-0 flex-col items-center gap-1">
-          <h3 className="text-center text-sm font-black tracking-wide text-(--color-text-dark) sm:text-base">
+        <div className="flex min-w-0 flex-col items-center gap-0.5">
+          <h3
+            style={{
+              WebkitTextStroke: "3px var(--color-border-dark)",
+              paintOrder: "stroke fill",
+              textShadow: "0 2px 0 var(--color-border-dark)",
+            }}
+            className="text-center text-lg font-black uppercase tracking-wider text-(--color-accent) sm:text-xl"
+          >
             {monthLabel}
           </h3>
 
@@ -169,7 +176,7 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
             <button
               type="button"
               onClick={handleJumpToGoalStart}
-              className="cursor-pointer text-(--color-bg-dark) underline underline-offset-2 transition-opacity hover:opacity-75 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-focus)"
+              className="cursor-pointer text-xs font-extrabold text-(--color-bg-dark) underline underline-offset-2 transition-all hover:text-(--color-accent) hover:[paint-order:stroke_fill] hover:[-webkit-text-stroke:1.5px_var(--color-border-dark)] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-focus)"
             >
               Back to goal start
             </button>
@@ -218,7 +225,7 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
               "border-2 border-b-[3px] border-(--color-border-dark) bg-(--color-accent-hover) text-(--color-text-dark)";
           } else if (day.inGoalPeriod) {
             cellClasses =
-              "border border-(--color-border-dark) bg-(--color-bg-dark) text-(--color-bg-light)";
+              "border border-(--color-border-dark) bg-(--color-bg-dark)/70 text-(--color-bg-light)";
           } else if (day.isCurrentMonth) {
             cellClasses =
               "border border-(--color-border-dark) bg-(--color-bg-light) text-(--color-text-dark)";
