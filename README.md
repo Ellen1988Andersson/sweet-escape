@@ -1,32 +1,71 @@
-# React + TypeScript + Vite
+# Sweet Escape
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+*A web app to support a sugar-free lifestyle through goal setting, coaching, daily check-ins and visual progress tracking.*
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[Try Sweet Escape](https://my-sweet-escape.netlify.app/)
 
-## React Compiler
+## Preview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Emerald Theme | Violet Theme |
+|:---:|:---:|
+| ![Sweet Escape – Emerald theme](./screenshots/emerald-start.png) | ![Sweet Escape – Violet theme](./screenshots/violet-start.png) |
 
-## Expanding the Oxlint configuration
+## About the project
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+Sweet Escape is a responsive, mobile-first web application designed primarily for mobile use. It helps users work towards a sugar-free lifestyle by combining goal setting, daily reflections and progress tracking with a friendly virtual coach called Sugar.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+The aim is to make it easier to stay motivated, build healthier habits and celebrate progress along the way.
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Features
+
+- **Personal goals** – Choose a sugar-free goal ranging from 7 to 365 days.
+- **Daily check-ins** – Reflect on your mood, sugar intake and cravings.
+- **Sugar Coach** – Get encouragement and support from Sugar, the app's friendly cat mascot.
+- **Sugar SOS** – Access support when dealing with sugar cravings.
+- **Progress tracking** – Follow your progress through a visual calendar and progress indicators.
+- **Streak tracking** – Keep track of current and best streaks and unlock milestones.
+- **XP and levels** – Earn experience points through daily check-ins and progress through different levels.
+- **Weekly insights** – Get an overview of your check-ins, moods and cravings.
+- **Profile management** – View statistics, update your goal and manage your progress.
+- **Theme switcher** – Choose between two colour themes: Emerald and Violet.
+
+## Built with
+
+**Main technologies**
+- React 19
+- TypeScript 7
+- Vite 8
+- React Router DOM 7
+
+**Styling**
+- Tailwind CSS 4
+- Sass
+
+**Libraries**
+- Iconify React
+- Motion
+
+**Development tools**
+- Oxlint
+- Prettier
+
+## Data storage
+
+Sweet Escape uses the browser's `localStorage` to save user progress and preferences locally. This means that progress is stored in the user's browser rather than in a remote database.
+
+## Themes
+
+The application includes two visual themes:
+
+- **Emerald** – A green-based colour palette.
+- **Violet** – A dark purple-based colour palette with pink accents.
+
+Users can switch between the themes in the application.
+
+## Project purpose
+
+Sweet Escape was developed as a final project as part of the Frontend Developer programme at Medieinstitutet.
+
+The project focuses on creating a user-friendly mobile-first experience with responsive layouts, reusable React components, structured TypeScript code and an engaging user experience.
