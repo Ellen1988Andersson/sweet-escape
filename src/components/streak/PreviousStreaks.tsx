@@ -43,7 +43,7 @@ function PreviousStreaks({ pastGoals }: PreviousStreaksProps) {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-base font-black">{formatDays(days)}</p>
-                    <span className="rounded-full border border-(--color-border-dark) bg-(--color-bg-dark) px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-(--color-bg-light)">
+                    <span className="rounded-full border border-(--color-border-dark) bg-(--color-bg-dark) px-2.5 py-0.5 text-xs font-black uppercase tracking-wider text-(--color-bg-light)">
                       {isCompleted ? "Completed" : "Ended"}
                     </span>
                   </div>

@@ -161,14 +161,7 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
         </Button>
 
         <div className="flex min-w-0 flex-col items-center gap-0.5">
-          <h3
-            style={{
-              WebkitTextStroke: "3px var(--color-border-dark)",
-              paintOrder: "stroke fill",
-              textShadow: "0 2px 0 var(--color-border-dark)",
-            }}
-            className="text-center text-lg font-black uppercase tracking-wider text-(--color-accent) sm:text-xl"
-          >
+          <h3 className="text-center text-lg font-black uppercase tracking-wider text-(--color-text-dark) sm:text-xl">
             {monthLabel}
           </h3>
 
@@ -176,7 +169,7 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
             <button
               type="button"
               onClick={handleJumpToGoalStart}
-              className="cursor-pointer text-xs font-extrabold text-(--color-bg-dark) underline underline-offset-2 transition-all hover:text-(--color-accent) hover:[paint-order:stroke_fill] hover:[-webkit-text-stroke:1.5px_var(--color-border-dark)] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-focus)"
+              className="cursor-pointer text-xs font-extrabold text-(--color-bg-dark) underline underline-offset-2 transition-opacity hover:opacity-75 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-focus)"
             >
               Back to goal start
             </button>
