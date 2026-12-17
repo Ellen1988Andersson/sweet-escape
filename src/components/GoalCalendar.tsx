@@ -148,16 +148,12 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
         <Button
           type="button"
           size="icon"
-          variant="primary"
+          variant="outline"
           onClick={handlePrevMonth}
           ariaLabel="Previous month"
-          className="h-9 w-9 shrink-0 rounded-xl border-2 border-b-[3px] border-(--color-border-dark) bg-(--color-bg-dark) text-(--color-bg-light) transition active:translate-y-0.5 hover:opacity-90"
+          className="h-9 w-9 shrink-0 rounded-xl"
         >
-          <AppIcon
-            icon="solar:alt-arrow-left-bold"
-            size={18}
-            className="text-white!"
-          />
+          <AppIcon icon="solar:alt-arrow-left-bold" size={18} />
         </Button>
 
         <div className="flex min-w-0 flex-col items-center gap-0.5">
@@ -179,16 +175,12 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
         <Button
           type="button"
           size="icon"
-          variant="primary"
+          variant="outline"
           onClick={handleNextMonth}
           ariaLabel="Next month"
-          className="h-9 w-9 shrink-0 rounded-xl border-2 border-b-[3px] border-(--color-border-dark) bg-(--color-bg-dark) text-(--color-bg-light) transition active:translate-y-0.5 hover:opacity-90"
+          className="h-9 w-9 shrink-0 rounded-xl"
         >
-          <AppIcon
-            icon="solar:alt-arrow-right-bold"
-            size={18}
-            className="text-white!"
-          />
+          <AppIcon icon="solar:alt-arrow-right-bold" size={18} />
         </Button>
       </div>
 
@@ -272,7 +264,7 @@ const GoalCalendar: React.FC<GoalCalendarProps> = ({
           <span>Completed</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="inline-block h-3 w-3 rounded-sm border border-(--color-border-dark) bg-(--color-bg-dark)" />
+          <span className="inline-block h-3 w-3 rounded-sm border border-(--color-border-dark) bg-(--color-bg-dark)/70" />
           <span>Goal day</span>
         </div>
         <div className="flex items-center gap-1.5">
