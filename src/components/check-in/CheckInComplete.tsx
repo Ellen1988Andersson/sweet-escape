@@ -32,7 +32,7 @@ function CheckInComplete({
 
   const displayedXp = shouldAnimateXp ? animatedXp : totalXp;
 
-  // Count up the total XP after the reward animation starts.
+  // Count up the total XP after the reward popup has appeared and floated up.
   useEffect(() => {
     if (!shouldAnimateXp) return;
 
@@ -53,9 +53,9 @@ function CheckInComplete({
             window.clearInterval(countTimer);
           }
         },
-        Math.max(50, 800 / difference),
+        Math.max(60, 900 / difference),
       );
-    }, 420);
+    }, 950);
 
     return () => {
       window.clearTimeout(startTimer);
@@ -70,7 +70,7 @@ function CheckInComplete({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.2 }}
+      transition={{ duration: 0.25 }}
     >
       <PageLayout
         title={wasUpdated ? "Check-In Updated!" : "Check-In Complete!"}
@@ -85,7 +85,7 @@ function CheckInComplete({
               <p className="mt-1.5 text-3xl font-black leading-none">
                 {formatDays(displayedStreak)}
               </p>
-              <p className="mt-1.5 text-xs font-semibold text-(--color-text-dark">
+              <p className="mt-1.5 text-xs font-semibold text-(--color-text-dark)">
                 Best streak: {formatDays(effectiveBestStreak)}
               </p>
             </div>
@@ -105,20 +105,26 @@ function CheckInComplete({
                   }}
                   animate={{
                     opacity: [0, 1, 1, 0],
-                    y: [24, 8, -15, -32],
-                    scale: [0.7, 1.1, 1, 0.25],
+                    y: [24, 6, -14, -32],
+                    scale: [0.7, 1.15, 1, 0.3],
                   }}
                   transition={{
-                    duration: 0.85,
+                    delay: 0.35,
+                    duration: 1.2,
                     times: [0, 0.2, 0.65, 1],
                     ease: "easeInOut",
                   }}
-                  className="pointer-events-none absolute left-1/2 top-12 z-10 -translate-x-1/2 whitespace-nowrap text-xl font-black text-(--color-bg-dark) drop-shadow-sm"
+                  style={{
+                    WebkitTextStroke: "3px var(--color-border-dark)",
+                    paintOrder: "stroke fill",
+                    textShadow: "0 2px 0 var(--color-border-dark)",
+                  }}
+                  className="pointer-events-none absolute left-1/2 top-12 z-10 -translate-x-1/2 whitespace-nowrap text-xl font-black text-(--color-icon)"
                 >
                   +{xpEarned} XP
                   <motion.span
                     animate={{ rotate: [0, -12, 12, 0] }}
-                    transition={{ duration: 0.5 }}
+                    transition={{ delay: 0.35, duration: 0.6 }}
                     className="ml-1 inline-block"
                   >
                     ✦

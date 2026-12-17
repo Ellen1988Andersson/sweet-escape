@@ -13,6 +13,7 @@ import Start from "./pages/Start";
 import Navbar from "./components/Navbar";
 import ThemeSwitcher from "./components/ThemeSwitcher";
 import StorageError from "./components/StorageError";
+import ScrollToTop from "./components/ScrollToTop";
 
 function AppContent() {
   const { theme } = useTheme();
@@ -47,6 +48,7 @@ function App() {
     <ThemeContextProvider>
       <ProgressProvider>
         <BrowserRouter>
+          <ScrollToTop />
           <AppContent />
         </BrowserRouter>
       </ProgressProvider>
