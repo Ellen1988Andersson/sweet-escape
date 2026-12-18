@@ -4,16 +4,26 @@ import SpeechBubble from "../components/SpeechBubble";
 import StatTile from "../components/StatTile";
 import SugarSOS from "../components/SugarSOS";
 import { useProgress } from "../hooks/useProgress";
+import { toLocalDateKey } from "../utils/date";
 
 const Home: React.FC = () => {
-  const { progress, hasCheckedInToday, currentStreakDays } = useProgress();
+  const { progress, hasCheckedInToday, currentStreakDays, todaysCheckIn } =
+    useProgress();
 
-  const hasActiveGoal = progress.activeGoal !== null;
+  const activeGoal = progress.activeGoal;
+  const hasActiveGoal = activeGoal !== null;
   const trimmedName = (progress.profileName ?? "").trim();
 
   const pageTitle = trimmedName
     ? `${trimmedName}'s Sweet Escape`
     : "Sweet Escape";
+
+  const hasStartedNewGoalToday =
+    activeGoal !== null &&
+    todaysCheckIn !== null &&
+    !todaysCheckIn.stayedSugarFree &&
+    todaysCheckIn.goalId !== activeGoal.id &&
+    toLocalDateKey(new Date(activeGoal.startDate)) === todaysCheckIn.date;
 
   const coachContent = !hasActiveGoal
     ? {
@@ -56,6 +66,26 @@ const Home: React.FC = () => {
               : "Need to adjust something? You can update today's check-in anytime before midnight."
         }
       >
+        {hasStartedNewGoalToday && (
+          <div className="mb-4 flex items-center gap-3">
+            <img
+              src="/images/confident.png"
+              alt="Sugar looking confident"
+              className="h-24 w-24 shrink-0 object-contain"
+            />
+
+            <SpeechBubble tail="left" className="max-w-md flex-1">
+              <p className="font-extrabold">
+                Well, well... you said you had sugar today!
+              </p>
+              <p className="mt-1">
+                I'll let it slide this time. But now that you've started a new
+                goal, let's make it count. No more sneaky sugar, troublemaker!
+              </p>
+            </SpeechBubble>
+          </div>
+        )}
+
         <div className="flex justify-end">
           {!hasActiveGoal ? (
             <Button to="/start" variant="primary">
