@@ -21,13 +21,13 @@ export const TRACK_OPTIONS: Array<{
 }> = [
   {
     value: "on-track",
-    label: "Stayed on track",
+    label: "No, stayed on track",
     stayedSugarFree: true,
     image: "/images/determined.png",
   },
   {
     value: "had-sugar",
-    label: "Had sugar today",
+    label: "Yes, I had sugar",
     stayedSugarFree: false,
     image: "/images/grumpy.png",
   },

@@ -327,7 +327,7 @@ function CheckIn() {
       {step === 2 && (
         <LayoutSection
           label="Step 2 · Sugar goal"
-          heading="Did you stay on track today?"
+          heading="Any sugar today?"
         >
           <div className="grid grid-cols-2 gap-3">
             {TRACK_OPTIONS.map((opt) => (

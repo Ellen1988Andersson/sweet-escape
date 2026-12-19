@@ -12,6 +12,7 @@ const Home: React.FC = () => {
 
   const activeGoal = progress.activeGoal;
   const hasActiveGoal = activeGoal !== null;
+  const hasAnyGoal = hasActiveGoal || progress.pastGoals.length > 0;
   const trimmedName = (progress.profileName ?? "").trim();
 
   const pageTitle = trimmedName
@@ -25,26 +26,33 @@ const Home: React.FC = () => {
     todaysCheckIn.goalId !== activeGoal.id &&
     toLocalDateKey(new Date(activeGoal.startDate)) === todaysCheckIn.date;
 
-  const coachContent = !hasActiveGoal
+  const coachContent = !hasAnyGoal
     ? {
         image: "/images/sugar-coach.webp",
         alt: "Sugar, your Sweet Escape cat coach",
         heading: "Hi, I'm Sugar!",
-        body: "I'm here for the wins, the cravings and the tough days. We'll crush those sugar urges, stack up victories and make sugar regret showing up. Let's go!",
+        body: "I'm here for the wins, the cravings and the tough days. We'll crush those sugar urges and celebrate every victory! Once you start your goal, you'll find my Panic Button right here on the Home page. Hit it whenever cravings strike, and I'll help you fight them off. Let's go!",
       }
-    : !hasCheckedInToday
+    : !hasActiveGoal
       ? {
-          image: "/images/determined.png",
-          alt: "Sugar cheering you on",
-          heading: "Hey! Don't ghost your goals!",
-          body: "Sugar won't defeat itself. Log today's check-in, claim your +10 XP and show those cravings who's boss!",
+          image: "/images/happy_waving.png",
+          alt: "Sugar welcoming you back",
+          heading: "Ready for another round?",
+          body: "Back for more, troublemaker? Pick a new goal and let's show those cravings who's boss!",
         }
-      : {
-          image: "/images/celebrating.png",
-          alt: "Sugar celebrating your progress",
-          heading: "Look at you, making moves!",
-          body: "Check-in done, promise kept! Now go enjoy your sugar-free day. And if cravings come knocking, you know where to find me!",
-        };
+      : !hasCheckedInToday
+        ? {
+            image: "/images/determined.png",
+            alt: "Sugar cheering you on",
+            heading: "Hey! Don't ghost your goals!",
+            body: "Sugar won't beat itself. Log today's check-in, claim your +10 XP and show those cravings who's boss!",
+          }
+        : {
+            image: "/images/celebrating.png",
+            alt: "Sugar celebrating your progress",
+            heading: "Look at you, making moves!",
+            body: "Check-in done, promise kept! Now go enjoy your sugar-free day. And if cravings come knocking, you know where to find me!",
+          };
 
   return (
     <PageLayout title={pageTitle}>
@@ -93,7 +101,7 @@ const Home: React.FC = () => {
             </Button>
           ) : !hasCheckedInToday ? (
             <Button to="/check-in" variant="primary">
-              CHECK IN
+              CHECK-IN
             </Button>
           ) : (
             <Button to="/check-in?edit=true" variant="primary">

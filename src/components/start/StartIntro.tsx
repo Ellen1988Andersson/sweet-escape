@@ -27,8 +27,7 @@ function StartIntro({ onContinue }: StartIntroProps) {
               Track your streak
             </h2>
             <p className="mt-0.5 text-sm leading-5 text-(--color-bg-light)">
-              Your streak increases each day at midnight, as long as you stay
-              sugar-free.
+              Your streak grows each day at midnight as long as you stay sugar-free. If you eat sugar, your streak resets.
             </p>
           </div>
         </LayoutSection>
@@ -41,7 +40,7 @@ function StartIntro({ onContinue }: StartIntroProps) {
               Check in daily
             </h2>
             <p className="mt-0.5 text-sm leading-5 text-(--color-bg-light)">
-              Reflect on your mood, progress, and cravings.
+              Log how you're feeling, track your progress and keep an eye on your cravings.
             </p>
           </div>
         </LayoutSection>
@@ -54,8 +53,7 @@ function StartIntro({ onContinue }: StartIntroProps) {
               Earn XP as you go
             </h2>
             <p className="mt-0.5 text-sm leading-5 text-(--color-bg-light)">
-              XP are points you earn every time you complete a daily check-in.
-              Collect points to track your progress and reach new levels!
+              XP stands for experience points. You earn 10 XP for every completed daily check-in. Collect points and level up as you go!
             </p>
           </div>
         </LayoutSection>
