@@ -22,7 +22,7 @@ function ChoiceCard({
       aria-pressed={selected}
       className={`relative flex h-full w-full cursor-pointer flex-col items-center justify-between gap-2.5 rounded-3xl border-2 border-b-[5px] p-3.5 text-center transition-all active:translate-y-0.5 active:border-b-2 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--color-focus) ${
         selected
-          ? "border-(--color-icon) bg-(--color-icon) text-(--color-border-dark) shadow-(--color-shadow)"
+          ? "border-(--color-border-dark) bg-(--color-icon) text-(--color-border-dark) shadow-(--color-shadow)"
           : "border-(--color-border-dark) bg-(--color-bg-light) text-(--color-text-dark) shadow-(--color-shadow) hover:border-(--color-icon)"
       }`}
     >

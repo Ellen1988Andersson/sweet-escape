@@ -225,7 +225,7 @@ function CheckIn() {
 
             {!progress.activeGoal ? (
               <Button to="/start" variant="primary">
-                START NEW GOAL
+                START GOAL
               </Button>
             ) : (
               <Button to="/" variant="primary">

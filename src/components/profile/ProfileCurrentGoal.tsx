@@ -25,8 +25,10 @@ function ProfileCurrentGoal({
               {targetDays}-day sugar-free goal
             </h2>
             <p className="mt-1 text-xs font-semibold text-(--color-text-dark)">
-              Started {formattedStartDate} · {completedDays} / {goalDays} days
-              completed
+              Started {formattedStartDate}
+            </p>
+            <p className="text-xs font-semibold text-(--color-text-dark)">
+              {completedDays} / {goalDays} days completed
             </p>
           </div>
 

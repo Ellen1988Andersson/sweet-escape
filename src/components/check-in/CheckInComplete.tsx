@@ -181,7 +181,7 @@ function CheckInComplete({
           <div className="mt-4 flex justify-end">
             {wasBroken ? (
               <Button to="/start" variant="primary">
-                START NEW GOAL
+                START GOAL
               </Button>
             ) : (
               <Button to="/" variant="primary">

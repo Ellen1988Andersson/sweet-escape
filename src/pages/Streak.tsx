@@ -36,7 +36,7 @@ function Streak() {
         image: "/images/excited.png",
         alt: "Sugar excited about starting a new streak",
         title: "No streak? Let's fix that.",
-        body: "Sugar thinks it won. How embarrassing. Pick a new goal and let's prove it wrong!",
+        body: "The sugar thinks it won. How embarrassing. Pick a goal and let's prove it wrong!",
       }
     : currentStreakDays === 0
       ? {

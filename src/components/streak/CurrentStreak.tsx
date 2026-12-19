@@ -53,7 +53,7 @@ function CurrentStreak({
           </Button>
         ) : (
           <Button to="/start" variant="primary">
-            START NEW GOAL
+            START GOAL
           </Button>
         )}
       </div>

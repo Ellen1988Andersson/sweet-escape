@@ -27,7 +27,7 @@ function CurrentGoal({
   dailyPercentage,
 }: CurrentGoalProps) {
   return (
-    <LayoutSection label={`Current goal · ${completedDays} / ${goalDays} days`}>
+    <LayoutSection label={`Current goal`}>
       <div className="space-y-4">
         <ProgressBar
           label="Goal progress"

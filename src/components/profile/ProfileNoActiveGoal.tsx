@@ -14,7 +14,7 @@ function ProfileNoActiveGoal() {
         <SpeechBubble tail="left">
           <p className="font-extrabold">No active goal right now</p>
           <p className="mt-1">
-            Ready when you are, troublemaker. Pick your next goal. I'll bring
+            Ready when you are, troublemaker. Pick your goal. I'll bring
             the sass, you bring the discipline.
           </p>
         </SpeechBubble>
@@ -22,7 +22,7 @@ function ProfileNoActiveGoal() {
 
       <div className="flex justify-end">
         <Button to="/start" variant="primary">
-          START NEW GOAL
+          START GOAL
         </Button>
       </div>
     </div>
