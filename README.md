@@ -16,7 +16,7 @@ The aim is to make it easier to stay motivated, build healthier habits and celeb
 
 |                          Emerald Theme                           |                          Violet Theme                          |
 | :--------------------------------------------------------------: | :------------------------------------------------------------: |
-| ![Sweet Escape – Emerald theme](./screenshots/emerald-start.png) | ![Sweet Escape – Violet theme](./screenshots/violet-start.png) |
+| ![Sweet Escape – Emerald theme](./screenshots/emerald-start.jpg) | ![Sweet Escape – Violet theme](./screenshots/violet-start.jpg) |
 
 ## Features
 
